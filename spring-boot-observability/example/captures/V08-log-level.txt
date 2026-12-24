@@ -1,0 +1,21 @@
+# V08 change a log level at runtime
+# 2026-12-24 12:31:31 +0900
+
+$ curl -s localhost:8081/actuator/loggers/com.example.orders
+{"effectiveLevel":"INFO"}
+$ curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:8081/actuator/loggers/com.example.orders -H 'Content-Type: application/json' -d '{"configuredLevel":"DEBUG"}'
+204
+
+$ curl -s localhost:8081/actuator/loggers/com.example.orders
+{"configuredLevel":"DEBUG","effectiveLevel":"DEBUG"}
+$ docker compose logs --no-log-prefix order-service | tail -3 | jq -c '[.log.level,.message]'
+["DEBUG","Order 3ca93fcb-1ebb-4336-ab80-205be52fff84 saved, calling payments"]
+["INFO","Order 3ca93fcb-1ebb-4336-ab80-205be52fff84 placed: status=PAID"]
+["INFO","Receipt sent for order 3ca93fcb-1ebb-4336-ab80-205be52fff84"]
+
+$ curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:8081/actuator/loggers/com.example.orders -H 'Content-Type: application/json' -d '{"configuredLevel":null}'
+204
+
+$ docker compose logs --no-log-prefix order-service | tail -2 | jq -c '[.log.level,.message]'
+["INFO","Order 1f2930bd-9a8a-4820-8f7a-81e12c4967db placed: status=PAID"]
+["INFO","Receipt sent for order 1f2930bd-9a8a-4820-8f7a-81e12c4967db"]

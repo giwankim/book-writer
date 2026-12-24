@@ -1,0 +1,11 @@
+# V09 logback_events_total labels
+# 2026-12-24 12:31:33 +0900
+
+$ curl -s localhost:8081/actuator/prometheus | grep logback_events
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{level="debug"} 1.0
+logback_events_total{level="error"} 2.0
+logback_events_total{level="info"} 22.0
+logback_events_total{level="trace"} 0.0
+logback_events_total{level="warn"} 0.0

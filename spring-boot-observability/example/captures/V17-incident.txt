@@ -1,0 +1,109 @@
+# V17 the canonical incident: load 10 orders/s, then payments take 3 s
+# 2026-12-24 12:42:06 +0900
+
+# t=0 ./scripts/faults.sh 3000 0 0 (12:43:21)
+
+# time | error ratio 5m | OrdersHighErrorRatio | OrdersErrorBudgetBurnFast | arrived in Alertmanager | pool active/pending
+t=0s | result) | inactive | inactive | 0 | 0/0
+t=5s | result) | inactive | inactive | 0 | 0/0
+t=10s | result) | inactive | inactive | 0 | 0/0
+t=15s | result) | inactive | inactive | 0 | 10/18
+t=20s | result) | inactive | inactive | 0 | 10/18
+t=25s | result) | inactive | inactive | 0 | 10/18
+t=30s | 0.12169876527420467 | inactive | inactive | 0 | 10/17
+t=36s | 0.1394510556672902 | pending | firing | 0 | 10/17
+t=41s | 0.15570577278082556 | pending | firing | 0 | 10/17
+t=46s | 0.17174607421231392 | pending | firing | 0 | 10/17
+t=51s | 0.1858252992526642 | pending | firing | 0 | 10/17
+t=56s | 0.19897988301183334 | pending | firing | 0 | 10/17
+t=61s | 0.21287471979375572 | pending | firing | 0 | 10/18
+t=66s | 0.222754445746502 | pending | firing | 0 | 10/18
+t=71s | 0.2350729413192096 | pending | firing | 0 | 10/17
+t=77s | 0.24756295377264323 | pending | firing | 0 | 10/17
+t=82s | 0.2604435164876149 | pending | firing | 0 | 10/17
+t=87s | 0.27641032456508585 | pending | firing | 0 | 10/18
+t=92s | 0.2885475323474304 | pending | firing | 0 | 10/18
+t=97s | 0.3002820379973022 | pending | firing | 0 | 10/18
+t=102s | 0.312236685967485 | pending | firing | 0 | 10/18
+t=107s | 0.3181452567134305 | pending | firing | 0 | 10/18
+t=112s | 0.32369610092894846 | pending | firing | 0 | 10/18
+t=118s | 0.33452809099784375 | pending | firing | 0 | 10/17
+t=123s | 0.3395225628811192 | pending | firing | 0 | 10/17
+t=128s | 0.3442392893056698 | pending | firing | 0 | 10/17
+t=133s | 0.3538698139675264 | pending | firing | 0 | 10/17
+t=138s | 0.358108520451979 | pending | firing | 0 | 10/17
+t=143s | 0.36213071260722857 | pending | firing | 0 | 10/17
+t=148s | 0.37072420506714054 | pending | firing | 0 | 10/18
+t=153s | 0.3743798094535234 | pending | firing | 0 | 10/18
+t=159s | 0.37785898238225674 | pending | firing | 0 | 10/18
+t=164s | 0.38558748094016465 | pending | firing | 0 | 10/17
+t=169s | 0.38876208158557285 | firing | firing | 1 | 10/17
+
+PromQL> histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[5m])))
+{}  5.422149506874798
+
+PromQL> sum by (status) (rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[1m]))
+{"status":"201"}  3.333333333333333
+{"status":"503"}  5.466666666666666
+
+PromQL> hikaricp_connections_timeout_total
+{"pool":"HikariPool-1"}  864
+
+PromQL> sum by (result) (rate(orders_processed_total[1m]))
+{"result":"paid"}  3.333333333333333
+
+PromQL> job:orders_errors:ratio_rate1h
+{}  0.235087198437676
+
+$ docker compose logs --no-log-prefix order-service | grep 'No database connection available' | tail -1 | jq '{timestamp:."@timestamp", level:.log.level, message, traceId, error:.error.message, type:.error.type}'
+{
+  "timestamp": "2026-12-24T03:46:09.745246379Z",
+  "level": "ERROR",
+  "message": "No database connection available",
+  "traceId": "eb586df61cd36019107f51b36e29a90e",
+  "error": "Could not open JDBC Connection for transaction",
+  "type": "org.springframework.transaction.CannotCreateTransactionException"
+}
+
+$ docker compose logs --no-log-prefix order-service | grep '"level":"ERROR"' | jq -r .message | sort | uniq -c
+ 908 No database connection available
+
+$ curl -s localhost:9093/api/v2/alerts | jq '.[] | {alertname:.labels.alertname, severity:.labels.severity, startsAt, summary:.annotations.summary, runbook:.annotations.runbook_url, receivers:[.receivers[].name]}'
+{
+  "alertname": "OrdersErrorBudgetBurnFast",
+  "severity": "page",
+  "startsAt": "2026-12-24T03:43:53.822Z",
+  "summary": "Orders are failing fast enough to use 2% of the monthly error budget in one hour",
+  "runbook": "https://example.com/runbooks/orders-failing",
+  "receivers": [
+    "nobody-yet"
+  ]
+}
+{
+  "alertname": "OrdersHighErrorRatio",
+  "severity": "page",
+  "startsAt": "2026-12-24T03:46:07.332Z",
+  "summary": "Customers cannot order: 38.69% of orders fail",
+  "runbook": "https://example.com/runbooks/orders-failing",
+  "receivers": [
+    "nobody-yet"
+  ]
+}
+
+# spans of a slow, successful trace (7370a15b07a22fcbe3c6599c64b00388)
+order-service	http post /orders	4959 ms
+order-service	order.payment	3006 ms
+order-service	http post	3006 ms
+payment-service	http post /payments	3001 ms
+
+# spans of a failed trace (cc1454403309c3d6ec4989a5e1bbe4e4)
+order-service	http post /orders	2002 ms
+
+# t=178s payments healthy again (./scripts/faults.sh 0 0 0)
+
+# whole load run, including 75 healthy seconds before the fault:
+
+$ cat load-output.txt
+status codes:
+2729 201
+ 957 503

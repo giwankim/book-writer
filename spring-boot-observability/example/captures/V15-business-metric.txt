@@ -1,0 +1,23 @@
+# V15 every payment is declined, ./scripts/load.sh 5 75
+# 2026-12-24 12:36:06 +0900
+
+$ ./scripts/faults.sh 0 0 1
+{"delayMs":0,"errorRate":0.0,"declineRate":1.0}
+
+$ cat load-output.txt
+status codes:
+ 347 201
+
+PromQL> sum(increase(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[1m])) or vector(0)
+{}  0
+
+PromQL> sum by (result) (rate(orders_processed_total[1m]))
+{"result":"paid"}  0
+{"result":"declined"}  4.622222222222222
+
+PromQL> order_payment_seconds_count
+{"error":"none","payment_method":"card"}  350
+{"error":"none","payment_method":"points"}  348
+
+# the order.payment span of one trace (attributes)
+{"order.id":"15a739d8-4722-40a6-8a26-6e007245d963","payment.method":"points"}

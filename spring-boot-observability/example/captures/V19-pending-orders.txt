@@ -1,0 +1,30 @@
+# V19b what a failed payment leaves in the database
+# 2026-12-24 13:05:34 +0900
+
+# original code (@Transactional on place()); every payment fails (./scripts/faults.sh 0 1 0); one order
+
+$ curl -s -w '
+%{http_code}
+' -X POST localhost:8080/orders -H 'Content-Type: application/json' -d '{"customerId":"customer-1","item":"ethiopia-250g","quantity":1,"paymentMethod":"CARD"}'
+{"detail":"Payment is not available","status":502,"title":"Bad Gateway"}
+502
+
+$ curl -s -w '
+%{http_code}
+' localhost:8080/orders/1a206d45-fafd-4cda-8846-a8f309cdc44a
+
+404
+
+# patches/release-connection.patch applied; every payment fails (./scripts/faults.sh 0 1 0); one order
+
+$ curl -s -w '
+%{http_code}
+' -X POST localhost:8080/orders -H 'Content-Type: application/json' -d '{"customerId":"customer-1","item":"ethiopia-250g","quantity":1,"paymentMethod":"CARD"}'
+{"detail":"Payment is not available","status":502,"title":"Bad Gateway"}
+502
+
+$ curl -s -w '
+%{http_code}
+' localhost:8080/orders/0c497eda-c725-4d18-a31c-37a6335c4cbb
+{"id":"0c497eda-c725-4d18-a31c-37a6335c4cbb","customerId":"customer-1","item":"ethiopia-250g","quantity":1,"paymentMethod":"CARD","status":"PENDING"}
+200

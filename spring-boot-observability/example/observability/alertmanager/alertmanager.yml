@@ -1,0 +1,6 @@
+route:
+  receiver: nobody-yet
+  group_by: [alertname]
+
+receivers:
+  - name: nobody-yet      # no notifier configured: alerts stop here

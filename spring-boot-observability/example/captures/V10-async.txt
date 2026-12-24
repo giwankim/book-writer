@@ -1,0 +1,16 @@
+# V10 the receipt line with and without context propagation
+# 2026-12-24 12:32:49 +0900
+
+# PROPAGATE_CONTEXT=false docker compose up -d order-service, then one order
+
+$ (docker compose logs --no-log-prefix payment-service | grep 'Payment for' | tail -1; docker compose logs --no-log-prefix order-service | grep -E 'placed|Receipt' | tail -2) | jq -c '{service:.service.name, message, traceId}'
+{"service":"payment-service","message":"Payment for order 3f0434ce-d8bb-4f94-a6f7-24971d20e0cf: APPROVED","traceId":"af533308a32d516295387a8eb1775baf"}
+{"service":"order-service","message":"Order 3f0434ce-d8bb-4f94-a6f7-24971d20e0cf placed: status=PAID","traceId":"af533308a32d516295387a8eb1775baf"}
+{"service":"order-service","message":"Receipt sent for order 3f0434ce-d8bb-4f94-a6f7-24971d20e0cf","traceId":null}
+
+# docker compose up -d order-service (propagate-context: true), then one order
+
+$ (docker compose logs --no-log-prefix payment-service | grep 'Payment for' | tail -1; docker compose logs --no-log-prefix order-service | grep -E 'placed|Receipt' | tail -2) | jq -c '{service:.service.name, message, traceId}'
+{"service":"payment-service","message":"Payment for order ef998836-660c-4250-833b-4d7f09593dc8: APPROVED","traceId":"4f8b0e7b539d01ab39a89e9ab83a659a"}
+{"service":"order-service","message":"Order ef998836-660c-4250-833b-4d7f09593dc8 placed: status=PAID","traceId":"4f8b0e7b539d01ab39a89e9ab83a659a"}
+{"service":"order-service","message":"Receipt sent for order ef998836-660c-4250-833b-4d7f09593dc8","traceId":"4f8b0e7b539d01ab39a89e9ab83a659a"}

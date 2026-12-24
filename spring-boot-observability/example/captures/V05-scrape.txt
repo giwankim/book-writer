@@ -1,0 +1,70 @@
+# V05 raw metrics and scrape targets
+# 2026-12-24 12:35:59 +0900
+
+$ curl -s localhost:8081/actuator/prometheus | grep -E '^http_server_requests_seconds_(count|sum|max).*uri="/orders"'
+http_server_requests_seconds_count{error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/orders"} 367
+http_server_requests_seconds_sum{error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/orders"} 4.842174977
+http_server_requests_seconds_max{error="none",exception="none",method="POST",outcome="SUCCESS",status="201",uri="/orders"} 0.114609375
+
+$ curl -s localhost:8081/actuator/prometheus | grep -E '^(# (HELP|TYPE) )?(hikaricp_connections_(active|max|pending|idle|timeout_total)|tomcat_threads_(busy|current|config_max)|jvm_memory_usage_after_gc|orders_processed|jvm_threads_live|process_uptime)'
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{pool="HikariPool-1"} 10.0
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{pool="HikariPool-1"} 0.0
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{pool="HikariPool-1"} 0.0
+# HELP jvm_memory_usage_after_gc [DEPRECATED: see jvm.memory.used_after_last_gc] The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc gauge
+jvm_memory_usage_after_gc{area="heap",pool="long-lived"} 0.009092121558336209
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads 57.0
+# HELP orders_processed_total Orders by final result
+# TYPE orders_processed_total counter
+orders_processed_total{result="paid"} 367.0
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds 120.698
+# HELP tomcat_threads_busy_threads  
+# TYPE tomcat_threads_busy_threads gauge
+tomcat_threads_busy_threads{name="http-nio-8080"} 0.0
+# HELP tomcat_threads_config_max_threads  
+# TYPE tomcat_threads_config_max_threads gauge
+tomcat_threads_config_max_threads{name="http-nio-8080"} 200.0
+# HELP tomcat_threads_current_threads  
+# TYPE tomcat_threads_current_threads gauge
+tomcat_threads_current_threads{name="http-nio-8080"} 10.0
+
+$ curl -s localhost:8081/actuator/prometheus | grep -c _milliseconds
+0
+
+$ docker compose logs --no-log-prefix order-service | grep -ci otlpmeterregistry
+0
+
+$ curl -s localhost:8081/actuator/prometheus | grep -v '^#' | wc -l
+     291
+
+PromQL> up
+{}  1
+{}  1
+
+# 'up' while order-service was stopped (the V18 run: stopped at 12:40:17), read from Prometheus history
+PromQL> up{job="order-service"}   (12:39:45 to 12:41:45, step 15s)
+12:39:45  1
+12:40:00  1
+12:40:15  1
+12:40:30  0
+12:40:45  0
+12:41:00  0
+12:41:15  0
+12:41:30  0
+12:41:45  1

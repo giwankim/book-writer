@@ -1,0 +1,16 @@
+{
+  "title": "Seeing Inside Spring Boot",
+  "subtitle": "Observability from Your First Metric to Your First Incident",
+  "author": "Toby-AI",
+  "language": "en",
+  "pub_date": "2026-12-24",
+  "identifier": "urn:uuid:e26a155b-67ad-485f-9791-659941a9e005",
+  "description": "A practical first book on observability for backend developers who know Spring Boot but have not yet run it in production. One small coffee shop, made of two services, runs through every chapter: you watch an order fail without anyone noticing, then learn step by step to see inside. Health checks, metrics with Micrometer and Prometheus, dashboards in Grafana, structured logs with Loki, traces with OpenTelemetry and Tempo, business metrics, and alerts based on a service level objective. It ends with an incident you can cause yourself and follow from the alert to the fix. Based on Spring Boot 4.2.1, checked in December 2026.",
+  "cover_image": "cover.png",
+  "cover_alt": "Cover of Seeing Inside Spring Boot by Toby-AI: a dark, opaque box with a round window that reveals a graph line, log lines, and trace spans joined at one moment by an orange line.",
+  "version": "1.0.0",
+  "license": "",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "harness_version": "2.3.0"
+}

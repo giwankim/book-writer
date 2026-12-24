@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: payment-service
+server:
+  tomcat:
+    mbeanregistry:
+      enabled: true
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics,loggers
+  endpoint:
+    health:
+      probes:
+        add-additional-paths: true
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://tempo:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
+  metrics:
+    distribution:
+      percentiles-histogram:
+        "[http.server.requests]": true
+logging:
+  structured:
+    format:
+      console: ecs

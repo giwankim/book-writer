@@ -1,0 +1,41 @@
+# V21 our own executor bean on Spring Boot 4.2.1 (propagate-context is true in both runs)
+# 2026-12-24 12:33:48 +0900
+
+# new ThreadPoolTaskExecutor() as a bean, no decorator, then one order
+
+$ (docker compose logs --no-log-prefix payment-service | grep 'Payment for' | tail -1; docker compose logs --no-log-prefix order-service | grep -E 'placed|Receipt' | tail -2) | jq -c '{service:.service.name, message, traceId}'
+{"service":"payment-service","message":"Payment for order f0f9c307-5ead-4026-b688-eb537873951b: APPROVED","traceId":"ca3e806891215bcd183b09a790667d69"}
+{"service":"order-service","message":"Order f0f9c307-5ead-4026-b688-eb537873951b placed: status=PAID","traceId":"ca3e806891215bcd183b09a790667d69"}
+{"service":"order-service","message":"Receipt sent for order f0f9c307-5ead-4026-b688-eb537873951b","traceId":null}
+
+# the same bean with executor.setTaskDecorator(new ContextPropagatingTaskDecorator()), then one order
+
+$ (docker compose logs --no-log-prefix payment-service | grep 'Payment for' | tail -1; docker compose logs --no-log-prefix order-service | grep -E 'placed|Receipt' | tail -2) | jq -c '{service:.service.name, message, traceId}'
+{"service":"payment-service","message":"Payment for order afbe8761-c8d8-4203-8c2f-9d3ddf635753: APPROVED","traceId":"cb0b3f1882ccee972c01f284e43ba5b4"}
+{"service":"order-service","message":"Order afbe8761-c8d8-4203-8c2f-9d3ddf635753 placed: status=PAID","traceId":"cb0b3f1882ccee972c01f284e43ba5b4"}
+{"service":"order-service","message":"Receipt sent for order afbe8761-c8d8-4203-8c2f-9d3ddf635753","traceId":"cb0b3f1882ccee972c01f284e43ba5b4"}
+
+# the bean that was run (AsyncConfig.java). A system property switched the decorator on for the second run:
+
+package com.example.orders;
+
+import java.util.concurrent.Executor;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.task.support.ContextPropagatingTaskDecorator;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+
+@Configuration
+class AsyncConfig {
+
+    @Bean
+    Executor receiptExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(4);
+        if (Boolean.getBoolean("decorate")) {
+            executor.setTaskDecorator(new ContextPropagatingTaskDecorator());
+        }
+        return executor;
+    }
+}

@@ -1,0 +1,26 @@
+groups:
+  - name: orders-slo
+    rules:
+      - record: job:orders_errors:ratio_rate5m
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[5m]))
+            /
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[5m]))
+
+      - record: job:orders_errors:ratio_rate1h
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[1h]))
+            /
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[1h]))
+
+      # SLO 99.9% over 30 days: the error budget is 0.001 of all orders
+      - alert: OrdersErrorBudgetBurnFast
+        expr: |
+          job:orders_errors:ratio_rate1h > (14.4 * 0.001)
+            and
+          job:orders_errors:ratio_rate5m > (14.4 * 0.001)
+        labels:
+          severity: page
+        annotations:
+          summary: Orders are failing fast enough to use 2% of the monthly error budget in one hour
+          runbook_url: https://example.com/runbooks/orders-failing

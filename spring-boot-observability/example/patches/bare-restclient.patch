@@ -1,0 +1,11 @@
+--- a/order-service/src/main/java/com/example/orders/PaymentClient.java
++++ b/order-service/src/main/java/com/example/orders/PaymentClient.java
+@@ -15,7 +15,7 @@
+ 
+     PaymentClient(RestClient.Builder builder, ObservationRegistry observations,
+                   @Value("${payment.base-url}") String baseUrl) {
+-        this.rest = builder.baseUrl(baseUrl).build();
++        this.rest = RestClient.create(baseUrl);
+         this.observations = observations;
+     }
+ 

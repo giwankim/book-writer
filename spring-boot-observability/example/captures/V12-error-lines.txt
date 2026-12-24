@@ -1,0 +1,15 @@
+# V12 which error lines carry a trace ID (payments failing)
+# 2026-12-24 12:31:30 +0900
+
+$ curl -s -w "\n%{http_code}\n" -X POST localhost:8080/orders -H "Content-Type: application/json" -d "{\"customerId\":\"customer-1\",\"item\":\"ethiopia-250g\",\"quantity\":1,\"paymentMethod\":\"CARD\"}"
+{"detail":"Payment is not available","status":502,"title":"Bad Gateway"}
+502
+
+$ docker compose logs --no-log-prefix payment-service | grep '"level":"ERROR"' | tail -1 | jq -c '{level:.log.level, logger:.log.logger, message, traceId, error:(.error.type)}'
+{"level":"ERROR","logger":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/].[dispatcherServlet]","message":"Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.IllegalStateException: simulated payment failure] with root cause","traceId":null,"error":"java.lang.IllegalStateException"}
+
+$ docker compose logs --no-log-prefix order-service | grep '"level":"ERROR"' | tail -1 | jq -c '{level:.log.level, logger:.log.logger, message, traceId, error:(.error.type)}'
+{"level":"ERROR","logger":"com.example.orders.ApiExceptionHandler","message":"Payment call failed","traceId":"e6e4b55b54aae3c74ea9d6a2456ebc58","error":"org.springframework.web.client.HttpServerErrorException$InternalServerError"}
+
+$ ./scripts/faults.sh 0 0 0
+{"delayMs":0,"errorRate":0.0,"declineRate":0.0}

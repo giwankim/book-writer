@@ -1,0 +1,11 @@
+# V14 do scrapes and probes create traces?
+# 2026-12-24 12:36:00 +0900
+
+$ curl -s localhost:8080/livez
+{"status":"UP"}
+$ curl -sG localhost:3200/api/search --data-urlencode 'q={resource.service.name="order-service"}' --data-urlencode limit=500 | jq -c '[.traces[].rootTraceName] | group_by(.) | map({name:.[0], traces:length})'
+[{"name":"http get /livez","traces":2},{"name":"http get /readyz","traces":15},{"name":"http post /orders","traces":386}]
+
+# links checked by clicking in Grafana 13.4.1 with a scripted browser, 2026-12-24 12:56:
+# Loki, log line opened, 'Open trace' clicked -> Tempo pane opened with the trace (order.payment span visible)
+# Tempo trace, 'Related logs' clicked -> Loki pane opened with {service_name=~"order-service|payment-service"} |= "<trace ID>"

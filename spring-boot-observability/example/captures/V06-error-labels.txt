@@ -1,0 +1,6 @@
+# V06b labels of failed orders, read from Prometheus after the runs
+# 2026-12-24 13:01:46 +0900
+
+PromQL> last_over_time(http_server_requests_seconds_count{uri="/orders",status=~"5.."}[2h])   (labels only)
+{"status":"502","outcome":"SERVER_ERROR","exception":"none","error":"none"}
+{"status":"503","outcome":"SERVER_ERROR","exception":"none","error":"none"}

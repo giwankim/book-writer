@@ -1,0 +1,24 @@
+# V18 syntax checks
+# 2026-12-24 12:32:38 +0900
+
+$ docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 2 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/rules-basic.yml
+  SUCCESS: 2 rules found
+
+Checking /etc/prometheus/rules-slo.yml
+  SUCCESS: 3 rules found
+
+
+$ docker compose exec -T alertmanager amtool check-config /etc/alertmanager/alertmanager.yml
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+

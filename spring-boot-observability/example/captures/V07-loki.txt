@@ -1,0 +1,29 @@
+# V07 Alloy to Loki
+# 2026-12-24 12:31:33 +0900
+
+$ curl -s localhost:3100/loki/api/v1/labels | jq -c .data
+["service_name"]
+
+$ curl -sG localhost:3100/loki/api/v1/query_range --data-urlencode 'query={service_name="order-service"}' --data-urlencode limit=1 | jq -c '.data.result[]'
+{"stream":{"detected_level":"info","service_name":"order-service"},"values":[["1798083092831461293","{\"@timestamp\":\"2026-12-24T03:31:32.831291459Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.example.orders.ReceiptSender\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"task-4\"}},\"service\":{\"name\":\"order-service\"},\"message\":\"Receipt sent for order 1f2930bd-9a8a-4820-8f7a-81e12c4967db\",\"traceId\":\"c467c73a4d3dfbefd0420ba710b0cc5a\",\"spanId\":\"a4aa4427ab5f930c\",\"ecs\":{\"version\":\"8.11\"}}"]]}
+
+$ curl -sG localhost:3100/loki/api/v1/query_range --data-urlencode 'query={service_name="order-service"} | json | log_level="ERROR"' --data-urlencode limit=1 | jq '.data.result[0].stream | del(.error_stack_trace)'
+{
+  "_timestamp": "2026-12-24T03:31:30.385303125Z",
+  "detected_level": "error",
+  "ecs_version": "8.11",
+  "error_message": "500 Internal Server Error: \"{\"timestamp\":\"2026-12-24T03:31:30.382Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/payments\"}\"",
+  "error_type": "org.springframework.web.client.HttpServerErrorException$InternalServerError",
+  "log_level": "ERROR",
+  "log_logger": "com.example.orders.ApiExceptionHandler",
+  "message": "Payment call failed",
+  "process_pid": "1",
+  "process_thread_name": "http-nio-8080-exec-5",
+  "service_name": "order-service",
+  "service_name_extracted": "order-service",
+  "spanId": "f1dbc4c318e9b4cf",
+  "traceId": "e6e4b55b54aae3c74ea9d6a2456ebc58"
+}
+
+$ curl -sG localhost:3100/loki/api/v1/query_range --data-urlencode 'query={service_name="order-service"} |= "Payment call failed"' | jq '[.data.result[].values[]]|length'
+2

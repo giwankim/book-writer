@@ -1,0 +1,14 @@
+# V13 how many logged trace IDs exist in Tempo
+# 2026-12-24 12:33:06 +0900
+
+# control: sampling probability 1.0, 30 orders
+
+# order log lines with a trace ID: 30 of 30
+
+# of those IDs, found in Tempo: 30
+
+# SAMPLING=0.1 docker compose up -d order-service, then 100 orders
+
+# order log lines with a trace ID: 100 of 100
+
+# of those IDs, found in Tempo: 14

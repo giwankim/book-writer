@@ -1,0 +1,48 @@
+# V19 the same slowdown (3 s payments, ./scripts/load.sh 10 60) with different fixes
+# 2026-12-24 12:49:06 +0900
+
+# POOL_SIZE=20
+
+$ cat load-output.txt
+status codes:
+ 414 201
+ 110 503
+
+PromQL> histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[1m])))
+{}  5.636320859042593
+
+PromQL> max_over_time(hikaricp_connections_active{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  20
+
+PromQL> max_over_time(hikaricp_connections_pending{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  18
+
+# POOL_SIZE=50
+
+$ cat load-output.txt
+status codes:
+ 518 201
+
+PromQL> histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[1m])))
+{}  3.2033297729499997
+
+PromQL> max_over_time(hikaricp_connections_active{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  27
+
+PromQL> max_over_time(hikaricp_connections_pending{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  0
+
+# patches/release-connection.patch, pool size 10
+
+$ cat load-output.txt
+status codes:
+ 519 201
+
+PromQL> histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[1m])))
+{}  3.2033297729499997
+
+PromQL> max_over_time(hikaricp_connections_active{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  0
+
+PromQL> max_over_time(hikaricp_connections_pending{job="order-service"}[1m])
+{"pool":"HikariPool-1"}  0

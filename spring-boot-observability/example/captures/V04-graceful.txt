@@ -1,0 +1,23 @@
+# V04 stop order-service during a 3-second order
+# 2026-12-24 12:31:34 +0900
+
+$ ./scripts/faults.sh 3000 0 0
+{"delayMs":3000,"errorRate":0.0,"declineRate":0.0}
+
+$ docker compose stop order-service
+ Container beanshop-order-service-1 Stopping 
+ Container beanshop-order-service-1 Stopped 
+
+# the order that was running:
+
+$ cat order-result.txt
+{"id":"ce6304a7-1b64-455e-95a0-481ca1bbecf6","customerId":"customer-1","item":"ethiopia-250g","quantity":1,"paymentMethod":"CARD","status":"PAID"}
+201 after 3.022281s
+
+$ docker compose logs --no-log-prefix order-service | tail -6 | jq -c '[."@timestamp",.message]'
+["2026-12-24T03:31:37.096612128Z","Receipt sent for order ce6304a7-1b64-455e-95a0-481ca1bbecf6"]
+["2026-12-24T03:31:37.111224461Z","Graceful shutdown complete"]
+["2026-12-24T03:31:37.112379295Z","Commencing graceful shutdown. Waiting for active requests to complete"]
+["2026-12-24T03:31:37.113848628Z","Graceful shutdown complete"]
+["2026-12-24T03:31:37.128900878Z","HikariPool-1 - Shutdown initiated..."]
+["2026-12-24T03:31:37.132166753Z","HikariPool-1 - Shutdown completed."]

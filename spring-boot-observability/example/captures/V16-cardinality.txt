@@ -1,0 +1,20 @@
+# V16 a customerId tag on orders.processed, ./scripts/load.sh 10 75
+# 2026-12-24 12:37:24 +0900
+
+$ curl -s localhost:8081/actuator/prometheus | grep -c '^orders_processed_total'
+2
+
+# patches/cardinality.patch applied, load started
+
+$ cat load-output.txt
+status codes:
+ 649 201
+
+$ curl -s localhost:8081/actuator/prometheus | grep -c '^orders_processed_total'
+374
+
+$ curl -s localhost:8081/actuator/prometheus | grep '^orders_processed_total' | head -4
+orders_processed_total{customerId="customer-1",result="paid"} 2.0
+orders_processed_total{customerId="customer-100",result="paid"} 2.0
+orders_processed_total{customerId="customer-102",result="paid"} 2.0
+orders_processed_total{customerId="customer-103",result="paid"} 2.0

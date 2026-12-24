@@ -1,0 +1,48 @@
+# V06 every query of the plan after ./scripts/load.sh 5 80
+# 2026-12-24 12:35:59 +0900
+
+$ cat load-output.txt
+status codes:
+ 367 201
+
+PromQL> sum by (uri) (rate(http_server_requests_seconds_count{job="order-service"}[5m]))
+{"uri":"/livez"}  0.004468807991910302
+{"uri":"/readyz"}  0.007017396124993859
+{"uri":"/orders"}  1.7278745242790208
+
+PromQL> sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[5m])) / sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[5m]))
+(empty result)
+
+PromQL> histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[5m])))
+{}  0.01204038539659306
+
+PromQL> histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[5m])))
+{}  0.015575836463017445
+
+PromQL> histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST"}[5m])))
+{}  0.027900031565203078
+
+PromQL> sum(rate(http_server_requests_seconds_bucket{job="order-service",uri="/orders",method="POST",le="0.5"}[5m])) / sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[5m]))
+{}  1
+
+PromQL> hikaricp_connections_active{job="order-service"}
+{"pool":"HikariPool-1"}  0
+
+PromQL> hikaricp_connections_max{job="order-service"}
+{"pool":"HikariPool-1"}  10
+
+PromQL> hikaricp_connections_pending{job="order-service"}
+{"pool":"HikariPool-1"}  0
+
+PromQL> sum by (result) (rate(orders_processed_total[5m]))
+{"result":"paid"}  1.7286692677814968
+
+PromQL> jvm_memory_usage_after_gc{job="order-service"}
+{"area":"heap","pool":"long-lived"}  0.009092121558336209
+
+PromQL> count by (uri, status) (http_server_requests_seconds_bucket{job="order-service"})
+{"status":"200","uri":"/readyz"}  70
+{"status":"201","uri":"/orders"}  70
+
+PromQL> count(http_server_requests_seconds_count{job="order-service",uri=~"/actuator.*"})
+(empty result)

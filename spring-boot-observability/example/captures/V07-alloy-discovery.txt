@@ -1,0 +1,7 @@
+# V07 how long a new container's logs take to reach Loki (clean starts from a fresh clone, 2026-12-24)
+
+# discovery.docker without refresh_interval (default 1m):
+# 13:22:42, about a minute after the start: no log lines in Loki, no error in Alloy's log
+# 13:22:50: order-service 213 lines, payment-service 115 lines, including the ones written before Alloy found the containers
+
+# refresh_interval = "5s": the three lines of one order were in Loki 8 seconds after the order

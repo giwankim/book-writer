@@ -1,0 +1,18 @@
+--- a/order-service/src/main/java/com/example/orders/OrderService.java
++++ b/order-service/src/main/java/com/example/orders/OrderService.java
+@@ -10,7 +10,6 @@
+ 
+ import org.springframework.jdbc.core.simple.JdbcClient;
+ import org.springframework.stereotype.Service;
+-import org.springframework.transaction.annotation.Transactional;
+ 
+ @Service
+ class OrderService {
+@@ -27,7 +26,6 @@
+         this.meters = meters;
+     }
+ 
+-    @Transactional
+     Order place(PlaceOrderRequest request) {
+         Order order = new Order(UUID.randomUUID().toString(), request.customerId(), request.item(),
+                 request.quantity(), request.paymentMethod(), OrderStatus.PENDING);

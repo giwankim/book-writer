@@ -1,0 +1,24 @@
+groups:
+  - name: orders-basic
+    rules:
+      - alert: OrdersHighErrorRatio
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[5m]))
+            /
+          sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[5m]))
+            > 0.05
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: 'Customers cannot order: {{ $value | humanizePercentage }} of orders fail'
+          runbook_url: https://example.com/runbooks/orders-failing
+
+      - alert: OrderServiceDown
+        expr: up{job="order-service"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: Prometheus cannot reach order-service
+          runbook_url: https://example.com/runbooks/orders-failing

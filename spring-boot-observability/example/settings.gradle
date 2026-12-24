@@ -1,0 +1,2 @@
+rootProject.name = 'beanshop'
+include 'order-service', 'payment-service'

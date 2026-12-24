@@ -1,0 +1,10 @@
+--- a/order-service/src/main/java/com/example/orders/OrderService.java
++++ b/order-service/src/main/java/com/example/orders/OrderService.java
+@@ -41,6 +41,7 @@
+         Counter.builder("orders.processed")
+                 .description("Orders by final result")
+                 .tag("result", status.name().toLowerCase())
++                .tag("customerId", order.customerId())
+                 .register(meters)
+                 .increment();
+         log.info("Order {} placed: status={}", order.id(), status);

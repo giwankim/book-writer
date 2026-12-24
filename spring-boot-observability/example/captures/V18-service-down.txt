@@ -1,0 +1,42 @@
+# V18 order-service stopped while orders keep coming
+# 2026-12-24 12:39:36 +0900
+
+# t=0 docker compose stop order-service (12:40:17)
+
+# t=0s  OrderServiceDown=inactive  OrdersHighErrorRatio=inactive
+
+# t=5s  OrderServiceDown=inactive  OrdersHighErrorRatio=inactive
+
+# t=10s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=15s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=20s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=25s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=30s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=35s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=40s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=45s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=50s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=55s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=60s  OrderServiceDown=pending  OrdersHighErrorRatio=inactive
+
+# t=65s  OrderServiceDown=firing  OrdersHighErrorRatio=inactive
+
+PromQL> sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST",outcome="SERVER_ERROR"}[5m])) / sum(rate(http_server_requests_seconds_count{job="order-service",uri="/orders",method="POST"}[5m]))
+(empty result)
+
+# what the callers saw (000 = no answer):
+
+$ cat load-output.txt
+status codes:
+ 321 000
+ 382 201

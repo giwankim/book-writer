@@ -1,0 +1,18 @@
+# V02 one order followed through logs, Loki and Tempo
+# 2026-12-24 12:31:23 +0900
+
+$ curl -s -w "\n%{http_code}\n" -X POST localhost:8080/orders -H "Content-Type: application/json" -d "{\"customerId\":\"customer-1\",\"item\":\"ethiopia-250g\",\"quantity\":1,\"paymentMethod\":\"CARD\"}"
+{"id":"ead0793c-9007-46b2-8b0a-bd540eb00a3d","customerId":"customer-1","item":"ethiopia-250g","quantity":1,"paymentMethod":"CARD","status":"PAID"}
+201
+
+$ docker compose logs --no-log-prefix order-service | tail -2
+{"@timestamp":"2026-12-24T03:31:23.429583927Z","log":{"level":"INFO","logger":"com.example.orders.OrderService"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-7"}},"service":{"name":"order-service"},"message":"Order ead0793c-9007-46b2-8b0a-bd540eb00a3d placed: status=PAID","traceId":"786b6358d28f85be0edf26c19bcb0874","spanId":"582efac13210f45c","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-24T03:31:23.430446302Z","log":{"level":"INFO","logger":"com.example.orders.ReceiptSender"},"process":{"pid":1,"thread":{"name":"task-2"}},"service":{"name":"order-service"},"message":"Receipt sent for order ead0793c-9007-46b2-8b0a-bd540eb00a3d","traceId":"786b6358d28f85be0edf26c19bcb0874","spanId":"582efac13210f45c","ecs":{"version":"8.11"}}
+
+$ docker compose logs --no-log-prefix payment-service | tail -1
+{"@timestamp":"2026-12-24T03:31:23.426307469Z","log":{"level":"INFO","logger":"com.example.payments.PaymentController"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-4"}},"service":{"name":"payment-service"},"message":"Payment for order ead0793c-9007-46b2-8b0a-bd540eb00a3d: APPROVED","traceId":"786b6358d28f85be0edf26c19bcb0874","spanId":"c7ea7137a8a0df21","ecs":{"version":"8.11"}}
+
+$ curl -sG localhost:3100/loki/api/v1/query_range --data-urlencode 'query={service_name=~"order-service|payment-service"} |= "786b6358d28f85be0edf26c19bcb0874"' | jq -r '.data.result[] | .stream.service_name as $s | .values[] | $s + "  " + (.[1]|fromjson|.message)'
+order-service  Receipt sent for order ead0793c-9007-46b2-8b0a-bd540eb00a3d
+order-service  Order ead0793c-9007-46b2-8b0a-bd540eb00a3d placed: status=PAID
+payment-service  Payment for order ead0793c-9007-46b2-8b0a-bd540eb00a3d: APPROVED

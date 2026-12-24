@@ -1,0 +1,18 @@
+# V03 probes, exposure, and health while every payment fails
+# 2026-12-24 12:31:29 +0900
+
+$ for u in 8081/actuator/health 8080/livez 8080/readyz 8081/actuator/env; do echo "$u $(curl -s -w ' %{http_code}' localhost:$u)"; done
+8081/actuator/health {"groups":["liveness","readiness"],"status":"UP"} 200
+8080/livez {"status":"UP"} 200
+8080/readyz {"status":"UP"} 200
+8081/actuator/env {"timestamp":"2026-12-24T03:31:30.029Z","status":404,"error":"Not Found","path":"/actuator/env"} 404
+
+$ ./scripts/faults.sh 0 1 0
+{"delayMs":0,"errorRate":1.0,"declineRate":0.0}
+
+$ curl -s -w "\n%{http_code}\n" -X POST localhost:8080/orders -H "Content-Type: application/json" -d "{\"customerId\":\"customer-1\",\"item\":\"ethiopia-250g\",\"quantity\":1,\"paymentMethod\":\"CARD\"}"
+{"detail":"Payment is not available","status":502,"title":"Bad Gateway"}
+502
+
+$ curl -s localhost:8081/actuator/health
+{"groups":["liveness","readiness"],"status":"UP"}

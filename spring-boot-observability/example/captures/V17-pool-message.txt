@@ -1,0 +1,6 @@
+# V17 the pool's own message, inside the stack trace of 'No database connection available' (incident run, read from Loki)
+# 2026-12-24 12:56:21 +0900
+
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 2000ms (total=10, active=10, idle=0, waiting=17)
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 2001ms (total=10, active=10, idle=0, waiting=17)
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 2000ms (total=10, active=10, idle=0, waiting=18)

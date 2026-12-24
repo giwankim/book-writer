@@ -1,0 +1,9 @@
+# V11 a client made with RestClient.create()
+# 2026-12-24 12:33:43 +0900
+
+# patches/bare-restclient.patch applied, then one order
+
+$ (docker compose logs --no-log-prefix payment-service | grep 'Payment for' | tail -1; docker compose logs --no-log-prefix order-service | grep -E 'placed|Receipt' | tail -2) | jq -c '{service:.service.name, message, traceId}'
+{"service":"payment-service","message":"Payment for order 96b70ba1-78b9-4054-b783-866367d43041: APPROVED","traceId":"18c1a93f2a9c4e0836bc2a1c6c88c303"}
+{"service":"order-service","message":"Order 96b70ba1-78b9-4054-b783-866367d43041 placed: status=PAID","traceId":"1fd8c64faad136f9e4229c7a24d99b51"}
+{"service":"order-service","message":"Receipt sent for order 96b70ba1-78b9-4054-b783-866367d43041","traceId":"1fd8c64faad136f9e4229c7a24d99b51"}
