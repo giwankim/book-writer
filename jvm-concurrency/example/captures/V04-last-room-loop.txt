@@ -1,0 +1,4 @@
+# V04 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch02.LastRoom --args="loop"
+100,000 rounds, 2 double bookings
+100,000 rounds, 2 double bookings
+100,000 rounds, 2 double bookings

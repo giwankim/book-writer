@@ -1,0 +1,12 @@
+# V38 | JDK 25 | ./gradlew :spring-app:test --tests VirtualThreadProbe
+spring.threads.virtual.enabled=false
+  handler thread: virtual=false name=http-nio-auto-5-exec-2
+  50 requests at once: 2072 ms
+  suspending endpoint: 200
+spring.threads.virtual.enabled=true
+  handler thread: virtual=true name=tomcat-handler-1
+  50 requests at once: 423 ms
+  suspending endpoint: 200
+booking the last room
+  201 {"bookingId":1}
+  409 {"error":"SOLD_OUT"}

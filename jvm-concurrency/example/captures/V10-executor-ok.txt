@@ -1,0 +1,4 @@
+# V10 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch04.ExecutorStayPage --args="ok"
+stay page: 408 ms
+best: Quote[supplier=cobalt, hotelId=h-42, cents=12900]
+cobalt after close():        CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]

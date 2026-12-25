@@ -1,0 +1,6 @@
+# V21 | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.ScopedStayPage ok
+stay page: 417 ms
+best: Quote[supplier=cobalt, hotelId=h-42, cents=12900]
+aurora when the caller left: CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]
+cobalt when the caller left: CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]
+cobalt 500 ms later:         CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]

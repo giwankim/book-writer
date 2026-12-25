@@ -1,0 +1,5 @@
+# V27 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch09.SuspendingStayPageKt 
+in order: 1023 ms
+coroutineScope + async: 405 ms
+best: Quote[supplier=cobalt, hotelId=h-42, cents=12900]
+threads used: [main]

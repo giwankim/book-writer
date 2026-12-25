@@ -1,0 +1,8 @@
+# V24b | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.ScopePolicies deadline
+all quotes within 300 ms: 310 ms
+caller got: java.util.concurrent.ExecutionException: java.util.concurrent.StructuredTaskScope$CancelledByTimeoutException
+quotes so far at 300 ms: 302 ms
+[Quote[supplier=aurora, hotelId=h-42, cents=14900], Quote[supplier=birch, hotelId=h-42, cents=13900]]
+  aurora  completed=1 interrupted=0
+  birch   completed=1 interrupted=0
+  cobalt  completed=0 interrupted=1

@@ -1,0 +1,7 @@
+# V30 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch10.TimeoutsKt 
+timed out: Timed out waiting for 100 ms
+delay: 107 ms
+result: done
+Thread.sleep: 505 ms
+timed out: Timed out waiting for 100 ms
+runInterruptible: 106 ms

@@ -1,0 +1,6 @@
+# V23 | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.ScopePolicies first
+first quote: 166 ms
+Quote[supplier=aurora, hotelId=h-42, cents=14900]
+  aurora  completed=1 interrupted=0
+  birch   completed=0 interrupted=1
+  cobalt  completed=0 interrupted=1

@@ -1,0 +1,159 @@
+# V08a | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch03.DeadlockDemo --args="opposite"
+still waiting for each other after 2 seconds
+93547:
+2026-12-25 09:24:44
+Full thread dump OpenJDK 64-Bit Server VM (25.0.5.1+5-LTS mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment (25.0.5.1+5) (build 25.0.5.1+5-LTS)
+
+Threads class SMR info:
+_java_thread_list=0x0000007923022a40, length=14, elements={
+0x0000000104a89810, 0x0000000104aa3270, 0x0000007923934000, 0x0000007923934800,
+0x0000007923935000, 0x0000007923935800, 0x000000792287e800, 0x000000792287f200,
+0x0000007923936000, 0x0000007923936800, 0x0000007923937000, 0x0000007923937800,
+0x000000792394c000, 0x000000792394d000
+}
+
+"main" #3 [4611] prio=5 os_prio=31 cpu=46.48ms elapsed=4.24s tid=0x0000000104a89810 nid=4611 waiting on condition  [0x000000016bf8a000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.5.1/Native Method)
+	- parking to wait for  <0x0000007020499f80> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@25.0.5.1/LockSupport.java:369)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@25.0.5.1/AbstractQueuedSynchronizer.java:520)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@25.0.5.1/ForkJoinPool.java:4364)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@25.0.5.1/ForkJoinPool.java:4310)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@25.0.5.1/AbstractQueuedSynchronizer.java:1752)
+	at java.lang.ProcessImpl.waitFor(java.base@25.0.5.1/ProcessImpl.java:423)
+	at nightjar.ch03.DeadlockDemo.printThreadDump(DeadlockDemo.java:76)
+	at nightjar.ch03.DeadlockDemo.main(DeadlockDemo.java:66)
+
+"Reference Handler" #14 [29187] daemon prio=10 os_prio=31 cpu=0.10ms elapsed=4.23s tid=0x0000000104aa3270 nid=29187 waiting on condition  [0x000000016d102000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.5.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.5.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.5.1/Reference.java:208)
+
+"Finalizer" #15 [24579] daemon prio=8 os_prio=31 cpu=0.04ms elapsed=4.23s tid=0x0000007923934000 nid=24579 in Object.wait()  [0x000000016d30e000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x0000007020402358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:215)
+	- locked <0x0000007020402358> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.5.1/Finalizer.java:165)
+
+"Signal Dispatcher" #16 [24835] daemon prio=9 os_prio=31 cpu=0.13ms elapsed=4.23s tid=0x0000007923934800 nid=24835 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #17 [28675] daemon prio=9 os_prio=31 cpu=0.17ms elapsed=4.23s tid=0x0000007923935000 nid=28675 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #18 [25603] daemon prio=9 os_prio=31 cpu=0.35ms elapsed=4.23s tid=0x0000007923935800 nid=25603 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #19 [28163] daemon prio=9 os_prio=31 cpu=3.19ms elapsed=4.23s tid=0x000000792287e800 nid=28163 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #22 [26115] daemon prio=9 os_prio=31 cpu=11.31ms elapsed=4.23s tid=0x000000792287f200 nid=26115 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #23 [27907] daemon prio=9 os_prio=31 cpu=0.02ms elapsed=4.23s tid=0x0000007923936000 nid=27907 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #24 [27395] daemon prio=8 os_prio=31 cpu=0.04ms elapsed=4.23s tid=0x0000007923936800 nid=27395 in Object.wait()  [0x000000016e162000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x0000007020412ac8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:201)
+	- locked <0x0000007020412ac8> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.5.1/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"ana" #25 [26883] daemon prio=5 os_prio=31 cpu=0.17ms elapsed=4.23s tid=0x0000007923937000 nid=26883 waiting for monitor entry  [0x000000016e36e000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at nightjar.ch03.DeadlockDemo.moveBooking(DeadlockDemo.java:25)
+	- waiting to lock <0x000000702041af70> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	- locked <0x000000702041af28> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	at nightjar.ch03.DeadlockDemo.lambda$main$0(DeadlockDemo.java:57)
+	at nightjar.ch03.DeadlockDemo$$Lambda/0x0000070001040428.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"ben" #26 [32771] daemon prio=5 os_prio=31 cpu=0.04ms elapsed=4.23s tid=0x0000007923937800 nid=32771 waiting for monitor entry  [0x000000016e57a000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at nightjar.ch03.DeadlockDemo.moveBooking(DeadlockDemo.java:25)
+	- waiting to lock <0x000000702041af28> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	- locked <0x000000702041af70> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	at nightjar.ch03.DeadlockDemo.lambda$main$1(DeadlockDemo.java:60)
+	at nightjar.ch03.DeadlockDemo$$Lambda/0x0000070001041800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+"process reaper (pid 93548)" #27 [33283] daemon prio=10 os_prio=31 cpu=0.12ms elapsed=0.19s tid=0x000000792394c000 nid=33283 runnable  [0x000000016e5ba000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ProcessHandleImpl.waitForProcessExit0(java.base@25.0.5.1/Native Method)
+	at java.lang.ProcessHandleImpl$1.run(java.base@25.0.5.1/ProcessHandleImpl.java:147)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.5.1/ThreadPoolExecutor.java:1090)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.5.1/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"Attach Listener" #28 [33539] daemon prio=9 os_prio=31 cpu=0.50ms elapsed=0.10s tid=0x000000792394d000 nid=33539 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Thread" os_prio=31 cpu=0.28ms elapsed=4.24s tid=0x00000079228c9c00 nid=19203 runnable  
+
+"VM Periodic Task Thread" os_prio=31 cpu=0.13ms elapsed=4.24s tid=0x00000079228c9800 nid=17167 waiting on condition  
+
+"G1 Service" os_prio=31 cpu=0.23ms elapsed=4.24s tid=0x00000079238b4500 nid=21507 runnable  
+
+"G1 Refine#0" os_prio=31 cpu=0.02ms elapsed=4.24s tid=0x00000079238b4000 nid=16643 runnable  
+
+"G1 Conc#0" os_prio=31 cpu=0.01ms elapsed=4.24s tid=0x0000000104a953c0 nid=13827 runnable  
+
+"G1 Main Marker" os_prio=31 cpu=0.01ms elapsed=4.24s tid=0x0000000104a94900 nid=14339 runnable  
+
+"GC Thread#0" os_prio=31 cpu=0.01ms elapsed=4.24s tid=0x0000000104a938c0 nid=14851 runnable  
+
+JNI global refs: 9, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"ana":
+  waiting to lock monitor 0x00000079228d2920 (object 0x000000702041af70, a nightjar.ch03.DeadlockDemo$HotelRooms),
+  which is held by "ben"
+
+"ben":
+  waiting to lock monitor 0x00000079228d2840 (object 0x000000702041af28, a nightjar.ch03.DeadlockDemo$HotelRooms),
+  which is held by "ana"
+
+Java stack information for the threads listed above:
+===================================================
+"ana":
+	at nightjar.ch03.DeadlockDemo.moveBooking(DeadlockDemo.java:25)
+	- waiting to lock <0x000000702041af70> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	- locked <0x000000702041af28> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	at nightjar.ch03.DeadlockDemo.lambda$main$0(DeadlockDemo.java:57)
+	at nightjar.ch03.DeadlockDemo$$Lambda/0x0000070001040428.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+"ben":
+	at nightjar.ch03.DeadlockDemo.moveBooking(DeadlockDemo.java:25)
+	- waiting to lock <0x000000702041af28> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	- locked <0x000000702041af70> (a nightjar.ch03.DeadlockDemo$HotelRooms)
+	at nightjar.ch03.DeadlockDemo.lambda$main$1(DeadlockDemo.java:60)
+	at nightjar.ch03.DeadlockDemo$$Lambda/0x0000070001041800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+
+Found 1 deadlock.
+

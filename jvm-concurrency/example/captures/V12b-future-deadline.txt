@@ -1,0 +1,6 @@
+# V12b | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch05.FutureStayPage --args="deadline"
+stay page: 308 ms
+quotes: [aurora, birch]
+best: Quote[supplier=birch, hotelId=h-42, cents=13900]
+cobalt when the page was ready: CallStats[started=1, completed=0, interrupted=0, rejected=0, maxConcurrent=1]
+cobalt after close():           CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]

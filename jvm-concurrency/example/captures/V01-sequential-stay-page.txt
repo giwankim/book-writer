@@ -1,0 +1,8 @@
+# V01 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch01.SequentialStayPage
+catalog      9 ->    94 ms
+reviews    103 ->   224 ms
+aurora     225 ->   381 ms
+birch      381 ->   633 ms
+cobalt     634 ->  1034 ms
+stay page: 1028 ms
+best: Quote[supplier=cobalt, hotelId=h-42, cents=12900]

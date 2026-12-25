@@ -1,0 +1,4 @@
+# V40 | JDK 25 | ./gradlew :spring-app:test --tests LastRoomProbe
+2000 rounds, 8 guests, 1 room
+  @Synchronized + @Transactional: 4 rounds oversold
+  conditional update:             0 rounds oversold

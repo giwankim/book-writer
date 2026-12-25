@@ -1,0 +1,5 @@
+# V26 | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.TraceContext 
+handler:            req-7f3a
+forked subtask:     req-7f3a
+submitted to an executor: bound = false
+after the call:     bound = false

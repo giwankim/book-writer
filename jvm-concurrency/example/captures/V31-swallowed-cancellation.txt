@@ -1,0 +1,6 @@
+# V31 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch10.SwallowedCancellationKt 
+runCatching:
+  saved price 0
+  canceled
+catch SupplierException:
+  canceled

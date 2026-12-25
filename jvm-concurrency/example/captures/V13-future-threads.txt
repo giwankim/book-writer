@@ -1,0 +1,7 @@
+# V13 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch05.FutureSurprises --args="threads"
+supplyAsync(task):            ForkJoinPool.commonPool-worker-1
+supplyAsync(task, pool):      supplier-1
+thenApply, already finished:  main
+thenApply, not finished yet:  supplier-2
+thenApplyAsync:               ForkJoinPool.commonPool-worker-1
+parallel stream started in a virtual thread also uses: [ForkJoinPool.commonPool-worker-N]

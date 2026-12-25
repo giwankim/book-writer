@@ -1,0 +1,15 @@
+# V47 | JDK 25 | java --enable-native-access=ALL-UNNAMED -XX:+EnableDynamicAgentLoading -Dkotlinx.coroutines.debug -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch13.StuckCoroutinesKt
+frames mentioning waitForPrice in a thread dump: 0
+Coroutines dump 2026/12/25 09:28:36
+
+Coroutine "coroutine#1":BlockingCoroutine{Active}@f0c8a99, state: RUNNING
+	at java.base/java.lang.Thread.getStackTrace(Thread.java:2193)
+	at kotlinx.coroutines.debug.internal.DebugProbesImpl.enhanceStackTraceWithThreadDumpImpl(DebugProbesImpl.kt:339)
+	at kotlinx.coroutines.debug.internal.DebugProbesImpl.dumpCoroutinesSynchronized(DebugProbesImpl.kt:294)
+	at kotlinx.coroutines.debug.internal.DebugProbesImpl.dumpCoroutines(DebugProbesImpl.kt:266)
+	at kotlinx.coroutines.debug.DebugProbes.dumpCoroutines(DebugProbes.kt:181)
+	at nightjar.ch13.StuckCoroutinesKt$main$1.invokeSuspend(StuckCoroutines.kt:29)
+
+Coroutine "refresh-h-42#2":StandaloneCoroutine{Active}@740cae06, state: SUSPENDED
+	at nightjar.ch13.StuckCoroutinesKt.waitForPrice(StuckCoroutines.kt:16)
+	at nightjar.ch13.StuckCoroutinesKt$main$1$stuck$1.invokeSuspend(StuckCoroutines.kt:22)

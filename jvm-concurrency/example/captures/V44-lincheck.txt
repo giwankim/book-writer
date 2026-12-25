@@ -1,0 +1,26 @@
+# V44 | JDK 25 | ./gradlew :coroutines:test --tests InventoryLincheckTest  (excerpt: result and interleaving; the full output also has a detailed trace)
+= Invalid execution results =
+| --------------------------- |
+|   Thread 1   |   Thread 2   |
+| --------------------------- |
+| book(): true | book(): true |
+| --------------------------- |
+
+The following interleaving leads to the error:
+| --------------------------------------- |
+|   Thread 1   |         Thread 2         |
+| --------------------------------------- |
+|              | book(): true             |
+|              |   inventory.book(): true |
+|              |     rooms ➜ 1            |
+|              |     betweenCheckAndAct() |
+|              |     switch               |
+| book(): true |                          |
+|              |     rooms ➜ 0            |
+|              |     rooms = -1           |
+|              |   result: true           |
+| --------------------------------------- |
+
+InventoryLincheckTest > racy inventory does not() PASSED
+InventoryLincheckTest > atomic inventory survives every order Lincheck tries() PASSED
+(atomic run printed scenarios 1 to 100 of 100)

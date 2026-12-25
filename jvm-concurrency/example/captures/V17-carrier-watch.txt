@@ -1,0 +1,5 @@
+# V17 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch06.CarrierWatch
+VirtualThread[#26]/runnable@ForkJoinPool-1-worker-1  ->  worker-10
+VirtualThread[#28]/runnable@ForkJoinPool-1-worker-2  ->  worker-1
+VirtualThread[#31]/runnable@ForkJoinPool-1-worker-3  ->  worker-3
+1000 virtual threads ran on 10 carriers (10 processors)

@@ -1,0 +1,9 @@
+# V35 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch11.QuoteStreamKt 
+flow created: cobalt started=0 completed=0 canceled=0
+  164 ms  aurora 14900
+  265 ms  birch 13900
+  415 ms  cobalt 12900
+collected twice: cobalt started=2 completed=2 canceled=0
+  Quote[supplier=aurora, hotelId=h-42, cents=14900]
+first(): 171 ms
+after first(): cobalt started=1 completed=0 canceled=1

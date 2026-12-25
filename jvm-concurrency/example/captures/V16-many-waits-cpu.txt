@@ -1,0 +1,4 @@
+# V16 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch06.ManyWaits --args="cpu"
+warm-up: 555 ms
+10 platform threads: 2550 ms
+one virtual thread per task: 2598 ms

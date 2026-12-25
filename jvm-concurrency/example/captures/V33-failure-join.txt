@@ -1,0 +1,7 @@
+# V33 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch10.FailurePropagationKt join
+  handler saw: birch is down
+join():    Success(kotlin.Unit)
+joinAll(): Success(kotlin.Unit)
+isCompleted=true isCancelled=true
+Deferred.join():  Success(kotlin.Unit)
+Deferred.await(): Failure(nightjar.common.SupplierException: birch is down)

@@ -1,0 +1,6 @@
+# V28 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch09.BlockingDispatchersKt 
+10 processors
+Dispatchers.Default           10 at a time
+Dispatchers.IO                64 at a time
+IO.limitedParallelism(100)   100 at a time
+virtual thread dispatcher    300 at a time

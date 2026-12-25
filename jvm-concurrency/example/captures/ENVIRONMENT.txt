@@ -1,0 +1,5 @@
+ProductName:		macOS ProductVersion:		27.3 BuildVersion:		26C62 
+Apple M2 Pro
+cores: 10
+JDK 25.0.5.1 (LTS), JDK 27.0.1.1, Kotlin 2.5.0, kotlinx.coroutines 1.11.0, Gradle 9.9.4, Spring Boot 4.2.1
+Captured 2026-12-25. Each file is one run on one laptop.

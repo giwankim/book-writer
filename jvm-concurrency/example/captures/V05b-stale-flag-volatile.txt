@@ -1,0 +1,2 @@
+# V05b | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch02.StaleFlag --args="volatile"
+volatile field: worker stopped

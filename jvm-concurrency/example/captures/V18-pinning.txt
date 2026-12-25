@@ -1,0 +1,4 @@
+# V18 | JDK 21, then JDK 25 | java PinningDemo.java
+openjdk version "21" 2023-09-19
+JDK 21, 10 processors: 40 tasks of 500 ms took 2022 ms
+JDK 25, 10 processors: 40 tasks of 500 ms took 515 ms

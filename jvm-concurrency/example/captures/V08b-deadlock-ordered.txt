@@ -1,0 +1,2 @@
+# V08b | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch03.DeadlockDemo --args="ordered"
+done: h-42=5 h-77=5

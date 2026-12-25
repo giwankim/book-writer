@@ -1,0 +1,29 @@
+# V45b | JDK 27 | java -cp "core-java/build/install/core-java/lib/*" nightjar.ch13.StuckService lock
+Thread.print mentions request-*:            0
+Thread.dump_to_file -format=json, request-*: 1000
+--- one virtual thread in the JSON dump
+          {
+            "tid": 535,
+            "time": "2026-12-25T00:27:08.112903Z",
+            "virtual": true,
+            "name": "request-500",
+            "state": "WAITING",
+            "parkBlocker": {
+              "object": "java.util.concurrent.locks.ReentrantLock$NonfairSync@4d6f2607",
+              "owner": 3
+            },
+            "stack": [
+              "java.base\/java.lang.VirtualThread.park(VirtualThread.java:765)",
+              "java.base\/java.lang.System$1.parkVirtualThread(System.java:2303)",
+              "java.base\/java.util.concurrent.locks.LockSupport.park(LockSupport.java:221)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:790)",
+              "java.base\/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:1031)",
+              "java.base\/java.util.concurrent.locks.ReentrantLock$Sync.lock(ReentrantLock.java:154)",
+              "java.base\/java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:323)",
+              "nightjar.ch13.StuckService.lambda$lock$0(StuckService.java:16)",
+              "java.base\/java.lang.VirtualThread.run(VirtualThread.java:470)"
+            ]
+          },
+--- Thread.vthread_scheduler
+94010:
+java.util.concurrent.ForkJoinPool@53921fac[Running, parallelism = 10, size = 10, active = 0, running = 0, steals = 1001, tasks = 0, submissions = 0]

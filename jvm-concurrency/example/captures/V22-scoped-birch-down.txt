@@ -1,0 +1,6 @@
+# V22 | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.ScopedStayPage birch-down
+stay page: 115 ms
+caller got: java.util.concurrent.ExecutionException: nightjar.common.SupplierException: birch is down
+aurora when the caller left: CallStats[started=1, completed=0, interrupted=1, rejected=0, maxConcurrent=1]
+cobalt when the caller left: CallStats[started=1, completed=0, interrupted=1, rejected=0, maxConcurrent=1]
+cobalt 500 ms later:         CallStats[started=1, completed=0, interrupted=1, rejected=0, maxConcurrent=1]

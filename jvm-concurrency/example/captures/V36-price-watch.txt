@@ -1,0 +1,13 @@
+# V36 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch11.PriceWatchKt 
+StateFlow reader saw: [12900, 13300, 13700, 13900]
+  send  1 at   0 ms
+  send  2 at   8 ms
+  send  3 at   8 ms
+  send  4 at   8 ms
+  send  5 at   8 ms
+  send  6 at  64 ms  (waited)
+  send  7 at 117 ms  (waited)
+  send  8 at 171 ms  (waited)
+  send  9 at 226 ms  (waited)
+  send 10 at 279 ms  (waited)
+Channel reader got:   [13000, 13100, 13200, 13300, 13400, 13500, 13600, 13700, 13800, 13900]

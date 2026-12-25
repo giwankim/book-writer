@@ -1,0 +1,2 @@
+# V05a | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch02.StaleFlag --args="plain"
+plain field: worker is still spinning 2 seconds after stop = true

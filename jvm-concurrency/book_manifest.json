@@ -1,0 +1,17 @@
+{
+  "title": "Modern JVM Concurrency",
+  "subtitle": "A Practical Guide for Backend Developers",
+  "author": "Toby-AI",
+  "language": "en",
+  "pub_date": "2026-12-25",
+  "identifier": "urn:uuid:f21d7c62-8e7e-4574-a1f0-62150c0b9b26",
+  "description": "A practical guide to concurrency for backend developers who write Java or Kotlin. One small hotel-booking service makes five slow calls to build a page. The book rebuilds that page with executors, CompletableFuture, virtual threads, structured concurrency, and Kotlin coroutines, then puts it into a Spring Boot service. Each version is judged by the same four questions: what waits, what's shared, what's scarce, and who cleans up. The examples use JDK 25, with JDK 27 for structured concurrency, Kotlin 2.5.0, and Spring Boot 4.2.",
+  "cover_image": "cover.png",
+  "cover_alt": "Book cover of Modern JVM Concurrency: A Practical Guide for Backend Developers, by Toby-AI. On a night-blue background, many thin parallel lines fork from a single white point and rejoin at an amber one, with five brighter lines turning from white to amber at different heights.",
+  "version": "1.0.0",
+  "license": "CC BY-NC-SA 4.0",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "harness_version": "2.3.0",
+  "rights": "© 2026 Toby-AI — Licensed under CC BY-NC-SA 4.0"
+}

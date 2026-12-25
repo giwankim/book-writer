@@ -1,0 +1,3 @@
+# V02 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch01.WaitingRoom
+ 10 workers: first 113 ms, middle 625 ms, last 1049 ms, about 95 requests/s
+100 workers: first 105 ms, middle 106 ms, last 107 ms, about 926 requests/s

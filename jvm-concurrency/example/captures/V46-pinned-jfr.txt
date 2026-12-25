@@ -1,0 +1,18 @@
+# V46 | JDK 25 | java -XX:StartFlightRecording:filename=pinned.jfr -cp "core-java/build/install/core-java/lib/*" nightjar.ch13.StuckService pinned; jfr print --events jdk.VirtualThreadPinned pinned.jfr
+rate 15
+jdk.VirtualThreadPinned {
+  startTime = 09:28:36.839 (2026-12-25)
+  duration = 110 ms
+  blockingOperation = "LockSupport.park"
+  pinnedReason = "VM call to nightjar.ch13.StuckService$SlowToLoad.<clinit> on stack"
+  carrierThread = "ForkJoinPool-1-worker-1" (javaThreadId = 31)
+  eventThread = "request-1" (javaThreadId = 30, virtual)
+  stackTrace = [
+    java.lang.VirtualThread.parkOnCarrierThread(boolean, long) line: 833
+    java.lang.VirtualThread.parkNanos(long) line: 801
+    java.lang.VirtualThread.sleepNanos(long) line: 983
+    java.lang.Thread.sleepNanos(long) line: 507
+    java.lang.Thread.sleep(long) line: 540
+  ]
+}
+

@@ -1,0 +1,8 @@
+# V25 | JDK 25 | java --enable-preview -cp "structured-25/build/install/structured-25/lib/*" nightjar.ch08lts.ScopedStayPage25 
+ok: 420 ms
+best: Quote[supplier=cobalt, hotelId=h-42, cents=12900]
+birch down: 108 ms
+caller got: java.util.concurrent.StructuredTaskScope$FailedException: nightjar.common.SupplierException: birch is down
+cobalt: CallStats[started=1, completed=0, interrupted=1, rejected=0, maxConcurrent=1]
+timeout: 306 ms
+caller got: java.util.concurrent.StructuredTaskScope$TimeoutException

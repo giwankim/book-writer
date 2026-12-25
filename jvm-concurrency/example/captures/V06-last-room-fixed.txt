@@ -1,0 +1,5 @@
+# V06 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch03.LastRoomFixed
+racy:         3 double bookings
+synchronized: 0 double bookings
+lock:         0 double bookings
+atomic:       0 double bookings

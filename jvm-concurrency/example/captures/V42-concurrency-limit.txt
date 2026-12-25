@@ -1,0 +1,2 @@
+# V42 | JDK 25 | ./gradlew :spring-app:test --tests ConcurrencyLimitProbe
+200 calls: 1135 ms, CallStats[started=200, completed=200, interrupted=0, rejected=0, maxConcurrent=10]

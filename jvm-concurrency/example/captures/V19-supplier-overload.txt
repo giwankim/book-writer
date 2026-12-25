@@ -1,0 +1,4 @@
+# V19 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch07.SupplierOverload
+no limit:              ok=10 rejected=190 gaveUp=0 maxConcurrent=10, 62 ms
+semaphore:             ok=200 rejected=0 gaveUp=0 maxConcurrent=10, 1088 ms
+semaphore, 300 ms max: ok=60 rejected=0 gaveUp=140 maxConcurrent=10, 324 ms

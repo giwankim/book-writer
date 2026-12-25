@@ -1,0 +1,5 @@
+# V11 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch04.ExecutorStayPage --args="birch-down"
+stay page: 158 ms
+caller got: nightjar.common.SupplierException: birch is down
+cobalt when the caller left: CallStats[started=1, completed=0, interrupted=0, rejected=0, maxConcurrent=1]
+cobalt after close():        CallStats[started=1, completed=1, interrupted=0, rejected=0, maxConcurrent=1]

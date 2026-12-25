@@ -1,0 +1,3 @@
+# V43 | JDK 25 | ./gradlew :coroutines:test --tests BestEffortQuotesTest
+virtual time 300 ms, real time 13 ms
+BestEffortQuotesTest > cobalt misses a 300 ms deadline() PASSED

@@ -1,0 +1,6 @@
+# V34 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch10.BestEffortQuotesKt 
+all suppliers up: 317 ms
+  [aurora=14900, birch=13900], best 13900
+  cobalt started=1 completed=0 canceled=1
+birch down: 306 ms
+  [aurora=14900]

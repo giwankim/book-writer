@@ -1,0 +1,4 @@
+# V03 | JDK 25 | ./gradlew -q :core-java:run -Pmain=nightjar.ch02.LastRoom --args="forced"
+ana=true ben=true roomsLeft=-1
+ana=true ben=true roomsLeft=-1
+ana=true ben=true roomsLeft=-1

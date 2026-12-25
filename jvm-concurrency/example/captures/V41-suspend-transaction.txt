@@ -1,0 +1,17 @@
+# V41 | JDK 25 | ./gradlew :spring-app:test --tests SuspendTransactionProbe
+@Transactional fun
+  [log] Creating new transaction
+  before insert: transaction active=true on caller
+  another connection sees 0 row(s) during the wait
+  after sleep: transaction active=true on caller
+  [log] Initiating transaction rollback
+  caller got: something failed after the insert
+  rows left afterwards: 0
+@Transactional suspend fun
+  [log] Creating new transaction
+  [log] Initiating transaction commit
+  before insert: transaction active=false on caller @coroutine#2
+  another connection sees 1 row(s) during the wait
+  after delay: transaction active=false on caller @coroutine#2
+  caller got: something failed after the insert
+  rows left afterwards: 1

@@ -1,0 +1,5 @@
+# V37 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch11.SharedStateGatesKt 
+limitedParallelism(1): 9 of 1000
+Mutex:                 1000 of 1000
+Mutex inside itself:   null after 200 ms
+Semaphore(10):         CallStats[started=200, completed=200, interrupted=0, rejected=0, maxConcurrent=10]

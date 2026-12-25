@@ -1,0 +1,13 @@
+# V32 | JDK 25 | java -cp "coroutines/build/install/coroutines/lib/*" nightjar.ch10.FailurePropagationKt scopes
+coroutineScope
+  took: 113 ms
+  caller got: birch is down
+  cobalt started=1 completed=0 canceled=1
+supervisorScope
+  birch: birch is down
+  cobalt: Quote[supplier=cobalt, hotelId=h-42, cents=12900]
+  took: 414 ms
+  cobalt started=1 completed=1 canceled=0
+launch { withTimeout(...) }
+  child canceled = true, and nobody was told
+  parent finished normally

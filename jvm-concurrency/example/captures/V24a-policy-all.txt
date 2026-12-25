@@ -1,0 +1,3 @@
+# V24a | JDK 27 | java --enable-preview -cp "structured/build/install/structured/lib/*" nightjar.ch08.ScopePolicies all
+all quotes: 416 ms
+[Quote[supplier=aurora, hotelId=h-42, cents=14900], Quote[supplier=birch, hotelId=h-42, cents=13900], Quote[supplier=cobalt, hotelId=h-42, cents=12900]]
