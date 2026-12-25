@@ -1,0 +1,17 @@
+{
+  "title": "Eleven Systems on a Whiteboard",
+  "subtitle": "System Design Interviews for Backend Engineers",
+  "author": "Toby-AI",
+  "language": "en",
+  "pub_date": "2026-12-25",
+  "identifier": "urn:uuid:3cef154e-0c28-4f86-8567-ec2cf61785c1",
+  "description": "Eleven system design interview problems, each worked from numbered requirements to a small design that meets them, and then to the places where it breaks. For mid-level and senior backend engineers: a URL shortener, a rate limiter, ticket booking, payments, a job scheduler, a news feed, a key-value store, chat, file storage, ride-hailing, and click aggregation, with the arithmetic, SQL, and failure cases that let you defend a choice when the interviewer pushes back.",
+  "cover_image": "cover.png",
+  "cover_alt": "A whiteboard sketch of eleven connected boxes, databases, and a queue in teal marker, with one broken link crossed out in red, beneath the title Eleven Systems on a Whiteboard",
+  "version": "1.0.0",
+  "license": "CC BY-NC-SA 4.0",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "harness_version": "2.3.0",
+  "rights": "© 2026 Toby-AI — Licensed under CC BY-NC-SA 4.0"
+}
