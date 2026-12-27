@@ -1,0 +1,55 @@
+# command: ./mat-spring.sh
+# date: 2026-12-27 14:08:57 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+
+dominator_tree
+io.micrometer.core.instrument.simple.SimpleMeterRegistry                                  156,611,416
+org.springframework.cache.concurrent.ConcurrentMapCacheManager                             90,594,768
+waybill.index.CompactIndex                                                                 62,994,456
+waybill.spring.ParcelService                                                                3,989,928
+jdk.internal.loader.ClassLoaders$AppClassLoader                                             3,096,576
+org.springframework.beans.factory.support.DefaultListableBeanFactory                        2,142,232
+java.util.zip.ZipFile$Source                                                                1,651,352
+org.springframework.beans.factory.support.DefaultListableBeanFactory                          567,312
+jdk.internal.loader.ClassLoaders$PlatformClassLoader                                          392,976
+class sun.util.locale.provider.LocaleServiceProviderPool                                      365,392
+java.util.zip.ZipFile$Source                                                                  353,704
+class java.lang.invoke.MethodType                                                             275,728
+
+path2gc SELECT * FROM org.springframework.cache.concurrent.ConcurrentMapCache
+org.springframework.cache.concurrent.ConcurrentMapCache                                    90,594,416
+|- val java.util.concurrent.ConcurrentHashMap$Node                                         90,594,448
+|  |- [17] java.util.concurrent.ConcurrentHashMap$Node[32]                                 90,594,592
+|  |  |- table java.util.concurrent.ConcurrentHashMap                                      90,594,680
+|  |  |  |- cacheMap org.springframework.cache.concurrent.ConcurrentMapCacheManager        90,594,768
+|  |  |  |  |- val java.util.concurrent.ConcurrentHashMap$Node                                     32
+|  |  |  |  |  |- next java.util.concurrent.ConcurrentHashMap$Node                                104
+|  |  |  |  |  |  |- [173] java.util.concurrent.ConcurrentHashMap$Node[512]                   327,304
+|  |  |  |  |  |  |  |- table java.util.concurrent.ConcurrentHashMap                          327,368
+|  |  |  |  |  |  |  |  |- singletonObjects org.springframework.beans.factory.support.De    2,142,232
+|  |  |  |  |  |  |  |  |  |- <Java Local> java.lang.Thread  main Thread                       91,024
+|  |  |  |  |  |  |  |  |  |- beanFactory org.springframework.boot.web.server.servlet.co        8,360
+|  |  |  |  |  |  |  |  |  |- beanFactory org.springframework.boot.SpringApplication$Fac           24
+|  |  |  |  |- cacheManager org.springframework.cache.interceptor.SimpleCacheResolver              16
+
+path2gc SELECT * FROM waybill.index.CompactIndex
+waybill.index.CompactIndex                                                                 62,994,456
+|- index waybill.spring.DayReplayRunner                                                            32
+|  |- <Java Local> java.lang.Thread  main Thread                                               91,024
+|  |- [0] java.lang.Object[1]                                                                      24
+|  |- [40] java.lang.Object[64]                                                                   272
+|- val java.util.concurrent.ConcurrentHashMap$Node                                                 32
+
+path2gc SELECT * FROM io.micrometer.core.instrument.simple.SimpleMeterRegistry
+io.micrometer.core.instrument.simple.SimpleMeterRegistry                                  156,611,416
+|- meters waybill.spring.PageViews                                                                 24
+|  |- pageViews waybill.spring.ParcelService                                                3,989,928
+|  |  |- parcels waybill.spring.DayReplayRunner                                                    32
+|  |  |  |- <Java Local> java.lang.Thread  main Thread                                         91,024
+|  |  |  |- [0] java.lang.Object[1]                                                                24
+|  |  |  |- [40] java.lang.Object[64]                                                             272
+|- registry io.micrometer.core.instrument.binder.jvm.JvmGcMetrics$GcMetricsNotificationL           24
+|- val java.util.concurrent.ConcurrentHashMap$Node                                                 80
+|- [0] java.lang.Object[64]                                                                       272

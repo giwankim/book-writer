@@ -1,0 +1,17 @@
+# command: ./old-objects.sh -XX:+UseZGC
+# date: 2026-12-27 12:38:01 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+74811:
+Dumped recording, 521.6 kB written to:
+
+/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/out/P39ZGC/plain.jfr
+74811:
+Dumped recording, 927.9 kB written to:
+
+/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/out/P39ZGC/paths.jfr
+openjdk version "25.0.5.1" 2026-11-17 LTS
+plain.jfr: 0 jdk.OldObjectSample events, 0 with a GC root
+paths.jfr: 0 jdk.OldObjectSample events, 0 with a GC root
+

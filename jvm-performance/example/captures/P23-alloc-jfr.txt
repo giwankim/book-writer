@@ -1,0 +1,21 @@
+# command: ./jfr-lab.sh waybill.ch09.AllocRanking out/P23/alloc.jfr allocation-by-class
+# date: 2026-12-27 14:19:04 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.180s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.180s][info][jfr,startup] 
+[0.180s][info][jfr,startup] Use jcmd 55788 JFR.dump name=1 to copy recording data to file.
+allocated          objects             bytes
+Tick    2,071,731,000  97.9%    47,418 MB   7.9%
+int[]      41,434,620   2.0%   158,692 MB  26.4%
+byte[]      2,071,731   0.1%   395,182 MB  65.7%
+
+                             Allocation by Class
+
+Object Type                                               Allocation Pressure
+--------------------------------------------------------- -------------------
+byte[]                                                                 55.05%
+int[]                                                                  35.54%
+waybill.ch09.AllocRanking$Tick                                          9.40%
+java.util.concurrent.ConcurrentHashMap$Node[]                           0.00%

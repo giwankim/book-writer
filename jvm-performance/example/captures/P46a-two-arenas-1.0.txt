@@ -1,0 +1,26 @@
+# command: ./run-container.sh -n P46a-two-arenas-1.0 -r 1.0 -s none -e MALLOC_ARENA_MAX=2 -- -XX:+UseG1GC -XX:InitialRAMPercentage=80 -XX:MaxRAMPercentage=80 '-Xlog:gc*:file=out/P46a-two-arenas-1.0/gc.log:time,uptime,level,tags'
+# date: 2026-12-27 15:08:11 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings none, extra: -XX:+UseG1GC -XX:InitialRAMPercentage=80 -XX:MaxRAMPercentage=80 -Xlog:gc*:file=out/P46a-two-arenas-1.0/gc.log:time,uptime,level,tags
+MALLOC_ARENA_MAX=2
+Waybill 1.0 ready on port 8080 after 1,252 ms
+
+measured from 2026-12-27T06:08:23.648227713Z to 2026-12-27T06:08:53.648227713Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.36      4.84     11.63     24.72
+page          24,000      0.37      2.81     11.26     21.01
+scan           5,700      0.27      1.88     11.50     18.75
+manifest         300      6.58     10.46     24.72     24.72
+5xx: 0   no answer: 0
+
+allocation rate   141 MB/s
+heap after GC     182 MB
+pauses            256, 606.6 ms in total, longest 5.6 ms
+CPU in pauses     0.59 s
+   256  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+memory.current    489 MB, peak 494 MB
+throttled         0 periods, 0.0 s (before that: 82, 47.0 s)
+server alive at the end of the load

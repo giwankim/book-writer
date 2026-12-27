@@ -1,0 +1,41 @@
+# command: ./run-spring.sh -n S04-spring-1.2-run2 -r 1.2 -m 'curl -s "localhost:8081/actuator/metrics/jvm.buffer.memory.used?tag=id:direct"; echo'
+# date: 2026-12-27 13:42:49 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+2026-12-27T13:42:50.229+09:00  INFO 98650 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 98650 (/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/spring-app/build/extracted/spring-app.jar started by gwk in /Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example)
+2026-12-27T13:42:50.231+09:00  INFO 98650 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T13:42:50.733+09:00  INFO 98650 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-27T13:42:50.738+09:00  INFO 98650 --- [waybill] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T13:42:50.739+09:00  INFO 98650 --- [waybill] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-27T13:42:50.754+09:00  INFO 98650 --- [waybill] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 489 ms
+2026-12-27T13:42:52.477+09:00  INFO 98650 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-27T13:42:52.504+09:00  INFO 98650 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-27T13:42:52.505+09:00  INFO 98650 --- [waybill] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T13:42:52.505+09:00  INFO 98650 --- [waybill] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-27T13:42:52.507+09:00  INFO 98650 --- [waybill] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 29 ms
+2026-12-27T13:42:52.513+09:00  INFO 98650 --- [waybill] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-27T13:42:52.528+09:00  INFO 98650 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-27T13:42:52.533+09:00  INFO 98650 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Started WaybillApplicationKt in 2.476 seconds (process running for 2.633)
+Waybill 1.2 ready on port 8080 after 2,672 ms
+settings S
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/S04-spring-1.2-run2/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/S04-spring-1.2-run2/dumps -XX:+ExitOnOutOfMemoryError -Dwaybill.release=1.2 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/S04-spring-1.2-run2/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -jar spring-app/build/extracted/spring-app.jar
+{"availableTags":[],"baseUnit":"bytes","description":"An estimate of the memory that the Java virtual machine is using for this buffer pool","measurements":[{"statistic":"VALUE","value":0.0}],"name":"jvm.buffer.memory.used"}
+
+measured from 2026-12-27T04:43:02.791430Z to 2026-12-27T04:43:32.791430Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.23      2.81     19.60     49.89
+page          24,000      0.23      1.82     19.09     49.89
+scan           5,700      0.21      1.66     20.19     48.77
+manifest         300      2.68      8.44     11.22     11.22
+5xx: 0   no answer: 0
+
+CPU               0.25 cores (7.6 s)
+allocation rate   78 MB/s
+heap after GC     96 MB
+pauses            6, 22.9 ms in total, longest 6.0 ms
+CPU in pauses     0.16 s
+     6  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+RSS               8 MB, peak 757 MB
+NMT total         716 MB committed, 2199 MB reserved

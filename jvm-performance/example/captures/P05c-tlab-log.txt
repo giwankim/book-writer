@@ -1,0 +1,13 @@
+# command: java -XX:+UseParallelGC -Xmx512m -Xlog:gc+tlab=trace:stdout:uptime,tags -cp 'labs/build/stage/*' waybill.ch03.AllocationPath
+# date: 2026-12-27 15:03:32 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: excerpt of 4,414 lines; full output in out/P05/P05c-tlab-log-full.txt
+
+[1.534s][gc,tlab] TLAB: fill thread: 0x000000010314fb60 [id: 4611] desired_size: 3470KB slow allocs: 0  refill waste: 55520B alloc: 0.99970     3469KB refills: 1 waste  0.0% gc: 0B slow: 0B
+[1.534s][gc,tlab] TLAB: fill thread: 0x000000010314fb60 [id: 4611] desired_size: 3470KB slow allocs: 0  refill waste: 55520B alloc: 0.99970     6939KB refills: 2 waste  0.0% gc: 0B slow: 1032B
+...
+[1.546s][gc,tlab] TLAB: fill thread: 0x000000010314fb60 [id: 4611] desired_size: 3470KB slow allocs: 0  refill waste: 55520B alloc: 0.99970   173466KB refills: 50 waste  0.0% gc: 0B slow: 50568B
+[1.547s][gc,tlab] TLAB: fill thread: 0x000000010314fb60 [id: 4611] desired_size: 3470KB slow allocs: 0  refill waste: 55520B alloc: 0.99970   173516KB refills: 51 waste  0.0% gc: 0B slow: 51600B
+[1.547s][gc,tlab] GC(33) TLAB totals: thrds: 1  refills: 51 max: 51 slow allocs: 0 max 0 waste:  0.0% gc: 0B max: 0B slow: 52632B max: 52632B
+[1.547s][gc,tlab] GC(33) TLAB new size: thread: 0x000000010314fb60 [id: 4611] refills 50  alloc: 0.999703 desired_size: 444201 -> 444202

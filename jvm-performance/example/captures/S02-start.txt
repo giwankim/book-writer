@@ -1,0 +1,67 @@
+# command: ./spring-start.sh
+# date: 2026-12-27 13:44:16 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+training run
+spring.aot, 76 MB
+
+a: without the cache, run 1
+first answer after 2,613 ms
+requests      p50 us  p90 us
+Waybill 1.0 ready on port 8080 after 2,652 ms
+   1 -  200    1,323   2,937
+ 201 -  400      588     763
+ 401 -  600      462     583
+ 601 -  800      419     551
+ 801 - 1000      396     566
+1001 - 1200      349     461
+1201 - 1400      331     402
+1401 - 1600      315     407
+1601 - 1800      288     400
+1801 - 2000      253     311
+
+b: with the cache, run 1
+first answer after 1,846 ms
+requests      p50 us  p90 us
+Waybill 1.0 ready on port 8080 after 1,899 ms
+   1 -  200    1,204   2,931
+ 201 -  400      398     590
+ 401 -  600      298     410
+ 601 -  800      250     332
+ 801 - 1000      253     353
+1001 - 1200      237     332
+1201 - 1400      238     350
+1401 - 1600      209     269
+1601 - 1800      213     283
+1801 - 2000      222     283
+
+a: without the cache, run 2
+first answer after 2,601 ms
+requests      p50 us  p90 us
+Waybill 1.0 ready on port 8080 after 2,642 ms
+   1 -  200    1,002   1,847
+ 201 -  400      583     738
+ 401 -  600      481     592
+ 601 -  800      459     671
+ 801 - 1000      463   1,298
+1001 - 1200      341     446
+1201 - 1400      333     421
+1401 - 1600      327     546
+1601 - 1800      320     482
+1801 - 2000      266     328
+
+b: with the cache, run 2
+first answer after 1,903 ms
+requests      p50 us  p90 us
+Waybill 1.0 ready on port 8080 after 1,910 ms
+   1 -  200      690   1,370
+ 201 -  400      426     752
+ 401 -  600      323     652
+ 601 -  800      329     751
+ 801 - 1000      302     447
+1001 - 1200      251     369
+1201 - 1400      223     302
+1401 - 1600      206     270
+1601 - 1800      231     278
+1801 - 2000      228     314

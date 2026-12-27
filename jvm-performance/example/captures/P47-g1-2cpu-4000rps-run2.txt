@@ -1,0 +1,26 @@
+# command: ./run-container.sh -n P47-g1-2cpu-4000rps-run2 -r 1.5 -c 2 -q 4000 -m './container-cpu.sh 12' -- -XX:+UseG1GC
+# date: 2026-12-27 12:15:02 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C, extra: -XX:+UseG1GC
+CPU               0.44 cores (over 12 s)
+Waybill 1.5 ready on port 8080 after 1,141 ms
+
+measured from 2026-12-27T03:15:14.396385668Z to 2026-12-27T03:15:44.396385668Z
+open loop, 4,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all          120,000      0.22      3.65     13.36     46.66
+page          96,000      0.23      3.52     13.16     46.66
+scan          22,800      0.20      3.46     13.23     28.37
+manifest       1,200      2.44     11.17     20.58     24.77
+5xx: 0   no answer: 0
+
+allocation rate   174 MB/s
+heap after GC     53 MB
+pauses            34, 115.1 ms in total, longest 14.0 ms
+CPU in pauses     0.09 s
+    34  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    437 MB, peak 439 MB
+throttled         0 periods, 0.0 s (before that: 17, 2.8 s)
+server alive at the end of the load

@@ -1,0 +1,582 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main ValueClassBoxing -jvmArgsAppend -XX:-DoEscapeAnalysis -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc
+# date: 2026-12-27 13:31:56 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.asInterface
+
+# Run progress: 0.00% complete, ETA 00:00:16
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.317 ns/op
+# Warmup Iteration   2: 2.401 ns/op
+# Warmup Iteration   3: 2.795 ns/op
+Iteration   1: 2.445 ns/op
+                 gc.alloc.rate:      9354.477 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.453 ns/op
+                 gc.alloc.rate:      9327.087 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 2.645 ns/op
+                 gc.alloc.rate:      8650.610 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 2.455 ns/op
+                 gc.alloc.rate:      9319.149 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 2.454 ns/op
+                 gc.alloc.rate:      9323.399 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.ValueClassBoxing.asInterface":
+  2.490 ±(99.9%) 0.333 ns/op [Average]
+  (min, avg, max) = (2.445, 2.490, 2.645), stdev = 0.086
+  CI (99.9%): [2.158, 2.823] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.asInterface:gc.alloc.rate":
+  9194.944 ±(99.9%) 1172.928 MB/sec [Average]
+  (min, avg, max) = (8650.610, 9194.944, 9354.477), stdev = 304.606
+  CI (99.9%): [8022.016, 10367.873] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.asInterface:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.asInterface:gc.count":
+  24.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.800, 5.000), stdev = 0.447
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.asInterface:gc.time":
+  19.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.800, 8.000), stdev = 2.387
+  CI (99.9%): [19.000, 19.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.dataClass
+
+# Run progress: 14.29% complete, ETA 00:00:15
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.381 ns/op
+# Warmup Iteration   2: 1.991 ns/op
+# Warmup Iteration   3: 2.553 ns/op
+Iteration   1: 2.666 ns/op
+                 gc.alloc.rate:      8582.734 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.449 ns/op
+                 gc.alloc.rate:      9341.897 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 2.470 ns/op
+                 gc.alloc.rate:      9263.493 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 2.640 ns/op
+                 gc.alloc.rate:      8664.507 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   5: 2.449 ns/op
+                 gc.alloc.rate:      9341.653 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.ValueClassBoxing.dataClass":
+  2.535 ±(99.9%) 0.419 ns/op [Average]
+  (min, avg, max) = (2.449, 2.535, 2.666), stdev = 0.109
+  CI (99.9%): [2.116, 2.953] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.dataClass:gc.alloc.rate":
+  9038.857 ±(99.9%) 1469.017 MB/sec [Average]
+  (min, avg, max) = (8582.734, 9038.857, 9341.897), stdev = 381.499
+  CI (99.9%): [7569.839, 10507.874] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.dataClass:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.dataClass:gc.count":
+  23.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.600, 5.000), stdev = 0.548
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.dataClass:gc.time":
+  15.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.000, 4.000), stdev = 0.707
+  CI (99.9%): [15.000, 15.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.inList
+
+# Run progress: 28.57% complete, ETA 00:00:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.904 ns/op
+# Warmup Iteration   2: 2.911 ns/op
+# Warmup Iteration   3: 3.008 ns/op
+Iteration   1: 2.470 ns/op
+                 gc.alloc.rate:      9260.340 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.567 ns/op
+                 gc.alloc.rate:      8912.444 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 2.495 ns/op
+                 gc.alloc.rate:      9169.962 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 2.449 ns/op
+                 gc.alloc.rate:      9344.005 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 2.470 ns/op
+                 gc.alloc.rate:      9260.558 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.ValueClassBoxing.inList":
+  2.490 ±(99.9%) 0.177 ns/op [Average]
+  (min, avg, max) = (2.449, 2.490, 2.567), stdev = 0.046
+  CI (99.9%): [2.313, 2.667] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.inList:gc.alloc.rate":
+  9189.462 ±(99.9%) 641.688 MB/sec [Average]
+  (min, avg, max) = (8912.444, 9189.462, 9344.005), stdev = 166.644
+  CI (99.9%): [8547.774, 9831.150] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.inList:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.inList:gc.count":
+  22.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.400, 5.000), stdev = 0.548
+  CI (99.9%): [22.000, 22.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.inList:gc.time":
+  13.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.600, 3.000), stdev = 0.548
+  CI (99.9%): [13.000, 13.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.nullable
+
+# Run progress: 42.86% complete, ETA 00:00:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.245 ns/op
+# Warmup Iteration   2: 1.891 ns/op
+# Warmup Iteration   3: 2.744 ns/op
+Iteration   1: 2.519 ns/op
+                 gc.alloc.rate:      9082.348 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.450 ns/op
+                 gc.alloc.rate:      9337.898 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 2.451 ns/op
+                 gc.alloc.rate:      9335.728 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 2.568 ns/op
+                 gc.alloc.rate:      8907.557 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   5: 2.445 ns/op
+                 gc.alloc.rate:      9356.688 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.ValueClassBoxing.nullable":
+  2.486 ±(99.9%) 0.212 ns/op [Average]
+  (min, avg, max) = (2.445, 2.486, 2.568), stdev = 0.055
+  CI (99.9%): [2.275, 2.698] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullable:gc.alloc.rate":
+  9204.044 ±(99.9%) 773.185 MB/sec [Average]
+  (min, avg, max) = (8907.557, 9204.044, 9356.688), stdev = 200.794
+  CI (99.9%): [8430.859, 9977.229] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullable:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullable:gc.count":
+  23.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.600, 5.000), stdev = 0.548
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullable:gc.time":
+  13.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.600, 4.000), stdev = 0.894
+  CI (99.9%): [13.000, 13.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.nullableText
+
+# Run progress: 57.14% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 0.912 ns/op
+# Warmup Iteration   2: 0.904 ns/op
+# Warmup Iteration   3: 0.887 ns/op
+Iteration   1: 0.890 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.919 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.887 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.887 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.928 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.ValueClassBoxing.nullableText":
+  0.902 ±(99.9%) 0.076 ns/op [Average]
+  (min, avg, max) = (0.887, 0.902, 0.928), stdev = 0.020
+  CI (99.9%): [0.826, 0.978] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullableText:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.nullableText:gc.alloc.rate.norm":
+  ≈ 10⁻⁵ B/op
+
+Secondary result "waybill.bench.ValueClassBoxing.nullableText:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.passedToGeneric
+
+# Run progress: 71.43% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.038 ns/op
+# Warmup Iteration   2: 1.615 ns/op
+# Warmup Iteration   3: 2.167 ns/op
+Iteration   1: 1.866 ns/op
+                 gc.alloc.rate:      12258.935 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 1.862 ns/op
+                 gc.alloc.rate:      12286.057 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 1.973 ns/op
+                 gc.alloc.rate:      11591.868 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 1.850 ns/op
+                 gc.alloc.rate:      12368.449 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 1.860 ns/op
+                 gc.alloc.rate:      12300.805 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            4.000 ms
+
+
+
+Result "waybill.bench.ValueClassBoxing.passedToGeneric":
+  1.882 ±(99.9%) 0.198 ns/op [Average]
+  (min, avg, max) = (1.850, 1.882, 1.973), stdev = 0.051
+  CI (99.9%): [1.684, 2.080] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.passedToGeneric:gc.alloc.rate":
+  12161.223 ±(99.9%) 1235.394 MB/sec [Average]
+  (min, avg, max) = (11591.868, 12161.223, 12368.449), stdev = 320.828
+  CI (99.9%): [10925.829, 13396.617] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.passedToGeneric:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.passedToGeneric:gc.count":
+  30.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (6.000, 6.000, 6.000), stdev = 0.001
+  CI (99.9%): [30.000, 30.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.passedToGeneric:gc.time":
+  17.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (3.000, 3.400, 4.000), stdev = 0.548
+  CI (99.9%): [17.000, 17.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.ValueClassBoxing.plain
+
+# Run progress: 85.71% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 0.567 ns/op
+# Warmup Iteration   2: 0.528 ns/op
+# Warmup Iteration   3: 0.525 ns/op
+Iteration   1: 0.539 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.533 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.523 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.527 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.572 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.ValueClassBoxing.plain":
+  0.539 ±(99.9%) 0.075 ns/op [Average]
+  (min, avg, max) = (0.523, 0.539, 0.572), stdev = 0.020
+  CI (99.9%): [0.464, 0.614] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.plain:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.ValueClassBoxing.plain:gc.alloc.rate.norm":
+  ≈ 10⁻⁵ B/op
+
+Secondary result "waybill.bench.ValueClassBoxing.plain:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:00:18
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                            Mode  Cnt      Score      Error   Units
+ValueClassBoxing.asInterface                         avgt    5      2.490 ±    0.333   ns/op
+ValueClassBoxing.asInterface:gc.alloc.rate           avgt    5   9194.944 ± 1172.928  MB/sec
+ValueClassBoxing.asInterface:gc.alloc.rate.norm      avgt    5     24.000 ±    0.001    B/op
+ValueClassBoxing.asInterface:gc.count                avgt    5     24.000             counts
+ValueClassBoxing.asInterface:gc.time                 avgt    5     19.000                 ms
+ValueClassBoxing.dataClass                           avgt    5      2.535 ±    0.419   ns/op
+ValueClassBoxing.dataClass:gc.alloc.rate             avgt    5   9038.857 ± 1469.017  MB/sec
+ValueClassBoxing.dataClass:gc.alloc.rate.norm        avgt    5     24.000 ±    0.001    B/op
+ValueClassBoxing.dataClass:gc.count                  avgt    5     23.000             counts
+ValueClassBoxing.dataClass:gc.time                   avgt    5     15.000                 ms
+ValueClassBoxing.inList                              avgt    5      2.490 ±    0.177   ns/op
+ValueClassBoxing.inList:gc.alloc.rate                avgt    5   9189.462 ±  641.688  MB/sec
+ValueClassBoxing.inList:gc.alloc.rate.norm           avgt    5     24.000 ±    0.001    B/op
+ValueClassBoxing.inList:gc.count                     avgt    5     22.000             counts
+ValueClassBoxing.inList:gc.time                      avgt    5     13.000                 ms
+ValueClassBoxing.nullable                            avgt    5      2.486 ±    0.212   ns/op
+ValueClassBoxing.nullable:gc.alloc.rate              avgt    5   9204.044 ±  773.185  MB/sec
+ValueClassBoxing.nullable:gc.alloc.rate.norm         avgt    5     24.000 ±    0.001    B/op
+ValueClassBoxing.nullable:gc.count                   avgt    5     23.000             counts
+ValueClassBoxing.nullable:gc.time                    avgt    5     13.000                 ms
+ValueClassBoxing.nullableText                        avgt    5      0.902 ±    0.076   ns/op
+ValueClassBoxing.nullableText:gc.alloc.rate          avgt    5      0.022 ±    0.001  MB/sec
+ValueClassBoxing.nullableText:gc.alloc.rate.norm     avgt    5     ≈ 10⁻⁵               B/op
+ValueClassBoxing.nullableText:gc.count               avgt    5        ≈ 0             counts
+ValueClassBoxing.passedToGeneric                     avgt    5      1.882 ±    0.198   ns/op
+ValueClassBoxing.passedToGeneric:gc.alloc.rate       avgt    5  12161.223 ± 1235.394  MB/sec
+ValueClassBoxing.passedToGeneric:gc.alloc.rate.norm  avgt    5     24.000 ±    0.001    B/op
+ValueClassBoxing.passedToGeneric:gc.count            avgt    5     30.000             counts
+ValueClassBoxing.passedToGeneric:gc.time             avgt    5     17.000                 ms
+ValueClassBoxing.plain                               avgt    5      0.539 ±    0.075   ns/op
+ValueClassBoxing.plain:gc.alloc.rate                 avgt    5      0.022 ±    0.001  MB/sec
+ValueClassBoxing.plain:gc.alloc.rate.norm            avgt    5     ≈ 10⁻⁵               B/op
+ValueClassBoxing.plain:gc.count                      avgt    5        ≈ 0             counts

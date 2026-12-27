@@ -1,0 +1,60 @@
+# command: ./pause-goal.sh 5 20 200
+# date: 2026-12-27 13:50:49 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+-XX:MaxGCPauseMillis=5
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        24.0 ms
+CPU outside main     3.22 s
+allocation rate   499 MB/s
+heap after GC     221 MB
+pauses            111, 441.0 ms in total, longest 10.6 ms
+CPU in pauses     2.94 s
+     4  Pause Cleanup
+     4  Pause Remark
+     4  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+    31  Pause Young (Mixed) (G1 Evacuation Pause)
+    64  Pause Young (Normal) (G1 Evacuation Pause)
+     4  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+
+-XX:MaxGCPauseMillis=20
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        40.4 ms
+CPU outside main     5.78 s
+allocation rate   503 MB/s
+heap after GC     240 MB
+pauses            85, 558.2 ms in total, longest 24.8 ms
+CPU in pauses     3.93 s
+    13  Pause Cleanup
+    13  Pause Remark
+     7  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+     6  Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     2  Pause Young (Mixed) (G1 Evacuation Pause)
+    13  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    17  Pause Young (Normal) (G1 Evacuation Pause)
+     2  Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    11  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+     1  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+
+-XX:MaxGCPauseMillis=200
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        24.1 ms
+CPU outside main     5.33 s
+allocation rate   497 MB/s
+heap after GC     201 MB
+pauses            71, 519.4 ms in total, longest 19.4 ms
+CPU in pauses     3.93 s
+    11  Pause Cleanup
+    11  Pause Remark
+     1  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+    10  Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    11  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    15  Pause Young (Normal) (G1 Evacuation Pause)
+     1  Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     9  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+     2  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+

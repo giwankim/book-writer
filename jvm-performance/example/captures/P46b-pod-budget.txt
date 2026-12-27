@@ -1,0 +1,47 @@
+# command: ./run-container.sh -n P46b -r 1.5 -m './container-memory.sh 10'
+# date: 2026-12-27 12:49:23 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C
+
+NMT, MB                  reserved committed
+Total                       640.7     338.6
+Java Heap                   256.0     256.0
+Thread                      107.8       5.1
+Code                         70.3      11.9
+GC                           41.5      41.5
+Internal                      1.4       1.4
+Symbol                        1.7       1.7
+Shared class space           16.0      13.7
+Metaspace                    64.0       4.8
+
+classes           2065
+loaders           4
+metaspace         5.25 MB committed
+code cache used   6.5 MB
+RSS               459 MB
+threads           54
+cgroup anon       441 MB
+cgroup file       0 MB
+cgroup kernel     3 MB
+malloc arenas     55, 111 MB
+Waybill 1.5 ready on port 8080 after 1,186 ms
+
+measured from 2026-12-27T03:49:34.994347095Z to 2026-12-27T03:50:04.994347095Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.31      5.81     25.97     49.86
+page          24,000      0.31      5.63     25.09     46.37
+scan           5,700      0.29      5.40     26.14     42.69
+manifest         300      3.02     17.76     49.86     49.86
+5xx: 0   no answer: 0
+
+allocation rate   44 MB/s
+heap after GC     52 MB
+pauses            9, 104.0 ms in total, longest 39.0 ms
+CPU in pauses     0.14 s
+     9  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    449 MB, peak 449 MB
+throttled         0 periods, 0.0 s (before that: 10, 2.5 s)
+server alive at the end of the load

@@ -1,0 +1,25 @@
+# command: ./run-container.sh -n P46a-percentage-80 -r 1.5 -s none -- -XX:+UseG1GC -XX:InitialRAMPercentage=80 -XX:MaxRAMPercentage=80 '-Xlog:gc*:file=out/P46a-percentage-80/gc.log:time,uptime,level,tags' -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P46a-percentage-80/dumps -XX:+ExitOnOutOfMemoryError
+# date: 2026-12-27 12:23:25 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings none, extra: -XX:+UseG1GC -XX:InitialRAMPercentage=80 -XX:MaxRAMPercentage=80 -Xlog:gc*:file=out/P46a-percentage-80/gc.log:time,uptime,level,tags -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P46a-percentage-80/dumps -XX:+ExitOnOutOfMemoryError
+Waybill 1.5 ready on port 8080 after 1,133 ms
+
+measured from 2026-12-27T03:23:37.562904679Z to 2026-12-27T03:24:07.562904679Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.34      5.28     12.82     18.51
+page          24,000      0.34      4.38     12.58     18.51
+scan           5,700      0.31      4.25     12.57     16.75
+manifest         300      4.20     16.72     17.78     17.78
+5xx: 0   no answer: 0
+
+allocation rate   44 MB/s
+heap after GC     52 MB
+pauses            6, 64.9 ms in total, longest 12.8 ms
+CPU in pauses     0.10 s
+     6  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    470 MB, peak 475 MB
+throttled         0 periods, 0.0 s (before that: 5, 0.8 s)
+server alive at the end of the load

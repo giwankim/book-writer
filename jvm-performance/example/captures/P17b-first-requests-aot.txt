@@ -1,0 +1,18 @@
+# command: java -cp 'labs/build/stage/*' waybill.ch06.FirstRequests java -Xms512m -Xmx512m -XX:+UseG1GC -XX:AOTCache=out/P17/waybill.aot -XX:AOTMode=on -Dwaybill.runFor=30s -cp 'service/build/stage/*' waybill.service.WaybillServer
+# date: 2026-12-27 15:06:21 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.0 ready on port 8080 after 1,181 ms
+first answer after 1,209 ms
+requests      p50 us  p90 us
+   1 -  200      499     865
+ 201 -  400      255     326
+ 401 -  600      220     300
+ 601 -  800      193     253
+ 801 - 1000      191     236
+1001 - 1200      203     249
+1201 - 1400      200     247
+1401 - 1600      180     224
+1601 - 1800      180     224
+1801 - 2000      177     218

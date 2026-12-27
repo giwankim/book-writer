@@ -1,0 +1,75 @@
+# command: java -XX:+UseG1GC -Xms768m -Xmx768m '-Xlog:gc*,safepoint:file=out/P10c/gc.log:time,uptime,level,tags' -cp 'labs/build/stage/*' waybill.ch05.BusyIndex 100 45
+# date: 2026-12-27 15:03:36 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: excerpt of out/P10c/gc.log: GC(31) to GC(35), without the date, level, metaspace and cpu lines
+
+[32.735s][gc,start    ] GC(31) Pause Young (Concurrent Start) (G1 Evacuation Pause)
+[32.735s][gc,task     ] GC(31) Using 9 workers of 9 for evacuation
+[32.746s][gc,phases   ] GC(31)   Pre Evacuate Collection Set: 0.34ms
+[32.746s][gc,phases   ] GC(31)   Merge Heap Roots: 0.30ms
+[32.747s][gc,phases   ] GC(31)   Evacuate Collection Set: 9.80ms
+[32.747s][gc,phases   ] GC(31)   Post Evacuate Collection Set: 0.47ms
+[32.747s][gc,phases   ] GC(31)   Other: 0.16ms
+[32.747s][gc,heap     ] GC(31) Eden regions: 288->0(436)
+[32.747s][gc,heap     ] GC(31) Survivor regions: 18->24(39)
+[32.747s][gc,heap     ] GC(31) Old regions: 417->260
+[32.747s][gc,heap     ] GC(31) Humongous regions: 6->6
+[32.747s][gc          ] GC(31) Pause Young (Concurrent Start) (G1 Evacuation Pause) 728M->289M(768M) 11.395ms
+[32.747s][gc          ] GC(32) Concurrent Mark Cycle
+[32.747s][gc,marking  ] GC(32) Concurrent Scan Root Regions
+[32.759s][gc,marking  ] GC(32) Concurrent Scan Root Regions 11.914ms
+[32.759s][gc,marking  ] GC(32) Concurrent Mark
+[32.759s][gc,marking  ] GC(32) Concurrent Mark From Roots
+[32.759s][gc,task     ] GC(32) Using 2 workers of 2 for marking
+[32.808s][gc,marking  ] GC(32) Concurrent Mark From Roots 49.028ms
+[32.808s][gc,marking  ] GC(32) Concurrent Preclean
+[32.808s][gc,marking  ] GC(32) Concurrent Preclean 0.013ms
+[32.808s][gc,start    ] GC(32) Pause Remark
+[32.809s][gc          ] GC(32) Pause Remark 314M->314M(768M) 1.021ms
+[32.809s][gc,marking  ] GC(32) Concurrent Mark 50.194ms
+[32.809s][gc,marking  ] GC(32) Concurrent Rebuild Remembered Sets and Scrub Regions
+[32.834s][gc,marking  ] GC(32) Concurrent Rebuild Remembered Sets and Scrub Regions 25.595ms
+[32.835s][gc,start    ] GC(32) Pause Cleanup
+[32.835s][gc          ] GC(32) Pause Cleanup 320M->320M(768M) 0.041ms
+[32.835s][gc,marking  ] GC(32) Concurrent Clear Claimed Marks
+[32.835s][gc,marking  ] GC(32) Concurrent Clear Claimed Marks 0.008ms
+[32.835s][gc,marking  ] GC(32) Concurrent Cleanup for Next Mark
+[32.835s][gc,marking  ] GC(32) Concurrent Cleanup for Next Mark 0.430ms
+[32.835s][gc          ] GC(32) Concurrent Mark Cycle 88.391ms
+[34.165s][gc,start    ] GC(33) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[34.165s][gc,task     ] GC(33) Using 9 workers of 9 for evacuation
+[34.180s][gc,phases   ] GC(33)   Pre Evacuate Collection Set: 0.27ms
+[34.180s][gc,phases   ] GC(33)   Merge Heap Roots: 0.36ms
+[34.180s][gc,phases   ] GC(33)   Evacuate Collection Set: 12.84ms
+[34.180s][gc,phases   ] GC(33)   Post Evacuate Collection Set: 0.44ms
+[34.180s][gc,phases   ] GC(33)   Other: 0.15ms
+[34.180s][gc,heap     ] GC(33) Eden regions: 436->0(427)
+[34.180s][gc,heap     ] GC(33) Survivor regions: 24->33(42)
+[34.180s][gc,heap     ] GC(33) Old regions: 260->187
+[34.180s][gc,heap     ] GC(33) Humongous regions: 6->6
+[34.180s][gc          ] GC(33) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 725M->226M(768M) 14.346ms
+[35.567s][gc,start    ] GC(34) Pause Young (Mixed) (G1 Evacuation Pause)
+[35.567s][gc,task     ] GC(34) Using 9 workers of 9 for evacuation
+[35.578s][gc,phases   ] GC(34)   Pre Evacuate Collection Set: 0.13ms
+[35.578s][gc,phases   ] GC(34)   Merge Heap Roots: 0.23ms
+[35.578s][gc,phases   ] GC(34)   Evacuate Collection Set: 10.10ms
+[35.578s][gc,phases   ] GC(34)   Post Evacuate Collection Set: 0.25ms
+[35.578s][gc,phases   ] GC(34)   Other: 0.09ms
+[35.578s][gc,heap     ] GC(34) Eden regions: 427->0(423)
+[35.578s][gc,heap     ] GC(34) Survivor regions: 33->37(58)
+[35.578s][gc,heap     ] GC(34) Old regions: 187->168
+[35.578s][gc,heap     ] GC(34) Humongous regions: 6->6
+[35.578s][gc          ] GC(34) Pause Young (Mixed) (G1 Evacuation Pause) 653M->210M(768M) 10.996ms
+[36.956s][gc,start    ] GC(35) Pause Young (Normal) (G1 Evacuation Pause)
+[36.956s][gc,task     ] GC(35) Using 9 workers of 9 for evacuation
+[36.978s][gc,phases   ] GC(35)   Pre Evacuate Collection Set: 0.13ms
+[36.978s][gc,phases   ] GC(35)   Merge Heap Roots: 0.46ms
+[36.978s][gc,phases   ] GC(35)   Evacuate Collection Set: 20.45ms
+[36.978s][gc,phases   ] GC(35)   Post Evacuate Collection Set: 0.24ms
+[36.978s][gc,phases   ] GC(35)   Other: 0.10ms
+[36.978s][gc,heap     ] GC(35) Eden regions: 423->0(422)
+[36.978s][gc,heap     ] GC(35) Survivor regions: 37->38(58)
+[36.978s][gc,heap     ] GC(35) Old regions: 168->176
+[36.978s][gc,heap     ] GC(35) Humongous regions: 6->6
+[36.978s][gc          ] GC(35) Pause Young (Normal) (G1 Evacuation Pause) 633M->219M(768M) 21.654ms

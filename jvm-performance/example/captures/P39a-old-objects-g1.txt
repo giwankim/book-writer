@@ -1,0 +1,82 @@
+# command: ./old-objects.sh -XX:+UseG1GC
+# date: 2026-12-27 12:37:40 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+69913:
+Dumped recording, 553.1 kB written to:
+
+/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/out/P39G1GC/plain.jfr
+69913:
+Dumped recording, 985.2 kB written to:
+
+/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/out/P39G1GC/paths.jfr
+openjdk version "25.0.5.1" 2026-11-17 LTS
+plain.jfr: 235 jdk.OldObjectSample events, 0 with a GC root
+paths.jfr: 470 jdk.OldObjectSample events, 235 with a GC root
+
+jdk.OldObjectSample {
+  startTime = 12:37:57.631 (2026-12-27)
+  duration = 163 ms
+  allocationTime = 12:37:42.527 (2026-12-27)
+  objectSize = 56 bytes
+  objectAge = 15.1 s
+  lastKnownHeapUsage = 22.4 MB
+  object =  [
+    byte[33]
+    value : java.lang.String
+    key : java.util.concurrent.ConcurrentHashMap$Node
+    [635131] : java.util.concurrent.ConcurrentHashMap$Node[1048576]
+    table : java.util.concurrent.ConcurrentHashMap
+    counters : waybill.metrics.Counters
+    counters : waybill.ch12.DayReplay
+  ]
+  arrayElements = 33
+  root = {
+    description = "Thread Name: main"
+    system = "Threads"
+    type = "Stack Variable"
+  }
+  eventThread = "main" (javaThreadId = 3)
+  stackTrace = [
+    jdk.internal.misc.Unsafe.allocateUninitializedArray(Class, int) line: 1396
+    java.lang.StringConcatHelper.newArray(int) line: 578
+    java.lang.StringConcatHelper$Concat1.concat0(String) line: 75
+    java.lang.StringConcatHelper$Concat1.concat(Object) line: 126
+    waybill.service.Releases.viewsByParcel(ParcelView) line: 91
+  ]
+}
+
+jdk.OldObjectSample {
+  startTime = 12:37:57.631 (2026-12-27)
+  duration = 163 ms
+  allocationTime = 12:37:42.529 (2026-12-27)
+  objectSize = 80 bytes
+  objectAge = 15.1 s
+  lastKnownHeapUsage = 22.4 MB
+  object =  [
+    long[8]
+    scans : waybill.index.CompactParcel
+    [970701] : java.lang.Object[1048577]
+    value : it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap Size: 450000
+    parcels : waybill.index.CompactIndex
+    index : waybill.service.Release
+    parcels : waybill.ch12.DayReplay
+  ]
+  arrayElements = 8
+  root = {
+    description = "Thread Name: main"
+    system = "Threads"
+    type = "Stack Variable"
+  }
+  eventThread = "main" (javaThreadId = 3)
+  stackTrace = [
+    java.util.Arrays.copyOf(long[], int) line: 3619
+    waybill.index.CompactParcel.add(long) line: 22
+    waybill.index.CompactIndex.addScan(String, String, Instant, ScanType) line: 27
+    waybill.ch12.DayReplay.parcel(int, int) line: 36
+    waybill.ch12.DayReplay.main(String[]) line: 50
+    ...
+  ]
+}
+

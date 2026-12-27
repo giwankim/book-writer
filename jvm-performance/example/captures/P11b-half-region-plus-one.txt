@@ -1,0 +1,26 @@
+# command: java -XX:+UseG1GC -Xms512m -Xmx512m -Xlog:gc+init,gc+heap=info:stdout:uptime,tags -cp 'labs/build/stage/*' waybill.ch05.HumongousEdge 524273
+# date: 2026-12-27 13:16:03 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.004s][gc,init] CardTable entry size: 512
+[0.004s][gc,init] Version: 25.0.5.1+5-LTS (release)
+[0.004s][gc,init] CPUs: 10 total, 10 available
+[0.004s][gc,init] Memory: 32768M
+[0.004s][gc,init] Large Page Support: Disabled
+[0.004s][gc,init] NUMA Support: Disabled
+[0.004s][gc,init] Compressed Oops: Enabled (Zero based)
+[0.004s][gc,init] Heap Region Size: 1M
+[0.004s][gc,init] Heap Min Capacity: 512M
+[0.004s][gc,init] Heap Initial Capacity: 512M
+[0.004s][gc,init] Heap Max Capacity: 512M
+[0.004s][gc,init] Pre-touch: Disabled
+[0.004s][gc,init] Parallel Workers: 9
+[0.004s][gc,init] Concurrent Workers: 2
+[0.004s][gc,init] Concurrent Refinement Workers: 9
+[0.004s][gc,init] Periodic GC: Disabled
+20 x byte[524273]
+[0.035s][gc,heap] GC(0) Eden regions: 1->0(47)
+[0.035s][gc,heap] GC(0) Survivor regions: 0->0(0)
+[0.035s][gc,heap] GC(0) Old regions: 2->3
+[0.035s][gc,heap] GC(0) Humongous regions: 20->20

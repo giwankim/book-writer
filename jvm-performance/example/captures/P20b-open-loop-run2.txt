@@ -1,0 +1,15 @@
+# command: java -cp 'labs/build/stage/*' waybill.ch08.PausedServer open 200
+# date: 2026-12-27 12:38:49 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.0 ready on port 8080 after 1,115 ms
+measured from 2026-12-27T03:39:03.009237Z to 2026-12-27T03:39:33.009237Z
+open loop, 800 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           24,000      0.30    166.02    208.26    217.86
+page          19,200      0.31    165.89    208.00    217.86
+scan           4,560      0.19    166.02    208.77    217.60
+manifest         240      3.41    179.46    212.48    212.48
+5xx: 0   no answer: 0
+6 pauses of 200 ms

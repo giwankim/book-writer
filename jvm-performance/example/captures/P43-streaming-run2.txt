@@ -1,0 +1,27 @@
+# command: ./run-service.sh -n P43-streaming-run2 -r 1.5 -m './gc-threads.sh 12'
+# date: 2026-12-27 12:52:09 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.5 ready on port 8080 after 1,162 ms
+settings S
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/P43-streaming-run2/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P43-streaming-run2/dumps -XX:+ExitOnOutOfMemoryError -Dwaybill.release=1.5 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/P43-streaming-run2/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+CPU of GC threads 3.6 ms per second (over 12 s)
+
+measured from 2026-12-27T03:52:20.966054Z to 2026-12-27T03:52:50.966054Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.23      5.80     68.80    132.35
+page          24,000      0.23      5.75     68.61    132.35
+scan           5,700      0.20      5.31     71.62    106.56
+manifest         300      2.77     16.90    109.95    109.95
+5xx: 0   no answer: 0
+
+CPU               0.15 cores (4.5 s)
+allocation rate   44 MB/s
+heap after GC     53 MB
+pauses            5, 19.1 ms in total, longest 4.9 ms
+CPU in pauses     0.11 s
+     5  Pause Young (Normal) (G1 Evacuation Pause)
+RSS               470 MB, peak 476 MB
+NMT total         615 MB committed, 2064 MB reserved

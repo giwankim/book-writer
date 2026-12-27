@@ -1,0 +1,27 @@
+# command: ./run-container.sh -n P49-pod-1.7-run2 -r 1.7 -e MALLOC_ARENA_MAX=2 -m './container-cpu.sh 12'
+# date: 2026-12-27 15:01:58 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C
+MALLOC_ARENA_MAX=2
+CPU               0.29 cores (over 12 s)
+Waybill 1.7 ready on port 8080 after 1,170 ms
+
+measured from 2026-12-27T06:02:09.819137430Z to 2026-12-27T06:02:39.819137430Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.33   1327.10   1518.59   1598.46
+page          24,000      0.33   1326.08   1517.57   1598.46
+scan           5,700      0.29   1327.10   1519.62   1594.37
+manifest         300      3.77   1313.79   1589.25   1589.25
+5xx: 0   no answer: 0
+
+allocation rate   44 MB/s
+heap after GC     52 MB
+pauses            9, 80.8 ms in total, longest 11.0 ms
+CPU in pauses     0.14 s
+     9  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    337 MB, peak 343 MB
+throttled         19 periods, 3.1 s (before that: 9, 1.6 s)
+server alive at the end of the load

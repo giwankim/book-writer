@@ -1,0 +1,37 @@
+# command: java -XX:+UseCompactObjectHeaders @jol.flags -cp 'labs/build/stage/*' waybill.ch02.LayoutTour
+# date: 2026-12-27 13:16:02 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+waybill.domain.Scan object internals:
+OFF  SZ                      TYPE DESCRIPTION               VALUE
+  0   8                           (object header: mark)     0x0104040000000001 (Lilliput)
+  8   4          java.lang.String Scan.hub                  (object)
+ 12   4         java.time.Instant Scan.at                   (object)
+ 16   4   waybill.domain.ScanType Scan.type                 (object)
+ 20   4                           (object alignment gap)    
+Instance size: 24 bytes
+Space losses: 0 bytes internal + 4 bytes external = 4 bytes total
+
+waybill.index.NaiveParcel object internals:
+OFF  SZ                TYPE DESCRIPTION               VALUE
+  0   8                     (object header: mark)     N/A
+  8   4    java.lang.String NaiveParcel.trackingId    N/A
+ 12   4   java.lang.Integer NaiveParcel.weightGrams   N/A
+ 16   4      java.util.List NaiveParcel.scans         N/A
+ 20   4       java.util.Map NaiveParcel.notes         N/A
+Instance size: 24 bytes
+Space losses: 0 bytes internal + 0 bytes external = 0 bytes total
+
+Scan                          24 B
+Instant                       24 B
+Integer                       16 B
+Long                          16 B
+String (without its bytes)    24 B
+byte[6]                       24 B
+long[5]                       56 B
+Object[10]                    56 B
+ArrayList                     24 B
+HashMap                       40 B
+HashMap.Node                  24 B

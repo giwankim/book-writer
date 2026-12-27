@@ -1,0 +1,276 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main PresizedMap -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc
+# date: 2026-12-27 12:59:47 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.PresizedMap.constructor
+
+# Run progress: 0.00% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 7933.662 ns/op
+# Warmup Iteration   2: 6894.750 ns/op
+# Warmup Iteration   3: 7990.972 ns/op
+Iteration   1: 6411.272 ns/op
+                 gc.alloc.rate:      6596.311 MB/sec
+                 gc.alloc.rate.norm: 44368.148 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 6447.062 ns/op
+                 gc.alloc.rate:      6559.883 MB/sec
+                 gc.alloc.rate.norm: 44368.149 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 6736.064 ns/op
+                 gc.alloc.rate:      6277.964 MB/sec
+                 gc.alloc.rate.norm: 44368.155 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 6419.695 ns/op
+                 gc.alloc.rate:      6587.384 MB/sec
+                 gc.alloc.rate.norm: 44368.150 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 6349.584 ns/op
+                 gc.alloc.rate:      6661.105 MB/sec
+                 gc.alloc.rate.norm: 44368.146 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.PresizedMap.constructor":
+  6472.735 ±(99.9%) 583.211 ns/op [Average]
+  (min, avg, max) = (6349.584, 6472.735, 6736.064), stdev = 151.458
+  CI (99.9%): [5889.524, 7055.946] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.constructor:gc.alloc.rate":
+  6536.529 ±(99.9%) 574.638 MB/sec [Average]
+  (min, avg, max) = (6277.964, 6536.529, 6661.105), stdev = 149.232
+  CI (99.9%): [5961.891, 7111.168] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.constructor:gc.alloc.rate.norm":
+  44368.150 ±(99.9%) 0.013 B/op [Average]
+  (min, avg, max) = (44368.146, 44368.150, 44368.155), stdev = 0.003
+  CI (99.9%): [44368.136, 44368.163] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.constructor:gc.count":
+  22.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.400, 5.000), stdev = 0.548
+  CI (99.9%): [22.000, 22.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.constructor:gc.time":
+  12.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.400, 3.000), stdev = 0.548
+  CI (99.9%): [12.000, 12.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.PresizedMap.defaultSize
+
+# Run progress: 33.33% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 10598.098 ns/op
+# Warmup Iteration   2: 8964.015 ns/op
+# Warmup Iteration   3: 8356.793 ns/op
+Iteration   1: 11078.676 ns/op
+                 gc.alloc.rate:      4171.672 MB/sec
+                 gc.alloc.rate.norm: 48496.260 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 8144.824 ns/op
+                 gc.alloc.rate:      5667.234 MB/sec
+                 gc.alloc.rate.norm: 48496.190 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 8219.586 ns/op
+                 gc.alloc.rate:      5623.871 MB/sec
+                 gc.alloc.rate.norm: 48496.192 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 8584.791 ns/op
+                 gc.alloc.rate:      5384.076 MB/sec
+                 gc.alloc.rate.norm: 48496.200 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 11628.790 ns/op
+                 gc.alloc.rate:      3974.199 MB/sec
+                 gc.alloc.rate.norm: 48496.269 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            28.000 ms
+
+
+
+Result "waybill.bench.PresizedMap.defaultSize":
+  9531.333 ±(99.9%) 6481.397 ns/op [Average]
+  (min, avg, max) = (8144.824, 9531.333, 11628.790), stdev = 1683.198
+  CI (99.9%): [3049.936, 16012.731] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.defaultSize:gc.alloc.rate":
+  4964.210 ±(99.9%) 3171.772 MB/sec [Average]
+  (min, avg, max) = (3974.199, 4964.210, 5667.234), stdev = 823.699
+  CI (99.9%): [1792.438, 8135.983] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.defaultSize:gc.alloc.rate.norm":
+  48496.222 ±(99.9%) 0.149 B/op [Average]
+  (min, avg, max) = (48496.190, 48496.222, 48496.269), stdev = 0.039
+  CI (99.9%): [48496.073, 48496.371] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.defaultSize:gc.count":
+  17.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 3.400, 4.000), stdev = 0.894
+  CI (99.9%): [17.000, 17.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.defaultSize:gc.time":
+  38.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 7.600, 28.000), stdev = 11.415
+  CI (99.9%): [38.000, 38.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.PresizedMap.newHashMap
+
+# Run progress: 66.67% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 4686.239 ns/op
+# Warmup Iteration   2: 5202.474 ns/op
+# Warmup Iteration   3: 5362.455 ns/op
+Iteration   1: 4051.951 ns/op
+                 gc.alloc.rate:      9469.951 MB/sec
+                 gc.alloc.rate.norm: 40256.093 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   2: 3821.291 ns/op
+                 gc.alloc.rate:      10041.773 MB/sec
+                 gc.alloc.rate.norm: 40256.088 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 5774.121 ns/op
+                 gc.alloc.rate:      6645.066 MB/sec
+                 gc.alloc.rate.norm: 40256.133 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 3824.873 ns/op
+                 gc.alloc.rate:      10032.837 MB/sec
+                 gc.alloc.rate.norm: 40256.088 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 3771.202 ns/op
+                 gc.alloc.rate:      10174.304 MB/sec
+                 gc.alloc.rate.norm: 40256.088 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.PresizedMap.newHashMap":
+  4248.688 ±(99.9%) 3310.172 ns/op [Average]
+  (min, avg, max) = (3771.202, 4248.688, 5774.121), stdev = 859.641
+  CI (99.9%): [938.515, 7558.860] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.newHashMap:gc.alloc.rate":
+  9272.786 ±(99.9%) 5752.023 MB/sec [Average]
+  (min, avg, max) = (6645.066, 9272.786, 10174.304), stdev = 1493.782
+  CI (99.9%): [3520.764, 15024.809] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.newHashMap:gc.alloc.rate.norm":
+  40256.098 ±(99.9%) 0.076 B/op [Average]
+  (min, avg, max) = (40256.088, 40256.098, 40256.133), stdev = 0.020
+  CI (99.9%): [40256.022, 40256.174] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.newHashMap:gc.count":
+  23.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.600, 5.000), stdev = 0.548
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.PresizedMap.newHashMap:gc.time":
+  21.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (3.000, 4.200, 8.000), stdev = 2.168
+  CI (99.9%): [21.000, 21.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:07
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                   Mode  Cnt      Score      Error   Units
+PresizedMap.constructor                     avgt    5   6472.735 ±  583.211   ns/op
+PresizedMap.constructor:gc.alloc.rate       avgt    5   6536.529 ±  574.638  MB/sec
+PresizedMap.constructor:gc.alloc.rate.norm  avgt    5  44368.150 ±    0.013    B/op
+PresizedMap.constructor:gc.count            avgt    5     22.000             counts
+PresizedMap.constructor:gc.time             avgt    5     12.000                 ms
+PresizedMap.defaultSize                     avgt    5   9531.333 ± 6481.397   ns/op
+PresizedMap.defaultSize:gc.alloc.rate       avgt    5   4964.210 ± 3171.772  MB/sec
+PresizedMap.defaultSize:gc.alloc.rate.norm  avgt    5  48496.222 ±    0.149    B/op
+PresizedMap.defaultSize:gc.count            avgt    5     17.000             counts
+PresizedMap.defaultSize:gc.time             avgt    5     38.000                 ms
+PresizedMap.newHashMap                      avgt    5   4248.688 ± 3310.172   ns/op
+PresizedMap.newHashMap:gc.alloc.rate        avgt    5   9272.786 ± 5752.023  MB/sec
+PresizedMap.newHashMap:gc.alloc.rate.norm   avgt    5  40256.098 ±    0.076    B/op
+PresizedMap.newHashMap:gc.count             avgt    5     23.000             counts
+PresizedMap.newHashMap:gc.time              avgt    5     21.000                 ms

@@ -1,0 +1,19 @@
+# command: ./observer-toggle.sh
+# date: 2026-12-27 14:27:12 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: the script runs the JVM in a Linux container, eclipse-temurin:25-jdk, Temurin-25.0.5.1+2
+
+off           38,851 pages/s
+JFR default   38,909 pages/s
+off           37,867 pages/s
+JFR profile   37,210 pages/s
+off           37,504 pages/s
+JFR default   38,465 pages/s
+off           37,621 pages/s
+JFR profile   37,729 pages/s
+off           38,764 pages/s
+JFR default   36,990 pages/s
+off           38,824 pages/s
+JFR profile   38,412 pages/s
+off           39,051 pages/s

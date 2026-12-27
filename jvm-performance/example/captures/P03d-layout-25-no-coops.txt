@@ -1,0 +1,40 @@
+# command: java -XX:-UseCompressedOops @jol.flags -cp 'labs/build/stage/*' waybill.ch02.LayoutTour
+# date: 2026-12-27 14:41:53 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+waybill.domain.Scan object internals:
+OFF  SZ                      TYPE DESCRIPTION               VALUE
+  0   8                           (object header: mark)     0x0000000000000001 (non-biasable; age: 0)
+  8   4                           (object header: class)    0x01040210
+ 12   4                           (alignment/padding gap)   
+ 16   8          java.lang.String Scan.hub                  (object)
+ 24   8         java.time.Instant Scan.at                   (object)
+ 32   8   waybill.domain.ScanType Scan.type                 (object)
+Instance size: 40 bytes
+Space losses: 4 bytes internal + 0 bytes external = 4 bytes total
+
+waybill.index.NaiveParcel object internals:
+OFF  SZ                TYPE DESCRIPTION               VALUE
+  0   8                     (object header: mark)     N/A
+  8   4                     (object header: class)    N/A
+ 12   4                     (alignment/padding gap)   
+ 16   8    java.lang.String NaiveParcel.trackingId    N/A
+ 24   8   java.lang.Integer NaiveParcel.weightGrams   N/A
+ 32   8      java.util.List NaiveParcel.scans         N/A
+ 40   8       java.util.Map NaiveParcel.notes         N/A
+Instance size: 48 bytes
+Space losses: 4 bytes internal + 0 bytes external = 4 bytes total
+
+Scan                          40 B
+Instant                       24 B
+Integer                       16 B
+Long                          24 B
+String (without its bytes)    32 B
+byte[6]                       24 B
+long[5]                       56 B
+Object[10]                    96 B
+ArrayList                     32 B
+HashMap                       64 B
+HashMap.Node                  40 B

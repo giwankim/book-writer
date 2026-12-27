@@ -1,0 +1,37 @@
+# command: bash -c 'for v in gc-pauses allocation-by-class hot-methods; do jfr view --width 78 $v out/P26/app.jfr; done'
+# date: 2026-12-27 14:34:51 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: views of out/P26/app.jfr, the recording made by P26-service-with-jfr
+# trimmed for print
+
+GC Pauses
+Total Pause Time: 174 ms
+Number of Pauses: 58
+Median Pause Time: 1.69 ms
+P99 Pause Time: 9.54 ms
+Maximum Pause Time: 9.54 ms
+
+                             Allocation by Class
+
+Object Type                                               Allocation Pressure
+--------------------------------------------------------- -------------------
+java.lang.Object[]                                                     25.61%
+byte[]                                                                 25.16%
+java.lang.Integer                                                      15.58%
+java.util.HashMap$Node[]                                               10.20%
+java.util.HashMap$Node                                                  8.22%
+...
+
+                      Java Methods that Execute the Most
+
+Method                                                        Samples Percent
+------------------------------------------------------------- ------- -------
+java.util.ComparableTimSort.binarySort(...)                        53  15.77%
+java.lang.Integer.compare(int, int)                                28   8.33%
+java.util.ComparableTimSort.mergeLo(int, int, int, int)            25   7.44%
+java.util.ComparableTimSort.mergeHi(int, int, int, int)            24   7.14%
+kotlin.collections.ArraysKt___ArraysKt.toList(int[])               24   7.14%
+kotlin.collections.CollectionsKt___CollectionsKt.sorted(...)       21   6.25%
+...
+

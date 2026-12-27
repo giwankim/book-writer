@@ -1,0 +1,26 @@
+# command: java -Xms512m -Xmx512m -XX:+UseG1GC -XX:MaxMetaspaceSize=64m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P40/dumps -XX:+ExitOnOutOfMemoryError -Xlog:gc:file=out/P40/gc-1.4.log -cp 'labs/build/stage/*' waybill.ch13.CourierReload 1.4 20000
+# date: 2026-12-27 12:46:54 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+reloads  classes  unloaded  metaspace MB
+   1000     4283         0           9.1
+   2000     7375         0          15.8
+   3000    10378         0          22.4
+   4000     7797      5583          16.7
+   5000    10797      5583          23.3
+   6000     9406      9975          20.2
+   7000     6538     15843          14.0
+   8000     9538     15843          20.5
+   9000    12538     15843          27.1
+  10000    10618     20763          22.9
+  11000     7462     26919          16.0
+  12000    10462     26919          22.6
+  13000     8254     32127          17.7
+  14000    11254     32127          24.3
+  15000     7810     38571          16.8
+  16000    10810     38571          23.3
+  17000    13810     38571          29.9
+  18000    11314     44067          24.4
+  19000     7582     50799          16.3
+  20000    10582     50799          22.9

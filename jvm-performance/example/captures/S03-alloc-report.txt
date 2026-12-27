@@ -1,0 +1,48 @@
+# command: ./spring-alloc-report.sh
+# date: 2026-12-27 13:55:42 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+jfr view allocation-by-site alloc.jfr
+Method                                                    Allocation Pressure
+--------------------------------------------------------- -------------------
+java.lang.Integer.valueOf(int)                                         32.05%
+java.util.Arrays.copyOf(Object[], int)                                 16.95%
+java.util.Arrays.copyOf(byte[], int)                                    6.94%
+java.util.ArrayList.<init>(int)                                         6.74%
+java.util.ArrayList.toArray(Object[])                                   4.54%
+jdk.internal.misc.Unsafe.allocateUninitializedArray(...)                4.07%
+java.util.Arrays.copyOfRange(byte[], int, int)                          3.97%
+java.lang.String.encodeUTF8(byte, byte[], boolean)                      2.46%
+
+asprof -e alloc: the stack with the most bytes, by layer
+   4 waybill
+   4 Kotlin reflection
+  20 Spring
+  24 Tomcat
+  10 JDK
+waybill frames, counted from the bottom:
+  57: waybill/spring/ParcelController.page
+  58: waybill/spring/ParcelService.trackingPage
+  59: waybill/spring/ParcelService.eta
+  60: waybill/eta/ListEtaEstimator.estimate
+
+asprof -e alloc, bytes by the first waybill frame
+  45.1% 633338696  waybill/eta/ListEtaEstimator.estimate
+  16.7% 234880576  waybill/domain/TrackingIds.format
+  11.3% 158334674  (no waybill frame)
+  11.3% 157943262  waybill/manifest/BufferedManifestExporter.lambda$export$0
+   9.7% 135581128  waybill/manifest/BufferedManifestExporter.export
+   2.4% 33554368  waybill/page/ConcatPageRenderer.render
+   0.7% 9437166  waybill/spring/ParcelController.page
+   0.7% 9437166  waybill/page/ConcatPageRenderer.text
+
+the same with -I 'waybill/*'
+  50.8% 586152866  waybill/eta/ListEtaEstimator.estimate
+  19.2% 221249114  waybill/domain/TrackingIds.format
+  12.1% 139855221  waybill/manifest/BufferedManifestExporter.lambda$export$0
+  11.6% 134433870  waybill/manifest/BufferedManifestExporter.export
+   2.3% 26214350  waybill/page/ConcatPageRenderer.render
+   1.2% 14155749  waybill/page/ConcatPageRenderer.renderScan
+   0.7% 8388592  waybill/spring/ParcelController.page
+   0.6% 6815731  waybill/page/ConcatPageRenderer.text

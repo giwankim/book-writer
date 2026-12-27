@@ -1,0 +1,27 @@
+# command: ./run-service.sh -n P44-Parallel-256m -r 1.5 -d 25 -m './gc-threads.sh 10' -- -XX:+UseParallelGC -Xms256m -Xmx256m
+# date: 2026-12-27 12:59:10 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.5 ready on port 8080 after 1,242 ms
+settings S, extra: -XX:+UseParallelGC -Xms256m -Xmx256m
+java -Xms512m -Xmx512m -Xlog:gc*,safepoint:file=out/P44-Parallel-256m/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P44-Parallel-256m/dumps -XX:+ExitOnOutOfMemoryError -XX:+UseParallelGC -Xms256m -Xmx256m -Dwaybill.release=1.5 -Dwaybill.runFor=95s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/P44-Parallel-256m/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+CPU of GC threads 1.9 ms per second (over 10 s)
+
+measured from 2026-12-27T03:59:21.950005Z to 2026-12-27T03:59:46.950005Z
+open loop, 1,000 requests/s, 25 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           25,000      0.22      6.22     29.20     76.35
+page          20,000      0.23      6.13     28.96     46.98
+scan           4,750      0.19      6.08     29.20     45.06
+manifest         250      2.82     26.80     76.35     76.35
+5xx: 0   no answer: 0
+
+CPU               0.15 cores (3.8 s)
+allocation rate   45 MB/s
+heap after GC     64 MB
+pauses            14, 11.5 ms in total, longest 3.4 ms
+CPU in pauses     0.04 s
+    14  Pause Young (Allocation Failure)
+RSS               272 MB, peak 272 MB
+NMT total         332 MB committed, 1773 MB reserved

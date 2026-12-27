@@ -1,0 +1,28 @@
+# command: ./run-service.sh -n P42-goal-5ms -r 1.4 -m './gc-threads.sh 12' -- -XX:MaxGCPauseMillis=5
+# date: 2026-12-27 12:54:21 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.4 ready on port 8080 after 1,191 ms
+settings S, extra: -XX:MaxGCPauseMillis=5
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/P42-goal-5ms/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P42-goal-5ms/dumps -XX:+ExitOnOutOfMemoryError -XX:MaxGCPauseMillis=5 -Dwaybill.release=1.4 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/P42-goal-5ms/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+CPU of GC threads 1.4 ms per second (over 12 s)
+
+measured from 2026-12-27T03:54:32.904761Z to 2026-12-27T03:55:02.904761Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.20      3.36     10.81     25.73
+page          24,000      0.21      2.04     10.06     22.67
+scan           5,700      0.18      1.82      9.33     21.66
+manifest         300      3.05     10.81     25.73     25.73
+5xx: 0   no answer: 0
+
+CPU               0.13 cores (4.0 s)
+allocation rate   77 MB/s
+heap after GC     53 MB
+pauses            14, 20.4 ms in total, longest 5.0 ms
+CPU in pauses     0.09 s
+    13  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+     1  Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+RSS               591 MB, peak 591 MB
+NMT total         617 MB committed, 2063 MB reserved

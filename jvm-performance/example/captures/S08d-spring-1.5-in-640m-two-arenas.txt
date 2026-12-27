@@ -1,0 +1,58 @@
+# command: ./run-spring.sh container -n S08d -r 1.5 -M 640m -e MALLOC_ARENA_MAX=2 -m './container-memory.sh 13'
+# date: 2026-12-27 14:00:48 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: C settings with MALLOC_ARENA_MAX=2 and --memory=640m
+
+eclipse-temurin:25-jdk, --memory=640m --cpus=2, settings C
+MALLOC_ARENA_MAX=2
+
+NMT, MB                  reserved committed
+Total                       766.2     425.8
+Java Heap                   256.0     256.0
+Class                        80.9       7.3
+Thread                      209.6      11.8
+Code                         77.1      32.2
+GC                           42.3      42.3
+Internal                      1.6       1.6
+Symbol                       10.0      10.0
+Native Memory Tracking        4.0       4.0
+Shared class space           16.0      13.7
+Arena Chunk                   2.1       2.1
+Synchronization               1.1       1.1
+Metaspace                    64.2      42.4
+
+classes           11446
+loaders           6
+metaspace         48.56 MB committed
+code cache used   13.4 MB
+RSS               459 MB
+threads           105
+cgroup anon       448 MB
+cgroup file       2 MB
+cgroup kernel     5 MB
+malloc arenas     1, 2 MB
+2026-12-27T05:00:49.434Z  INFO 1 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 1 (/work/spring-app/build/extracted/spring-app.jar started by root in /work)
+
+measured from 2026-12-27T05:01:02.371655176Z to 2026-12-27T05:01:32.371655176Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.33     31.63    122.69    177.28
+page          24,000      0.33     31.44    122.75    162.56
+scan           5,700      0.31     31.17    120.32    177.28
+manifest         300      2.66     55.39    148.48    148.48
+5xx: 0   no answer: 0
+
+allocation rate   46 MB/s
+heap after GC     75 MB
+pauses            15, 73.0 ms in total, longest 9.4 ms
+CPU in pauses     0.11 s
+     3  Pause Cleanup
+     3  Pause Remark
+     3  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+     2  Pause Young (Mixed) (G1 Evacuation Pause)
+     1  Pause Young (Normal) (G1 Evacuation Pause)
+     3  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+memory.current    447 MB, peak 452 MB
+throttled         0 periods, 0.0 s (before that: 41, 11.0 s)
+server alive at the end of the load

@@ -1,0 +1,35 @@
+# command: ./run-service.sh -n P26 -r 1.0 -q 1000 -w 10 -d 30 -- -XX:StartFlightRecording=filename=out/P26/app.jfr,settings=default,maxsize=250m,maxage=1h
+# date: 2026-12-27 14:13:43 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: P01 workload plus a JFR recording with the default settings
+
+[0.169s][info][jfr,startup] Started recording 1.
+[0.169s][info][jfr,startup] 
+[0.169s][info][jfr,startup] Use jcmd 3731 JFR.dump name=1 to copy recording data to file.
+Waybill 1.0 ready on port 8080 after 1,259 ms
+settings S, extra: -XX:StartFlightRecording=filename=out/P26/app.jfr,settings=default,maxsize=250m,maxage=1h
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/P26/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P26/dumps -XX:+ExitOnOutOfMemoryError -XX:StartFlightRecording=filename=out/P26/app.jfr,settings=default,maxsize=250m,maxage=1h -Dwaybill.release=1.0 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/P26/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+
+measured from 2026-12-27T05:13:54.912077Z to 2026-12-27T05:14:24.912077Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.30      4.55     41.50     66.18
+page          24,000      0.31      3.35     41.25     66.18
+scan           5,700      0.20      3.40     39.78     60.64
+manifest         300      3.81     19.06     56.38     56.38
+5xx: 0   no answer: 0
+
+CPU               0.27 cores (8.0 s)
+allocation rate   124 MB/s
+heap after GC     236 MB
+pauses            35, 73.1 ms in total, longest 6.7 ms
+CPU in pauses     0.41 s
+     7  Pause Cleanup
+     7  Pause Remark
+     7  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+     3  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     4  Pause Young (Mixed) (G1 Humongous Allocation) (Evacuation Failure: Allocation)
+     7  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+RSS               639 MB, peak 642 MB
+NMT total         638 MB committed, 2090 MB reserved

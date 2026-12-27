@@ -1,0 +1,56 @@
+# command: ./run-spring.sh container -n S01-spring-run2 -s S -M 1g -r 1.0 -m './container-memory.sh 13'
+# date: 2026-12-27 12:36:30 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=1g --cpus=2, settings S
+
+NMT, MB                  reserved committed
+Total                      2160.2     696.6
+Java Heap                   512.0     512.0
+Class                      1024.9       7.2
+Thread                      207.6      11.6
+Code                        256.1      30.9
+GC                           47.9      47.9
+Internal                      1.6       1.6
+Symbol                        9.8       9.8
+Native Memory Tracking        4.0       4.0
+Shared class space           16.0      13.7
+Arena Chunk                  13.5      13.5
+Synchronization               1.1       1.1
+Metaspace                    64.2      41.8
+
+classes           11338
+loaders           6
+metaspace         47.81 MB committed
+code cache used   28.0 MB
+RSS               867 MB
+threads           104
+cgroup anon       854 MB
+cgroup file       2 MB
+cgroup kernel     5 MB
+malloc arenas     80, 162 MB
+2026-12-27T03:36:31.109Z  INFO 1 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 1 (/work/spring-app/build/extracted/spring-app.jar started by root in /work)
+
+measured from 2026-12-27T03:36:43.997445418Z to 2026-12-27T03:37:13.997445418Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.38      6.10     22.29     41.22
+page          24,000      0.39      5.83     22.29     41.22
+scan           5,700      0.31      5.70     20.93     40.32
+manifest         300      2.61     13.79     27.28     27.28
+5xx: 0   no answer: 0
+
+allocation rate   125 MB/s
+heap after GC     208 MB
+pauses            43, 250.9 ms in total, longest 13.7 ms
+CPU in pauses     0.46 s
+     8  Pause Cleanup
+     8  Pause Remark
+     9  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+     9  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     8  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     1  Pause Young (Prepare Mixed) (G1 Humongous Allocation) (Evacuation Failure: Allocation)
+memory.current    852 MB, peak 856 MB
+throttled         1 periods, 0.0 s (before that: 84, 37.5 s)
+server alive at the end of the load

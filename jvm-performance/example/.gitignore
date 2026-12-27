@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+out/
+dumps/
+*.hprof
+*.jfr
+*.aot
+gc.log*
+hs_err_pid*.log
+.DS_Store

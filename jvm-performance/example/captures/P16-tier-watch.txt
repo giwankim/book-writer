@@ -1,0 +1,20 @@
+# command: bash -c 'java -XX:+PrintCompilation -cp 'labs/build/stage/*' waybill.ch06.TierWatch | tee out/P16/full.txt | grep -E 'TierWatch::pageLength|PageRenderer::render |^---''
+# date: 2026-12-27 12:55:20 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+57  328       3       waybill.page.ConcatPageRenderer::render (192 bytes)
+64  327       3       waybill.ch06.TierWatch::pageLength (16 bytes)
+73  388       4       waybill.page.ConcatPageRenderer::render (192 bytes)
+74  387       4       waybill.ch06.TierWatch::pageLength (16 bytes)
+122  328       3       waybill.page.ConcatPageRenderer::render (192 bytes)   made not entrant: not used
+135  327       3       waybill.ch06.TierWatch::pageLength (16 bytes)   made not entrant: not used
+--- concat: 54600000 characters, 186 ms
+--- concat: 54600000 characters, 56 ms
+284  387       4       waybill.ch06.TierWatch::pageLength (16 bytes)   made not entrant: uncommon trap
+284  441       4       waybill.ch06.TierWatch::pageLength (16 bytes)
+284  443       3       waybill.page.LeanPageRenderer::render (177 bytes)
+286  448       4       waybill.page.LeanPageRenderer::render (177 bytes)
+318  443       3       waybill.page.LeanPageRenderer::render (177 bytes)   made not entrant: not used
+--- lean: 54600000 characters, 52 ms
+--- concat: 54600000 characters, 60 ms

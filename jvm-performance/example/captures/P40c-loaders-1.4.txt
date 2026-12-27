@@ -1,0 +1,42 @@
+# command: ./reload-stats.sh 1.4
+# date: 2026-12-27 12:43:12 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+51343:
+Command executed successfully
+51343:
+Dumping heap to /Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/out/P40-stats-1.4/reloads.hprof ...
+Heap dump file created [7340118 bytes in 0.009 secs]
+reloads  classes  unloaded  metaspace MB
+   1000     4283         0           9.1
+
+VM.classloader_stats: URLClassLoaders 0
+ClassLoader         Parent              CLD*               Classes   ChunkSz   BlockSz  Type
+0x000001fe001cd780  0x0000000000000000  0x00000078c4d0c320       2      6144      5256  jdk.internal.loader.ClassLoaders$PlatformClassLoader
+0x0000000000000000  0x0000000000000000  0x00000078c4ce3f20    1523   4456448   2553328  <boot class loader>
+                                                                 7     24576     16984   + hidden classes
+0x000001fe001cd260  0x000001fe001cd780  0x00000078c4d0c3c0      42    233472    217888  jdk.internal.loader.ClassLoaders$AppClassLoader
+Total = 3                                                     1574   4720640   2793456  
+...
+Total = 3                                                     1574   4720640   2793456  
+
+open handles on courier-plugin.jar: 0
+
+VM.classloaders
++-- <bootstrap>
+      |     
+      +-- "platform", jdk.internal.loader.ClassLoaders$PlatformClassLoader
+            |     
+            +-- "app", jdk.internal.loader.ClassLoaders$AppClassLoader
+                        
+
+VM.metaspace
+Metaspace        used 2727K, committed 3200K, reserved 131072K
+ class space     used 178K, committed 384K, reserved 65536K
+
+Total Usage - 10 loaders, 1574 classes (1275 shared):
+  Non-Class:   22 chunks,      4.22 MB capacity,    2.53 MB ( 60%) committed,     2.49 MB ( 59%) used,    39.86 KB ( <1%) free,     0 bytes (  0%) waste , deallocated: 89 blocks with 18.45 KB
+      Class:   14 chunks,    293.00 KB capacity,  229.00 KB ( 78%) committed,   178.84 KB ( 61%) used,    50.16 KB ( 17%) free,     0 bytes (  0%) waste , deallocated: 7 blocks with 2.21 KB
+       Both:   36 chunks,      4.50 MB capacity,    2.75 MB ( 61%) committed,     2.66 MB ( 59%) used,    90.02 KB (  2%) free,     0 bytes (  0%) waste , deallocated: 96 blocks with 20.66 KB
+

@@ -1,0 +1,27 @@
+# command: ./deflater-growth.sh 1.3
+# date: 2026-12-27 04:18:09 +0000
+# java: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+# platform: Linux 7.0.14-linuxkit aarch64, 10 processors, Ubuntu 26.04.1 LTS, memory.max=max cpu.max=max 100000
+
+manifests  heap MB  RSS MB
+        0        5      86
+      500       10     219
+     1000       16     353
+     1500       20     485
+     2000       25     617
+     2500       30     749
+     3000       34     881
+
+GC log:
+[0.002s][info][gc] Using G1
+[12.438s][info][gc] GC(0) Pause Full (Diagnostic Command) 35M->4M(512M) 7.838ms
+
+NMT, change from 500 to 3,000 manifests:
+Total: reserved=1960MB -1MB, committed=600MB -1MB
+malloc=22MB -1MB #13971 +164
+
+RSS
+at 3,000            881 MB
+after a trim        880 MB
+after a full GC     850 MB
+after another trim  149 MB

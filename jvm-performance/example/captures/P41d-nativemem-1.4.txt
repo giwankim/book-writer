@@ -1,0 +1,10 @@
+# command: ./nativemem.sh 1.4
+# date: 2026-12-27 04:21:55 +0000
+# java: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+# platform: Linux 7.0.14-linuxkit aarch64, 10 processors, Ubuntu 26.04.1 LTS, memory.max=max cpu.max=max 100000
+
+Converting native.jfr -> leak.txt # 0.148 s
+     3000       33     159
+
+never freed: 1.5 MB, through our code: 0.6 MB
+

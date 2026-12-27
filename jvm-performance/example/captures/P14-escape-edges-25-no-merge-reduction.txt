@@ -1,0 +1,108 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main EscapeEdges.mergedObject -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc -jvmArgsAppend '-XX:+UnlockDiagnosticVMOptions -XX:-ReduceAllocationMerges'
+# date: 2026-12-27 12:38:46 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:+UnlockDiagnosticVMOptions -XX:-ReduceAllocationMerges
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.EscapeEdges.mergedObject
+
+# Run progress: 0.00% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3.096 ns/op
+# Warmup Iteration   2: 2.650 ns/op
+# Warmup Iteration   3: 2.392 ns/op
+Iteration   1: 2.157 ns/op
+                 gc.alloc.rate:      10602.635 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.182 ns/op
+                 gc.alloc.rate:      10480.810 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 2.156 ns/op
+                 gc.alloc.rate:      10607.381 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 2.128 ns/op
+                 gc.alloc.rate:      10751.043 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   5: 2.203 ns/op
+                 gc.alloc.rate:      10386.331 MB/sec
+                 gc.alloc.rate.norm: 24.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.EscapeEdges.mergedObject":
+  2.165 ±(99.9%) 0.110 ns/op [Average]
+  (min, avg, max) = (2.128, 2.165, 2.203), stdev = 0.028
+  CI (99.9%): [2.056, 2.275] (assumes normal distribution)
+
+Secondary result "waybill.bench.EscapeEdges.mergedObject:gc.alloc.rate":
+  10565.640 ±(99.9%) 533.676 MB/sec [Average]
+  (min, avg, max) = (10386.331, 10565.640, 10751.043), stdev = 138.594
+  CI (99.9%): [10031.963, 11099.316] (assumes normal distribution)
+
+Secondary result "waybill.bench.EscapeEdges.mergedObject:gc.alloc.rate.norm":
+  24.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (24.000, 24.000, 24.000), stdev = 0.001
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.EscapeEdges.mergedObject:gc.count":
+  29.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (5.000, 5.800, 6.000), stdev = 0.447
+  CI (99.9%): [29.000, 29.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.EscapeEdges.mergedObject:gc.time":
+  16.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (3.000, 3.200, 4.000), stdev = 0.447
+  CI (99.9%): [16.000, 16.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:02
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                    Mode  Cnt      Score     Error   Units
+EscapeEdges.mergedObject                     avgt    5      2.165 ±   0.110   ns/op
+EscapeEdges.mergedObject:gc.alloc.rate       avgt    5  10565.640 ± 533.676  MB/sec
+EscapeEdges.mergedObject:gc.alloc.rate.norm  avgt    5     24.000 ±   0.001    B/op
+EscapeEdges.mergedObject:gc.count            avgt    5     29.000            counts
+EscapeEdges.mergedObject:gc.time             avgt    5     16.000                ms

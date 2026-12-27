@@ -1,0 +1,38 @@
+# command: ./run-container.sh -n P48d-histogram-1.6 -r 1.6 -e MALLOC_ARENA_MAX=2 -l 30 -d 60 -m './direct-histogram.sh 22'
+# date: 2026-12-27 14:22:38 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C
+MALLOC_ARENA_MAX=2
+1:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        202627       26626344  [J (java.base@25.0.5.1)
+  12:          1736         111104  java.nio.DirectByteBuffer (java.base@25.0.5.1)
+  13:          1811          72440  java.lang.ref.SoftReference (java.base@25.0.5.1)
+  18:          1677          53664  java.nio.DirectByteBuffer$Deallocator (java.base@25.0.5.1)
+Total        500081       48157472
+Waybill 1.6 ready on port 8080 after 1,570 ms
+
+measured from 2026-12-27T05:22:51.658611796Z to 2026-12-27T05:23:51.658611796Z
+open loop, 1,000 requests/s, 60 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           61,800      0.29     43.26    570.37    749.57
+page          48,000      0.29     21.50     70.02    124.48
+scan          11,400      0.26     21.79     67.33    110.34
+manifest         600      2.97     45.12    110.08    110.08
+label          1,800      0.50    626.18    748.54    749.57
+5xx: 423   no answer: 0
+
+allocation rate   55 MB/s
+heap after GC     48 MB
+pauses            438, 6218.9 ms in total, longest 94.1 ms
+CPU in pauses     10.77 s
+     1  Pause Full (Heap Inspection Initiated GC)
+   423  Pause Full (System.gc())
+    14  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    396 MB, peak 396 MB
+throttled         1 periods, 0.0 s (before that: 18, 3.4 s)
+423 errors logged
+server alive at the end of the load

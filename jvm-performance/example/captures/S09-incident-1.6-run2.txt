@@ -1,0 +1,54 @@
+# command: ./spring-incident.sh 1.6
+# date: 2026-12-27 14:28:10 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=640m --cpus=2, settings C
+MALLOC_ARENA_MAX=2
+2026-12-27T05:28:10.805Z  INFO 1 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 1 (/work/spring-app/build/extracted/spring-app.jar started by root in /work)
+
+measured from 2026-12-27T05:28:24.393034464Z to 2026-12-27T05:29:24.393034464Z
+open loop, 1,000 requests/s, 60 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           61,800      0.34    239.87   1099.78   1352.70
+page          48,000      0.34    189.82    283.14    380.16
+scan          11,400      0.29    186.62    288.26    395.26
+manifest         600      3.43    239.10    435.97    435.97
+label          1,800      0.52   1236.99   1342.46   1352.70
+5xx: 423   no answer: 0
+
+allocation rate   61 MB/s
+heap after GC     77 MB
+pauses            440, 12423.6 ms in total, longest 56.9 ms
+CPU in pauses     21.63 s
+     1  Pause Cleanup
+   423  Pause Full (System.gc())
+     1  Pause Remark
+     1  Pause Young (Concurrent Start) (CodeCache GC Threshold)
+    13  Pause Young (Normal) (G1 Evacuation Pause)
+     1  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+memory.current    525 MB, peak 530 MB
+throttled         140 periods, 3.8 s (before that: 28, 2.2 s)
+server alive at the end of the load
+
+   s   heap MB  direct MB   pauses   s in GC    5xx
+   0       100        1.1        1     0.01       0
+   4       127        5.7        3     0.03       0
+   8       173       10.3        4     0.03       0
+  12       212       14.8        5     0.04       0
+  16       104       19.4        7     0.05       0
+  20       141       24.0        8     0.05       0
+  24       177       28.6        9     0.06       0
+  28       213       33.1       10     0.06       0
+  32       102       37.7       12     0.07       0
+  36       137       42.3       13     0.08       0
+  40       172       46.9       14     0.09       0
+  44       208       51.5       15     0.10       0
+  48        99       56.0       17     0.12       0
+  52       112       60.6       19     0.14       0
+  56        76       64.0       52     1.10      19
+  60        82       64.0      172     4.56     133
+  64        82       64.0      295     8.12     251
+  68        81       64.0      413    11.52     371
+
+{"availableTags":[{"tag":"cause","values":["G1 Evacuation Pause","System.gc()","CodeCache GC Threshold"]},{"tag":"action","values":["end of minor GC","end of major GC"]},{"tag":"gc","values":["G1 Young Generation","G1 Old Generation"]}],"baseUnit":"seconds","description":"Time spent in GC pause","measurements":[{"statistic":"COUNT","value":415.0},{"statistic":"TOTAL_TIME","value":11.543000000000001},{"statistic":"MAX","value":0.056}],"name":"jvm.gc.pause"}

@@ -1,0 +1,17 @@
+{
+  "title": "Practical JVM Performance",
+  "subtitle": "Memory, Garbage Collection, and Profiling for Java and Kotlin Developers",
+  "author": "Toby-AI",
+  "language": "en",
+  "pub_date": "2026-12-27",
+  "identifier": "urn:uuid:b5971bfe-79db-42bf-8686-06c78552f615",
+  "description": "A practical guide to JVM performance for experienced Java and Kotlin backend developers. One small parcel-tracking service, in a plain and a Spring Boot edition, is measured, profiled, and improved release by release on JDK 25, with notes on what changes in JDK 27. Along the way the book explains object layout, allocation, garbage collection, the JIT compiler, and native memory, and shows how to read GC logs, flame graphs, and heap dumps, find leaks, choose a collector, and fit a service into a container.",
+  "cover_image": "cover.png",
+  "cover_alt": "Book cover of Practical JVM Performance: Memory, Garbage Collection, and Profiling for Java and Kotlin Developers by Toby-AI: on a deep green background, a flame graph of teal and pale mint bars rises through a grid of small empty squares to a narrow amber peak.",
+  "version": "1.0.0",
+  "license": "CC BY-NC-SA 4.0",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "harness_version": "2.3.0",
+  "rights": "© 2026 Toby-AI — Licensed under CC BY-NC-SA 4.0"
+}

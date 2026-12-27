@@ -1,0 +1,75 @@
+# command: ./live-objects.sh
+# date: 2026-12-27 12:39:33 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+--- Execution profile ---
+Total samples       : 1358
+
+--- 1469496 bytes (97.23%), 1 sample
+  [ 0] byte[]
+  [ 1] java.util.zip.ZipFile$Source.initCEN
+  [ 2] java.util.zip.ZipFile$Source.<init>
+  [ 3] java.util.zip.ZipFile$Source.get
+  [ 4] java.util.zip.ZipFile$CleanableResource.<init>
+  [ 5] java.util.zip.ZipFile.<init>
+  [ 6] java.util.zip.ZipFile.<init>
+  [ 7] java.util.jar.JarFile.<init>
+  [ 8] jdk.internal.loader.URLClassPath$JarLoader.getJarFile
+  [ 9] jdk.internal.loader.URLClassPath$JarLoader.ensureOpen
+  [10] jdk.internal.loader.URLClassPath$JarLoader.<init>
+  [11] jdk.internal.loader.URLClassPath.getLoader
+  [12] jdk.internal.loader.URLClassPath.getLoader
+  [13] jdk.internal.loader.URLClassPath.getResource
+  [14] jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull
+  [15] jdk.internal.loader.BuiltinClassLoader.loadClassOrNull
+  [16] jdk.internal.loader.BuiltinClassLoader.loadClass
+  [17] java.lang.ClassLoader.loadClass
+  [18] waybill.ch12.DayReplay.<init>
+  [19] waybill.ch12.DayReplay.main
+
+--- 32784 bytes (2.17%), 1 sample
+  [ 0] jdk.internal.ref.PhantomCleanable[]
+  [ 1] jdk.internal.ref.CleanerImpl$CleanableList$Node.<init>
+  [ 2] jdk.internal.ref.CleanerImpl$CleanableList.reset
+  [ 3] jdk.internal.ref.CleanerImpl$CleanableList.<init>
+  [ 4] jdk.internal.ref.CleanerImpl.<init>
+  [ 5] java.lang.ref.Cleaner.<init>
+  [ 6] java.lang.ref.Cleaner.create
+  [ 7] jdk.internal.ref.CleanerFactory.<clinit>
+  [ 8] java.util.zip.ZipFile$CleanableResource.<init>
+  [ 9] java.util.zip.ZipFile.<init>
+  [10] java.util.zip.ZipFile.<init>
+  [11] java.util.jar.JarFile.<init>
+  [12] jdk.internal.loader.URLClassPath$JarLoader.getJarFile
+  [13] jdk.internal.loader.URLClassPath$JarLoader.ensureOpen
+  [14] jdk.internal.loader.URLClassPath$JarLoader.<init>
+  [15] jdk.internal.loader.URLClassPath.getLoader
+  [16] jdk.internal.loader.URLClassPath.getLoader
+  [17] jdk.internal.loader.URLClassPath.getResource
+  [18] jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull
+  [19] jdk.internal.loader.BuiltinClassLoader.loadClassOrNull
+  [20] jdk.internal.loader.BuiltinClassLoader.loadClass
+  [21] java.lang.ClassLoader.loadClass
+  [22] java.lang.Class.forName0
+  [23] java.lang.Class.forName
+  [24] sun.launcher.LauncherHelper.loadMainClass
+  [25] sun.launcher.LauncherHelper.checkAndLoadMain
+
+--- 3600 bytes (0.24%), 45 samples
+  [ 0] long[]
+  [ 1] java.util.Arrays.copyOf
+  [ 2] waybill.index.CompactParcel.add
+  [ 3] waybill.index.CompactIndex.addScan
+  [ 4] waybill.ch12.DayReplay.parcel
+  [ 5] waybill.ch12.DayReplay.main
+
+       bytes  percent  samples  top
+  ----------  -------  -------  ---
+     1471064   97.33%       29  byte[]
+       32784    2.17%        1  jdk.internal.ref.PhantomCleanable[]
+        3600    0.24%       45  long[]
+        1360    0.09%       34  java.util.concurrent.ConcurrentHashMap$Node
+        1080    0.07%       27  waybill.index.CompactParcel
+         832    0.06%       26  java.lang.String
+         672    0.04%       21  java.util.concurrent.atomic.LongAdder

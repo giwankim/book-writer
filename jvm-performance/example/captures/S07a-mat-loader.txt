@@ -1,0 +1,31 @@
+# command: ./mat-spring-loader.sh
+# date: 2026-12-27 14:32:30 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+
+duplicate_classes
+Class Name                              | Count | Defined Classes | No. of Instances
+-------------------------------------------------------------------------------------
+waybill.plugin.LinkSigner               |    37 |                 |                 
+|- java.net.URLClassLoader|       |               3 |               65
+|- java.net.URLClassLoader|       |               3 |               65
+|- java.net.URLClassLoader|       |               3 |               65
+|- java.net.URLClassLoader|       |               3 |               65
+waybill.plugin.RoadrunnerAdapter        |    37 |                 |                 
+-------------------------------------------------------------------------------------
+
+path2gc 0x12a115908
+Class Name                                                                                               
+---------------------------------------------------------------------------------------------------------
+java.net.URLClassLoader                                                                               |  
+|- <classloader> class waybill.plugin.LinkSigner                                                      |  
+|  |- <class> waybill.plugin.LinkSigner                                                               |  
+|  |  |- value java.lang.ThreadLocal$ThreadLocalMap$Entry                                             |  
+|  |  |  |- [86] java.lang.ThreadLocal$ThreadLocalMap$Entry[128]                                      |  
+|  |  |  |  |- table java.lang.ThreadLocal$ThreadLocalMap                                             |  
+|  |  |  |  |  |- threadLocals org.apache.tomcat.util.threads.TaskThread  http-nio-8080-exec-16 Thread|  
+|  |- <class> waybill.plugin.LinkSigner                                                               |  
+|  |- <class> waybill.plugin.LinkSigner                                                               |  
+|  |- <class> waybill.plugin.LinkSigner                                                               |  
+---------------------------------------------------------------------------------------------------------

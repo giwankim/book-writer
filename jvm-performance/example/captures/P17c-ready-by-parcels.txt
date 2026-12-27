@@ -1,0 +1,21 @@
+# command: bash -c 'for n in 1000 200000; do for cache in '' '-XX:AOTCache=out/P17/waybill.aot -XX:AOTMode=on'; do echo "parcels=$n $cache"; for i in 1 2 3; do java -Xms512m -Xmx512m -XX:+UseG1GC -Dwaybill.runFor=0s $cache -Dwaybill.parcels=$n -cp 'service/build/stage/*' waybill.service.WaybillServer; done; done; done'
+# date: 2026-12-27 14:53:22 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+parcels=1000 
+Waybill 1.0 ready on port 8080 after 143 ms
+Waybill 1.0 ready on port 8080 after 138 ms
+Waybill 1.0 ready on port 8080 after 139 ms
+parcels=1000 -XX:AOTCache=out/P17/waybill.aot -XX:AOTMode=on
+Waybill 1.0 ready on port 8080 after 124 ms
+Waybill 1.0 ready on port 8080 after 102 ms
+Waybill 1.0 ready on port 8080 after 102 ms
+parcels=200000 
+Waybill 1.0 ready on port 8080 after 1,145 ms
+Waybill 1.0 ready on port 8080 after 1,105 ms
+Waybill 1.0 ready on port 8080 after 1,108 ms
+parcels=200000 -XX:AOTCache=out/P17/waybill.aot -XX:AOTMode=on
+Waybill 1.0 ready on port 8080 after 1,145 ms
+Waybill 1.0 ready on port 8080 after 1,134 ms
+Waybill 1.0 ready on port 8080 after 1,128 ms

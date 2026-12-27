@@ -1,0 +1,13 @@
+# command: bash -c 'java -Xlog:deoptimization=debug -cp 'labs/build/stage/*' waybill.ch06.TierWatch | tee out/P16/deoptimization.txt | grep -E 'TierWatch.pageLength|^---''
+# date: 2026-12-27 14:36:06 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+--- concat: 54600000 characters, 163 ms
+--- concat: 54600000 characters, 53 ms
+[0.255s][debug][deoptimization] cid= 404     level=4 waybill.ch06.TierWatch.pageLength(Lwaybill/page/PageRenderer;)I trap_bci=7 class_check maybe_recompile pc=0x000000011f2ad828 relative_pc=0x00000000000013e8
+[0.255s][debug][deoptimization] cid= 404     level=4 waybill.ch06.TierWatch.pageLength(Lwaybill/page/PageRenderer;)I trap_bci=7 class_check maybe_recompile pc=0x000000011f2ad828 relative_pc=0x00000000000013e8
+[0.255s][debug][deoptimization] cid= 404     level=4 waybill.ch06.TierWatch.pageLength(Lwaybill/page/PageRenderer;)I trap_bci=7 class_check maybe_recompile pc=0x000000011f2ad828 relative_pc=0x00000000000013e8
+[0.255s][debug][deoptimization] cid= 404     level=4 waybill.ch06.TierWatch.pageLength(Lwaybill/page/PageRenderer;)I trap_bci=7 class_check maybe_recompile pc=0x000000011f2ad828 relative_pc=0x00000000000013e8
+--- lean: 54600000 characters, 48 ms
+--- concat: 54600000 characters, 61 ms

@@ -1,0 +1,17 @@
+# command: ./jfr-lab.sh waybill.ch09.InlinedHotSpot out/P22/off.jfr hot-methods -XX:+UnlockDiagnosticVMOptions -XX:-DebugNonSafepoints
+# date: 2026-12-27 14:35:13 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.214s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.214s][info][jfr,startup] 
+[0.214s][info][jfr,startup] Use jcmd 62219 JFR.dump name=1 to copy recording data to file.
+4,391 invoices, total 1,545,742,499,515
+
+                      Java Methods that Execute the Most
+
+Method                                                        Samples Percent
+------------------------------------------------------------- ------- -------
+waybill.ch09.InlinedHotSpot.invoice(long[], int[])              1,322  99.85%
+jdk.jfr.internal.event.EventWriter.putUncheckedLong(long)           1   0.08%
+jdk.internal.util.random.RandomSupport.boundedNextLong(...)         1   0.08%

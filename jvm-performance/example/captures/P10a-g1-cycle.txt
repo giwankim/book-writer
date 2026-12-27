@@ -1,0 +1,9 @@
+# command: java -XX:+UseG1GC -Xms512m -Xmx512m '-Xlog:gc*,safepoint:file=out/P10/gc.log:time,uptime,level,tags' -cp 'labs/build/stage/*' waybill.ch05.BusyIndex 50 45
+# date: 2026-12-27 14:53:32 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+loaded 200000 parcels
+4500 batches, one every 10 ms
+slowest batch        37.3 ms
+CPU outside main     4.05 s

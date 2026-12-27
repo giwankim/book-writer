@@ -1,0 +1,14 @@
+# command: java @jol.flags -Xmx4g -cp 'labs/build/stage/*' waybill.ch10.IndexFootprint
+# date: 2026-12-27 15:24:33 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+                             B/parcel  saved      MB  objects  data
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+NaiveIndex                        754          143.9     28.0    7%
+1 share the hub strings           515    240    98.1     18.0   10%
+2 no empty notes map              467     48    89.0     17.0   11%
+3 list for 4 scans, not 10        451     16    85.9     17.0   12%
+4 no Instant, no Integer          355     96    67.6     11.0   15%
+5 a scan is one long              198    157    37.7      5.0   26%
+6 long keys: CompactIndex         131     67    24.9      2.0   40%

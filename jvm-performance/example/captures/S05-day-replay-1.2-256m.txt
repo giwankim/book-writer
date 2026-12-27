@@ -1,0 +1,15 @@
+# command: ./spring-leak.sh 1.2 -Xmx256m
+# date: 2026-12-27 13:45:35 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+day  live MB  jvm.gc.live.data.size, MB  jvm.memory.used, MB
+  1     64.0               64.0                  74.0
+  2    101.5              101.5                 102.5
+  3    131.3              131.3                 134.3
+  4    168.9              168.9                 172.3
+  5    198.8              198.8                 201.9
+  6    228.6              228.6                 232.9
+  7    254.2              252.1                 254.2
+Terminating due to java.lang.OutOfMemoryError: Java heap space
+# exit: 1

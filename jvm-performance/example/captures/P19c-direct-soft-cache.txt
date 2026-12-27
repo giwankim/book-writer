@@ -1,0 +1,10 @@
+# command: java -Xmx256m -XX:+UseG1GC -XX:MaxDirectMemorySize=64m -XX:+ExitOnOutOfMemoryError -Xlog:gc -cp 'labs/build/stage/*' waybill.ch07.DirectLimit cache
+# date: 2026-12-27 12:18:51 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.003s][info][gc] Using G1
+[0.033s][info][gc] GC(0) Pause Full (System.gc()) 2M->1M(14M) 2.150ms
+java.lang.OutOfMemoryError: Cannot reserve 40000 bytes of direct buffer memory (allocated: 67080000, limit: 67108864)
+1,677 labels painted, 1,677 still cached
+still running

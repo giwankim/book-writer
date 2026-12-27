@@ -1,0 +1,209 @@
+# command: java -XX:+UseSerialGC -Xms256m -Xmx256m -Xlog:gc,gc+age=trace:stdout:uptime,tags -cp 'labs/build/stage/*' waybill.ch04.SerialCycle
+# date: 2026-12-27 14:43:00 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.003s][gc] Using Serial
+[0.131s][gc,age] GC(0) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[0.131s][gc,age] GC(0) Age table:
+[0.131s][gc,age] GC(0) - age   1:    4255656 bytes,    4255656 total
+[0.131s][gc    ] GC(0) Pause Young (Allocation Failure) 69M->5M(247M) 7.702ms
+[0.181s][gc,age] GC(1) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.181s][gc,age] GC(1) Age table:
+[0.181s][gc,age] GC(1) - age   1:    4524792 bytes,    4524792 total
+[0.181s][gc,age] GC(1) - age   2:    4199544 bytes,    8724336 total
+[0.182s][gc    ] GC(1) Pause Young (Allocation Failure) 73M->9M(247M) 10.865ms
+[0.225s][gc,age] GC(2) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.225s][gc,age] GC(2) Age table:
+[0.225s][gc,age] GC(2) - age   1:    4712880 bytes,    4712880 total
+[0.225s][gc    ] GC(2) Pause Young (Allocation Failure) 77M->13M(247M) 13.982ms
+[0.262s][gc,age] GC(3) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.262s][gc,age] GC(3) Age table:
+[0.262s][gc,age] GC(3) - age   1:    4594040 bytes,    4594040 total
+[0.262s][gc    ] GC(3) Pause Young (Allocation Failure) 82M->18M(247M) 10.209ms
+[0.296s][gc,age] GC(4) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.296s][gc,age] GC(4) Age table:
+[0.296s][gc,age] GC(4) - age   1:    5266224 bytes,    5266224 total
+[0.296s][gc    ] GC(4) Pause Young (Allocation Failure) 86M->23M(247M) 11.050ms
+[0.332s][gc,age] GC(5) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.332s][gc,age] GC(5) Age table:
+[0.332s][gc,age] GC(5) - age   1:    4714656 bytes,    4714656 total
+[0.332s][gc    ] GC(5) Pause Young (Allocation Failure) 91M->27M(247M) 9.646ms
+[0.362s][gc,age] GC(6) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.362s][gc,age] GC(6) Age table:
+[0.362s][gc,age] GC(6) - age   1:    4714960 bytes,    4714960 total
+[0.362s][gc    ] GC(6) Pause Young (Allocation Failure) 96M->32M(247M) 9.372ms
+[0.392s][gc,age] GC(7) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.392s][gc,age] GC(7) Age table:
+[0.392s][gc,age] GC(7) - age   1:    4713384 bytes,    4713384 total
+[0.392s][gc    ] GC(7) Pause Young (Allocation Failure) 100M->36M(247M) 8.833ms
+[0.424s][gc,age] GC(8) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.424s][gc,age] GC(8) Age table:
+[0.424s][gc,age] GC(8) - age   1:    5549352 bytes,    5549352 total
+[0.424s][gc    ] GC(8) Pause Young (Allocation Failure) 105M->42M(247M) 9.691ms
+[0.456s][gc,age] GC(9) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.456s][gc,age] GC(9) Age table:
+[0.456s][gc,age] GC(9) - age   1:    4714704 bytes,    4714704 total
+[0.456s][gc    ] GC(9) Pause Young (Allocation Failure) 110M->46M(247M) 10.134ms
+[0.486s][gc,age] GC(10) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.486s][gc,age] GC(10) Age table:
+[0.486s][gc,age] GC(10) - age   1:    4714728 bytes,    4714728 total
+[0.486s][gc    ] GC(10) Pause Young (Allocation Failure) 114M->50M(247M) 9.341ms
+[0.516s][gc,age] GC(11) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.516s][gc,age] GC(11) Age table:
+[0.516s][gc,age] GC(11) - age   1:    4714656 bytes,    4714656 total
+[0.516s][gc    ] GC(11) Pause Young (Allocation Failure) 119M->55M(247M) 8.853ms
+[0.545s][gc,age] GC(12) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.545s][gc,age] GC(12) Age table:
+[0.545s][gc,age] GC(12) - age   1:    4714000 bytes,    4714000 total
+[0.545s][gc    ] GC(12) Pause Young (Allocation Failure) 123M->59M(247M) 8.756ms
+[0.576s][gc,age] GC(13) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.576s][gc,age] GC(13) Age table:
+[0.576s][gc,age] GC(13) - age   1:    4714296 bytes,    4714296 total
+[0.576s][gc    ] GC(13) Pause Young (Allocation Failure) 128M->64M(247M) 9.483ms
+[0.606s][gc,age] GC(14) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.606s][gc,age] GC(14) Age table:
+[0.606s][gc,age] GC(14) - age   1:    4714864 bytes,    4714864 total
+[0.606s][gc    ] GC(14) Pause Young (Allocation Failure) 132M->68M(247M) 9.218ms
+[0.639s][gc,age] GC(15) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.639s][gc,age] GC(15) Age table:
+[0.639s][gc,age] GC(15) - age   1:    6463240 bytes,    6463240 total
+[0.639s][gc    ] GC(15) Pause Young (Allocation Failure) 137M->75M(247M) 10.205ms
+[0.672s][gc,age] GC(16) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.672s][gc,age] GC(16) Age table:
+[0.672s][gc,age] GC(16) - age   1:    4715264 bytes,    4715264 total
+[0.672s][gc    ] GC(16) Pause Young (Allocation Failure) 143M->79M(247M) 10.820ms
+[0.705s][gc,age] GC(17) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.705s][gc,age] GC(17) Age table:
+[0.705s][gc,age] GC(17) - age   1:    4714592 bytes,    4714592 total
+[0.705s][gc    ] GC(17) Pause Young (Allocation Failure) 147M->84M(247M) 9.201ms
+[0.738s][gc,age] GC(18) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.738s][gc,age] GC(18) Age table:
+[0.738s][gc,age] GC(18) - age   1:    4714032 bytes,    4714032 total
+[0.738s][gc    ] GC(18) Pause Young (Allocation Failure) 152M->88M(247M) 9.237ms
+[0.771s][gc,age] GC(19) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.771s][gc,age] GC(19) Age table:
+[0.771s][gc,age] GC(19) - age   1:    4714280 bytes,    4714280 total
+[0.771s][gc    ] GC(19) Pause Young (Allocation Failure) 156M->93M(247M) 9.676ms
+[0.802s][gc,age] GC(20) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.803s][gc,age] GC(20) Age table:
+[0.803s][gc,age] GC(20) - age   1:    4713800 bytes,    4713800 total
+[0.803s][gc    ] GC(20) Pause Young (Allocation Failure) 161M->97M(247M) 9.009ms
+[0.834s][gc,age] GC(21) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.834s][gc,age] GC(21) Age table:
+[0.834s][gc,age] GC(21) - age   1:    4715056 bytes,    4715056 total
+[0.834s][gc    ] GC(21) Pause Young (Allocation Failure) 165M->102M(247M) 9.296ms
+[0.863s][gc,age] GC(22) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.863s][gc,age] GC(22) Age table:
+[0.863s][gc,age] GC(22) - age   1:    4714848 bytes,    4714848 total
+[0.863s][gc    ] GC(22) Pause Young (Allocation Failure) 170M->106M(247M) 9.011ms
+[0.893s][gc,age] GC(23) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.893s][gc,age] GC(23) Age table:
+[0.893s][gc,age] GC(23) - age   1:    4714440 bytes,    4714440 total
+[0.893s][gc    ] GC(23) Pause Young (Allocation Failure) 174M->111M(247M) 9.072ms
+[0.923s][gc,age] GC(24) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.923s][gc,age] GC(24) Age table:
+[0.923s][gc,age] GC(24) - age   1:    4714912 bytes,    4714912 total
+[0.923s][gc    ] GC(24) Pause Young (Allocation Failure) 179M->115M(247M) 9.085ms
+[0.955s][gc,age] GC(25) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.955s][gc,age] GC(25) Age table:
+[0.955s][gc,age] GC(25) - age   1:    4714440 bytes,    4714440 total
+[0.955s][gc    ] GC(25) Pause Young (Allocation Failure) 183M->120M(247M) 9.976ms
+[0.985s][gc,age] GC(26) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[0.985s][gc,age] GC(26) Age table:
+[0.985s][gc,age] GC(26) - age   1:    4713592 bytes,    4713592 total
+[0.985s][gc    ] GC(26) Pause Young (Allocation Failure) 188M->124M(247M) 9.064ms
+[1.016s][gc,age] GC(27) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[1.016s][gc,age] GC(27) Age table:
+[1.016s][gc,age] GC(27) - age   1:    4714312 bytes,    4714312 total
+[1.016s][gc    ] GC(27) Pause Young (Allocation Failure) 192M->129M(247M) 9.265ms
+[1.049s][gc,age] GC(28) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[1.049s][gc,age] GC(28) Age table:
+[1.049s][gc,age] GC(28) - age   1:    4714232 bytes,    4714232 total
+[1.049s][gc    ] GC(28) Pause Young (Allocation Failure) 197M->133M(247M) 10.318ms
+[1.081s][gc,age] GC(29) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[1.081s][gc,age] GC(29) Age table:
+[1.081s][gc,age] GC(29) - age   1:    4713792 bytes,    4713792 total
+[1.081s][gc    ] GC(29) Pause Young (Allocation Failure) 201M->138M(247M) 9.404ms
+[1.111s][gc,age] GC(30) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[1.111s][gc,age] GC(30) Age table:
+[1.111s][gc,age] GC(30) - age   1:    4714328 bytes,    4714328 total
+[1.111s][gc    ] GC(30) Pause Young (Allocation Failure) 206M->142M(247M) 9.329ms
+--- 200000 parcels loaded
+[1.157s][gc,age] GC(31) Desired survivor size 4456448 bytes, new threshold 1 (max threshold 15)
+[1.157s][gc,age] GC(31) Age table:
+[1.157s][gc,age] GC(31) - age   1:    8912896 bytes,    8912896 total
+[1.157s][gc    ] GC(31) Pause Young (Allocation Failure) 210M->151M(247M) 11.505ms
+[1.197s][gc,age] GC(32) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.197s][gc,age] GC(32) Age table:
+[1.197s][gc,age] GC(32) - age   1:     950488 bytes,     950488 total
+[1.197s][gc    ] GC(32) Pause Young (Allocation Failure) 219M->152M(247M) 4.995ms
+[1.222s][gc,age] GC(33) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.222s][gc,age] GC(33) Age table:
+[1.222s][gc,age] GC(33) - age   1:     955848 bytes,     955848 total
+[1.222s][gc,age] GC(33) - age   2:       1960 bytes,     957808 total
+[1.222s][gc    ] GC(33) Pause Young (Allocation Failure) 220M->152M(247M) 0.299ms
+[1.236s][gc,age] GC(34) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.236s][gc,age] GC(34) Age table:
+[1.236s][gc,age] GC(34) - age   1:     954264 bytes,     954264 total
+[1.236s][gc    ] GC(34) Pause Young (Allocation Failure) 220M->152M(247M) 0.271ms
+[1.251s][gc,age] GC(35) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.251s][gc,age] GC(35) Age table:
+[1.251s][gc,age] GC(35) - age   1:     950880 bytes,     950880 total
+[1.251s][gc,age] GC(35) - age   2:       1200 bytes,     952080 total
+[1.251s][gc    ] GC(35) Pause Young (Allocation Failure) 220M->152M(247M) 0.240ms
+[1.265s][gc,age] GC(36) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.265s][gc,age] GC(36) Age table:
+[1.265s][gc,age] GC(36) - age   1:     949368 bytes,     949368 total
+[1.265s][gc    ] GC(36) Pause Young (Allocation Failure) 220M->152M(247M) 0.276ms
+[1.278s][gc,age] GC(37) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.278s][gc,age] GC(37) Age table:
+[1.278s][gc,age] GC(37) - age   1:     957768 bytes,     957768 total
+[1.278s][gc,age] GC(37) - age   2:        952 bytes,     958720 total
+[1.278s][gc    ] GC(37) Pause Young (Allocation Failure) 220M->152M(247M) 0.266ms
+[1.292s][gc,age] GC(38) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.292s][gc,age] GC(38) Age table:
+[1.292s][gc,age] GC(38) - age   1:     951016 bytes,     951016 total
+[1.292s][gc,age] GC(38) - age   2:       2928 bytes,     953944 total
+[1.292s][gc    ] GC(38) Pause Young (Allocation Failure) 220M->152M(247M) 0.248ms
+[1.306s][gc,age] GC(39) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.306s][gc,age] GC(39) Age table:
+[1.306s][gc,age] GC(39) - age   1:     958008 bytes,     958008 total
+[1.306s][gc,age] GC(39) - age   2:        536 bytes,     958544 total
+[1.306s][gc    ] GC(39) Pause Young (Allocation Failure) 220M->152M(247M) 0.254ms
+[1.320s][gc,age] GC(40) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.320s][gc,age] GC(40) Age table:
+[1.320s][gc,age] GC(40) - age   1:     952392 bytes,     952392 total
+[1.320s][gc,age] GC(40) - age   2:        152 bytes,     952544 total
+[1.320s][gc    ] GC(40) Pause Young (Allocation Failure) 220M->152M(247M) 0.240ms
+[1.333s][gc,age] GC(41) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.333s][gc,age] GC(41) Age table:
+[1.333s][gc,age] GC(41) - age   1:     950160 bytes,     950160 total
+[1.333s][gc,age] GC(41) - age   3:        152 bytes,     950312 total
+[1.333s][gc    ] GC(41) Pause Young (Allocation Failure) 220M->152M(247M) 0.228ms
+[1.346s][gc,age] GC(42) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.346s][gc,age] GC(42) Age table:
+[1.346s][gc,age] GC(42) - age   1:     949504 bytes,     949504 total
+[1.346s][gc,age] GC(42) - age   2:        896 bytes,     950400 total
+[1.346s][gc,age] GC(42) - age   4:        152 bytes,     950552 total
+[1.346s][gc    ] GC(42) Pause Young (Allocation Failure) 220M->152M(247M) 0.233ms
+[1.360s][gc,age] GC(43) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.360s][gc,age] GC(43) Age table:
+[1.360s][gc,age] GC(43) - age   1:     949032 bytes,     949032 total
+[1.360s][gc,age] GC(43) - age   5:        152 bytes,     949184 total
+[1.360s][gc    ] GC(43) Pause Young (Allocation Failure) 220M->152M(247M) 0.228ms
+[1.373s][gc,age] GC(44) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.373s][gc,age] GC(44) Age table:
+[1.373s][gc,age] GC(44) - age   1:     951352 bytes,     951352 total
+[1.373s][gc,age] GC(44) - age   2:       1200 bytes,     952552 total
+[1.373s][gc,age] GC(44) - age   6:        152 bytes,     952704 total
+[1.373s][gc    ] GC(44) Pause Young (Allocation Failure) 220M->152M(247M) 0.242ms
+[1.387s][gc,age] GC(45) Desired survivor size 4456448 bytes, new threshold 15 (max threshold 15)
+[1.387s][gc,age] GC(45) Age table:
+[1.387s][gc,age] GC(45) - age   1:     948888 bytes,     948888 total
+[1.387s][gc,age] GC(45) - age   2:        952 bytes,     949840 total
+[1.387s][gc,age] GC(45) - age   7:        152 bytes,     949992 total
+[1.387s][gc    ] GC(45) Pause Young (Allocation Failure) 220M->152M(247M) 0.222ms
+--- 200000 pages rendered, 2000 still being sent
+[1.512s][gc    ] GC(46) Pause Full (System.gc()) 183M->152M(247M) 119.270ms
+--- 200000 parcels still here

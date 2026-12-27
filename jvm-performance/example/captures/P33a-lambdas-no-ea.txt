@@ -1,0 +1,668 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main KotlinLambdas -jvmArgsAppend -XX:-DoEscapeAnalysis -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc
+# date: 2026-12-27 13:25:05 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.capturing
+
+# Run progress: 0.00% complete, ETA 00:00:19
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 271.493 ns/op
+# Warmup Iteration   2: 247.982 ns/op
+# Warmup Iteration   3: 207.882 ns/op
+Iteration   1: 171.179 ns/op
+                 gc.alloc.rate:      8995.997 MB/sec
+                 gc.alloc.rate.norm: 1616.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 170.296 ns/op
+                 gc.alloc.rate:      9045.244 MB/sec
+                 gc.alloc.rate.norm: 1616.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 181.383 ns/op
+                 gc.alloc.rate:      8491.938 MB/sec
+                 gc.alloc.rate.norm: 1616.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 171.114 ns/op
+                 gc.alloc.rate:      9002.152 MB/sec
+                 gc.alloc.rate.norm: 1616.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 170.523 ns/op
+                 gc.alloc.rate:      9034.032 MB/sec
+                 gc.alloc.rate.norm: 1616.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.capturing":
+  172.899 ±(99.9%) 18.321 ns/op [Average]
+  (min, avg, max) = (170.296, 172.899, 181.383), stdev = 4.758
+  CI (99.9%): [154.577, 191.220] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturing:gc.alloc.rate":
+  8913.873 ±(99.9%) 911.763 MB/sec [Average]
+  (min, avg, max) = (8491.938, 8913.873, 9045.244), stdev = 236.782
+  CI (99.9%): [8002.109, 9825.636] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturing:gc.alloc.rate.norm":
+  1616.004 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (1616.004, 1616.004, 1616.004), stdev = 0.001
+  CI (99.9%): [1616.004, 1616.004] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturing:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (5.000, 5.000, 5.000), stdev = 0.001
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturing:gc.time":
+  14.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.800, 3.000), stdev = 0.447
+  CI (99.9%): [14.000, 14.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.capturingKept
+
+# Run progress: 12.50% complete, ETA 00:00:18
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.146 ns/op
+# Warmup Iteration   2: 1.870 ns/op
+# Warmup Iteration   3: 1.998 ns/op
+Iteration   1: 2.413 ns/op
+                 gc.alloc.rate:      6321.472 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.277 ns/op
+                 gc.alloc.rate:      6697.041 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 2.281 ns/op
+                 gc.alloc.rate:      6687.156 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 2.346 ns/op
+                 gc.alloc.rate:      6500.761 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 2.329 ns/op
+                 gc.alloc.rate:      6547.928 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.capturingKept":
+  2.329 ±(99.9%) 0.213 ns/op [Average]
+  (min, avg, max) = (2.277, 2.329, 2.413), stdev = 0.055
+  CI (99.9%): [2.116, 2.542] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturingKept:gc.alloc.rate":
+  6550.872 ±(99.9%) 593.683 MB/sec [Average]
+  (min, avg, max) = (6321.472, 6550.872, 6697.041), stdev = 154.178
+  CI (99.9%): [5957.189, 7144.554] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturingKept:gc.alloc.rate.norm":
+  16.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (16.000, 16.000, 16.000), stdev = 0.001
+  CI (99.9%): [16.000, 16.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturingKept:gc.count":
+  18.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.600, 4.000), stdev = 0.548
+  CI (99.9%): [18.000, 18.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.capturingKept:gc.time":
+  11.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.200, 3.000), stdev = 0.447
+  CI (99.9%): [11.000, 11.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.inlined
+
+# Run progress: 25.00% complete, ETA 00:00:15
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 22.112 ns/op
+# Warmup Iteration   2: 21.111 ns/op
+# Warmup Iteration   3: 22.204 ns/op
+Iteration   1: 22.143 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 22.691 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 22.711 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 22.203 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 22.181 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinLambdas.inlined":
+  22.386 ±(99.9%) 1.111 ns/op [Average]
+  (min, avg, max) = (22.143, 22.386, 22.711), stdev = 0.289
+  CI (99.9%): [21.275, 23.497] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.inlined:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.022, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.inlined:gc.alloc.rate.norm":
+  0.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.001, 0.001, 0.001), stdev = 0.001
+  CI (99.9%): [≈ 10⁻³, 0.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.inlined:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.nonCapturing
+
+# Run progress: 37.50% complete, ETA 00:00:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 213.678 ns/op
+# Warmup Iteration   2: 177.087 ns/op
+# Warmup Iteration   3: 182.998 ns/op
+Iteration   1: 173.468 ns/op
+                 gc.alloc.rate:      8790.902 MB/sec
+                 gc.alloc.rate.norm: 1600.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 169.686 ns/op
+                 gc.alloc.rate:      8987.428 MB/sec
+                 gc.alloc.rate.norm: 1600.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 168.390 ns/op
+                 gc.alloc.rate:      9057.101 MB/sec
+                 gc.alloc.rate.norm: 1600.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 180.067 ns/op
+                 gc.alloc.rate:      8469.500 MB/sec
+                 gc.alloc.rate.norm: 1600.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 168.698 ns/op
+                 gc.alloc.rate:      9041.221 MB/sec
+                 gc.alloc.rate.norm: 1600.004 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.nonCapturing":
+  172.062 ±(99.9%) 18.914 ns/op [Average]
+  (min, avg, max) = (168.390, 172.062, 180.067), stdev = 4.912
+  CI (99.9%): [153.148, 190.976] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturing:gc.alloc.rate":
+  8869.230 ±(99.9%) 952.532 MB/sec [Average]
+  (min, avg, max) = (8469.500, 8869.230, 9057.101), stdev = 247.369
+  CI (99.9%): [7916.699, 9821.762] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturing:gc.alloc.rate.norm":
+  1600.004 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (1600.004, 1600.004, 1600.004), stdev = 0.001
+  CI (99.9%): [1600.003, 1600.004] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturing:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (5.000, 5.000, 5.000), stdev = 0.001
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturing:gc.time":
+  16.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.200, 5.000), stdev = 1.095
+  CI (99.9%): [16.000, 16.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.nonCapturingKept
+
+# Run progress: 50.00% complete, ETA 00:00:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 0.895 ns/op
+# Warmup Iteration   2: 0.922 ns/op
+# Warmup Iteration   3: 0.887 ns/op
+Iteration   1: 0.889 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.935 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.887 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.886 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.913 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinLambdas.nonCapturingKept":
+  0.902 ±(99.9%) 0.082 ns/op [Average]
+  (min, avg, max) = (0.886, 0.902, 0.935), stdev = 0.021
+  CI (99.9%): [0.820, 0.984] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturingKept:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturingKept:gc.alloc.rate.norm":
+  ≈ 10⁻⁵ B/op
+
+Secondary result "waybill.bench.KotlinLambdas.nonCapturingKept:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.nullableInt
+
+# Run progress: 62.50% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.057 ns/op
+# Warmup Iteration   2: 1.811 ns/op
+# Warmup Iteration   3: 1.893 ns/op
+Iteration   1: 1.698 ns/op
+                 gc.alloc.rate:      8978.480 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 1.685 ns/op
+                 gc.alloc.rate:      9049.215 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 1.830 ns/op
+                 gc.alloc.rate:      8332.301 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 1.739 ns/op
+                 gc.alloc.rate:      8769.982 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1.701 ns/op
+                 gc.alloc.rate:      8968.993 MB/sec
+                 gc.alloc.rate.norm: 16.000 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.nullableInt":
+  1.731 ±(99.9%) 0.228 ns/op [Average]
+  (min, avg, max) = (1.685, 1.731, 1.830), stdev = 0.059
+  CI (99.9%): [1.503, 1.959] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nullableInt:gc.alloc.rate":
+  8819.794 ±(99.9%) 1122.986 MB/sec [Average]
+  (min, avg, max) = (8332.301, 8819.794, 9049.215), stdev = 291.636
+  CI (99.9%): [7696.808, 9942.780] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nullableInt:gc.alloc.rate.norm":
+  16.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (16.000, 16.000, 16.000), stdev = 0.001
+  CI (99.9%): [16.000, 16.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nullableInt:gc.count":
+  24.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.800, 5.000), stdev = 0.447
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.nullableInt:gc.time":
+  13.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.600, 3.000), stdev = 0.548
+  CI (99.9%): [13.000, 13.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.passArray
+
+# Run progress: 75.00% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 35.970 ns/op
+# Warmup Iteration   2: 31.751 ns/op
+# Warmup Iteration   3: 26.133 ns/op
+Iteration   1: 25.979 ns/op
+                 gc.alloc.rate:      15262.473 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 26.410 ns/op
+                 gc.alloc.rate:      15013.210 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   3: 25.669 ns/op
+                 gc.alloc.rate:      15446.978 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 25.564 ns/op
+                 gc.alloc.rate:      15511.710 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 27.155 ns/op
+                 gc.alloc.rate:      14602.454 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            4.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.passArray":
+  26.155 ±(99.9%) 2.497 ns/op [Average]
+  (min, avg, max) = (25.564, 26.155, 27.155), stdev = 0.648
+  CI (99.9%): [23.659, 28.652] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.passArray:gc.alloc.rate":
+  15167.365 ±(99.9%) 1426.156 MB/sec [Average]
+  (min, avg, max) = (14602.454, 15167.365, 15511.710), stdev = 370.368
+  CI (99.9%): [13741.209, 16593.521] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.passArray:gc.alloc.rate.norm":
+  416.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (416.001, 416.001, 416.001), stdev = 0.001
+  CI (99.9%): [416.001, 416.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.passArray:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (5.000, 5.000, 5.000), stdev = 0.001
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.passArray:gc.time":
+  16.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.200, 4.000), stdev = 0.837
+  CI (99.9%): [16.000, 16.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: -XX:-DoEscapeAnalysis
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinLambdas.spread
+
+# Run progress: 87.50% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 33.330 ns/op
+# Warmup Iteration   2: 27.067 ns/op
+# Warmup Iteration   3: 26.999 ns/op
+Iteration   1: 25.641 ns/op
+                 gc.alloc.rate:      15463.459 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 25.633 ns/op
+                 gc.alloc.rate:      15470.263 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   3: 27.004 ns/op
+                 gc.alloc.rate:      14684.838 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 25.970 ns/op
+                 gc.alloc.rate:      15268.750 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           8.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   5: 25.791 ns/op
+                 gc.alloc.rate:      15376.398 MB/sec
+                 gc.alloc.rate.norm: 416.001 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            4.000 ms
+
+
+
+Result "waybill.bench.KotlinLambdas.spread":
+  26.008 ±(99.9%) 2.209 ns/op [Average]
+  (min, avg, max) = (25.633, 26.008, 27.004), stdev = 0.574
+  CI (99.9%): [23.799, 28.217] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.spread:gc.alloc.rate":
+  15252.742 ±(99.9%) 1262.194 MB/sec [Average]
+  (min, avg, max) = (14684.838, 15252.742, 15470.263), stdev = 327.788
+  CI (99.9%): [13990.547, 16514.936] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.spread:gc.alloc.rate.norm":
+  416.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (416.001, 416.001, 416.001), stdev = 0.001
+  CI (99.9%): [416.001, 416.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.spread:gc.count":
+  36.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (7.000, 7.200, 8.000), stdev = 0.447
+  CI (99.9%): [36.000, 36.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinLambdas.spread:gc.time":
+  19.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (3.000, 3.800, 4.000), stdev = 0.447
+  CI (99.9%): [19.000, 19.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:20
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                          Mode  Cnt      Score      Error   Units
+KotlinLambdas.capturing                            avgt    5    172.899 ±   18.321   ns/op
+KotlinLambdas.capturing:gc.alloc.rate              avgt    5   8913.873 ±  911.763  MB/sec
+KotlinLambdas.capturing:gc.alloc.rate.norm         avgt    5   1616.004 ±    0.001    B/op
+KotlinLambdas.capturing:gc.count                   avgt    5     25.000             counts
+KotlinLambdas.capturing:gc.time                    avgt    5     14.000                 ms
+KotlinLambdas.capturingKept                        avgt    5      2.329 ±    0.213   ns/op
+KotlinLambdas.capturingKept:gc.alloc.rate          avgt    5   6550.872 ±  593.683  MB/sec
+KotlinLambdas.capturingKept:gc.alloc.rate.norm     avgt    5     16.000 ±    0.001    B/op
+KotlinLambdas.capturingKept:gc.count               avgt    5     18.000             counts
+KotlinLambdas.capturingKept:gc.time                avgt    5     11.000                 ms
+KotlinLambdas.inlined                              avgt    5     22.386 ±    1.111   ns/op
+KotlinLambdas.inlined:gc.alloc.rate                avgt    5      0.022 ±    0.001  MB/sec
+KotlinLambdas.inlined:gc.alloc.rate.norm           avgt    5      0.001 ±    0.001    B/op
+KotlinLambdas.inlined:gc.count                     avgt    5        ≈ 0             counts
+KotlinLambdas.nonCapturing                         avgt    5    172.062 ±   18.914   ns/op
+KotlinLambdas.nonCapturing:gc.alloc.rate           avgt    5   8869.230 ±  952.532  MB/sec
+KotlinLambdas.nonCapturing:gc.alloc.rate.norm      avgt    5   1600.004 ±    0.001    B/op
+KotlinLambdas.nonCapturing:gc.count                avgt    5     25.000             counts
+KotlinLambdas.nonCapturing:gc.time                 avgt    5     16.000                 ms
+KotlinLambdas.nonCapturingKept                     avgt    5      0.902 ±    0.082   ns/op
+KotlinLambdas.nonCapturingKept:gc.alloc.rate       avgt    5      0.022 ±    0.001  MB/sec
+KotlinLambdas.nonCapturingKept:gc.alloc.rate.norm  avgt    5     ≈ 10⁻⁵               B/op
+KotlinLambdas.nonCapturingKept:gc.count            avgt    5        ≈ 0             counts
+KotlinLambdas.nullableInt                          avgt    5      1.731 ±    0.228   ns/op
+KotlinLambdas.nullableInt:gc.alloc.rate            avgt    5   8819.794 ± 1122.986  MB/sec
+KotlinLambdas.nullableInt:gc.alloc.rate.norm       avgt    5     16.000 ±    0.001    B/op
+KotlinLambdas.nullableInt:gc.count                 avgt    5     24.000             counts
+KotlinLambdas.nullableInt:gc.time                  avgt    5     13.000                 ms
+KotlinLambdas.passArray                            avgt    5     26.155 ±    2.497   ns/op
+KotlinLambdas.passArray:gc.alloc.rate              avgt    5  15167.365 ± 1426.156  MB/sec
+KotlinLambdas.passArray:gc.alloc.rate.norm         avgt    5    416.001 ±    0.001    B/op
+KotlinLambdas.passArray:gc.count                   avgt    5     25.000             counts
+KotlinLambdas.passArray:gc.time                    avgt    5     16.000                 ms
+KotlinLambdas.spread                               avgt    5     26.008 ±    2.209   ns/op
+KotlinLambdas.spread:gc.alloc.rate                 avgt    5  15252.742 ± 1262.194  MB/sec
+KotlinLambdas.spread:gc.alloc.rate.norm            avgt    5    416.001 ±    0.001    B/op
+KotlinLambdas.spread:gc.count                      avgt    5     36.000             counts
+KotlinLambdas.spread:gc.time                       avgt    5     19.000                 ms

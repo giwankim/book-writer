@@ -1,0 +1,38 @@
+# command: ./pause-goal.sh 2g 200 20 5
+# date: 2026-12-27 14:25:04 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+-Xmx2g -XX:MaxGCPauseMillis=200
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        44.7 ms
+CPU outside main     1.76 s
+allocation rate   496 MB/s
+heap after GC     263 MB
+pauses            11, 278.4 ms in total, longest 41.7 ms
+CPU in pauses     2.18 s
+    11  Pause Young (Normal) (G1 Evacuation Pause)
+
+-Xmx2g -XX:MaxGCPauseMillis=20
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        33.1 ms
+CPU outside main     2.08 s
+allocation rate   500 MB/s
+heap after GC     387 MB
+pauses            29, 353.4 ms in total, longest 25.7 ms
+CPU in pauses     2.44 s
+    29  Pause Young (Normal) (G1 Evacuation Pause)
+
+-Xmx2g -XX:MaxGCPauseMillis=5
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        55.8 ms
+CPU outside main     2.82 s
+allocation rate   492 MB/s
+heap after GC     450 MB
+pauses            95, 512.1 ms in total, longest 12.7 ms
+CPU in pauses     3.31 s
+    95  Pause Young (Normal) (G1 Evacuation Pause)
+

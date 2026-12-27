@@ -1,0 +1,60 @@
+# command: ./pause-goal.sh 200 20 5
+# date: 2026-12-27 14:09:17 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+-Xmx512m -XX:MaxGCPauseMillis=200
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        23.4 ms
+CPU outside main     5.36 s
+allocation rate   498 MB/s
+heap after GC     334 MB
+pauses            68, 535.0 ms in total, longest 19.1 ms
+CPU in pauses     4.17 s
+    10  Pause Cleanup
+    10  Pause Remark
+     2  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+     8  Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    11  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    15  Pause Young (Normal) (G1 Evacuation Pause)
+     2  Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     8  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+     2  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+
+-Xmx512m -XX:MaxGCPauseMillis=20
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        24.5 ms
+CPU outside main     5.87 s
+allocation rate   499 MB/s
+heap after GC     253 MB
+pauses            82, 539.4 ms in total, longest 20.2 ms
+CPU in pauses     4.19 s
+    12  Pause Cleanup
+    12  Pause Remark
+     7  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+     5  Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     1  Pause Young (Mixed) (G1 Evacuation Pause)
+    15  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+    17  Pause Young (Normal) (G1 Evacuation Pause)
+     1  Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     9  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+     3  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+
+-Xmx512m -XX:MaxGCPauseMillis=5
+loaded 200000 parcels
+2000 batches, one every 10 ms
+slowest batch        13.7 ms
+CPU outside main     3.81 s
+allocation rate   500 MB/s
+heap after GC     208 MB
+pauses            115, 440.8 ms in total, longest 10.5 ms
+CPU in pauses     3.27 s
+     5  Pause Cleanup
+     5  Pause Remark
+     5  Pause Young (Concurrent Start) (G1 Evacuation Pause)
+    35  Pause Young (Mixed) (G1 Evacuation Pause)
+    60  Pause Young (Normal) (G1 Evacuation Pause)
+     5  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+

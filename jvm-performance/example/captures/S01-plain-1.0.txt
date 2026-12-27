@@ -1,0 +1,49 @@
+# command: ./run-container.sh -n S01-plain -s S -M 1g -r 1.0 -m './container-memory.sh 13' -- -Dwaybill.archiveEvery=0s
+# date: 2026-12-27 12:34:20 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: S settings; the archive job is off, as the Spring edition has none
+
+eclipse-temurin:25-jdk, --memory=1g --cpus=2, settings S, extra: -Dwaybill.archiveEvery=0s
+
+NMT, MB                  reserved committed
+Total                      2026.8     606.0
+Java Heap                   512.0     512.0
+Thread                      105.8       5.1
+Code                        249.4      14.5
+GC                           47.1      47.1
+Internal                      1.4       1.4
+Symbol                        1.7       1.7
+Shared class space           16.0      13.7
+Arena Chunk                   3.3       3.3
+Metaspace                    64.0       4.6
+
+classes           2001
+loaders           4
+metaspace         5.06 MB committed
+code cache used   13.6 MB
+RSS               716 MB
+threads           53
+cgroup anon       697 MB
+cgroup file       0 MB
+cgroup kernel     4 MB
+malloc arenas     55, 109 MB
+Waybill 1.0 ready on port 8080 after 1,219 ms
+
+measured from 2026-12-27T03:34:32.522476010Z to 2026-12-27T03:35:02.522476010Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.35      5.68     25.57    210.43
+page          24,000      0.36      5.32     25.42     43.52
+scan           5,700      0.26      5.16     25.95     37.09
+manifest         300      2.83     14.04    210.43    210.43
+5xx: 0   no answer: 0
+
+allocation rate   121 MB/s
+heap after GC     173 MB
+pauses            15, 74.9 ms in total, longest 6.4 ms
+CPU in pauses     0.09 s
+    15  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+memory.current    703 MB, peak 703 MB
+throttled         0 periods, 0.0 s (before that: 52, 30.8 s)
+server alive at the end of the load

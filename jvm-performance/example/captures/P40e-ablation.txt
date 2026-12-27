@@ -1,0 +1,25 @@
+# P40 ablation: CourierReload with only one of the two 1.4 fixes, -XX:MaxMetaspaceSize=64m, JDK 25.0.5.1, macOS arm64, 2026-12-27
+# one run each, scratch program; see research/runs-E.md
+== close-only
+reloads  classes  unloaded  metaspace MB
+   1000     4139         0           8.7
+   2000     7255         0          15.3
+   3000    10262         0          21.8
+   4000    13264         0          28.2
+   5000    16264         0          34.6
+   6000    19265         0          41.0
+Terminating due to java.lang.OutOfMemoryError: Metaspace
+== remove-only
+reloads  classes  unloaded  metaspace MB
+   1000     4135         0           8.8
+   2000     7251         0          15.5
+   3000    10259         0          22.1
+   4000     7584      5676          16.2
+   5000    10584      5676          22.8
+   6000     9240     10020          19.9
+   7000    12241     10020          26.4
+   8000     9304     15957          20.0
+   9000    12304     15957          26.5
+  10000    10336     20925          22.2
+  11000     7111     27150          15.2
+  12000    10111     27150          21.8

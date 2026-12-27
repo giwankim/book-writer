@@ -1,0 +1,13 @@
+# command: ./request-bytes.sh 1.2
+# date: 2026-12-27 13:54:31 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+./run-service.sh, release 1.2
+PAGE            18,838 B/request
+SCAN            27,614 B/request
+MANIFEST     4,981,494 B/request
+./run-spring.sh, release 1.2
+PAGE            23,855 B/request
+SCAN            13,629 B/request
+MANIFEST     4,975,787 B/request

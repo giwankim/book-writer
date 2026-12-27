@@ -1,0 +1,34 @@
+# command: java @jol.flags -Xms2g -Xmx2g -XX:+UseG1GC -XX:+UseStringDeduplication -Xlog:stringdedup -cp 'labs/build/stage/*' waybill.ch10.StringDedup
+# date: 2026-12-27 13:04:52 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.174s][info][stringdedup] Concurrent String Deduplication 58 (inspected), 58/2912.0B (new unknown), 0/0.0B (deduped), total avg deduped/new unknown bytes 0.0%, 0.0B (total deduped),2912.0B (total new unknown), 0.033ms of 0.033ms
+[0.575s][info][stringdedup] Concurrent String Deduplication 49789 (inspected), 8543/270.2K (new unknown), 41187/966.7K (deduped), total avg deduped/new unknown bytes 354.1%, 966.7K (total deduped),273.0K (total new unknown), 5.856ms of 6.057ms
+[1.139s][info][stringdedup] Concurrent String Deduplication 182376 (inspected), 30396/949.9K (new unknown), 151980/3562.0K (deduped), total avg deduped/new unknown bytes 370.3%, 4528.8K (total deduped),1222.9K (total new unknown), 23.833ms of 23.834ms
+[1.350s][info][stringdedup] Concurrent String Deduplication 968175 (inspected), 161362/5042.6K (new unknown), 806813/18909.7K (deduped), total avg deduped/new unknown bytes 374.1%, 23438.4K (total deduped),6265.4K (total new unknown), 145.505ms of 146.989ms
+[2.261s][info][stringdedup] Concurrent String Deduplication 1 (inspected), 1/32.0B (new unknown), 0/0.0B (deduped), total avg deduped/new unknown bytes 374.1%, 23438.4K (total deduped),6265.5K (total new unknown), 0.047ms of 0.047ms
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+[5.439s][info][stringdedup] Concurrent String Deduplication 2344 (inspected), 2335/105.4K (new unknown), 0/0.0B (deduped), total avg deduped/new unknown bytes 367.9%, 23438.4K (total deduped),6370.9K (total new unknown), 0.998ms of 11.472ms
+[6.374s][info][stringdedup] Concurrent String Deduplication 6152 (inspected), 2098/169.6K (new unknown), 1707/61696.0B (deduped), total avg deduped/new unknown bytes 359.3%, 23498.7K (total deduped),6540.5K (total new unknown), 2.113ms of 2.114ms
+635 B/parcel
+
+waybill.index.NaiveIndex@3e3abc88d footprint:
+     COUNT       AVG       SUM   DESCRIPTION
+    200123        31   6402952   [B
+    200000        56  11200000   [Ljava.lang.Object;
+         1   2097168   2097168   [Ljava.util.concurrent.ConcurrentHashMap$Node;
+    200000        16   3200000   java.lang.Integer
+   1200003        24  28800072   java.lang.String
+   1000000        24  24000000   java.time.Instant
+    200000        24   4800000   java.util.ArrayList
+    200000        48   9600000   java.util.HashMap
+         1        64        64   java.util.concurrent.ConcurrentHashMap
+    200000        32   6400000   java.util.concurrent.ConcurrentHashMap$Node
+   1000000        24  24000000   waybill.domain.Scan
+         3        24        72   waybill.domain.ScanType
+         1        16        16   waybill.index.NaiveIndex
+    200000        32   6400000   waybill.index.NaiveParcel
+   4600132           126900344   (total)
+
+

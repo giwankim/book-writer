@@ -1,0 +1,12 @@
+# command: java -cp 'labs/build/stage/*' waybill.ch03.BytesPerRequest 1.0
+# date: 2026-12-27 14:40:31 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+release 1.0, bytes per request
+page: find the parcel                 212
+page: estimate the arrival         62,280
+page: render the answer             5,029
+page, all of it                    67,410
+scan                                1,923
+manifest                        4,856,008

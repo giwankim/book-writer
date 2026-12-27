@@ -1,0 +1,14 @@
+# command: /Users/gwk/.sdkman/candidates/java/27.0.1.1+5-librca/bin/java @jol.flags -Xmx1g -cp 'labs/build/stage/*' waybill.ch10.PrimitiveCollections
+# date: 2026-12-27 13:18:02 +0900
+# java: OpenJDK Runtime Environment (build 27.0.1.1+5)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+1,000,000 elements                bytes  B/element    objects
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+IntArray                      4,000,016        4.0          1
+fastutil IntArrayList         4,000,032        4.0          2
+Array<Int>                   20,000,016       20.0  1,000,001
+List<Int>                    20,000,040       20.0  1,000,002
+List<Int>, all below 100      4,001,640        4.0        102
+HashMap<Long, Integer>       64,388,664       64.4  3,000,002
+Long2IntOpenHashMap          25,165,928       25.2          3

@@ -1,0 +1,637 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main SharedFunctions -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc
+# date: 2026-12-27 13:15:40 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.lambda
+# Parameters: (othersToo = false)
+
+# Run progress: 0.00% complete, ETA 00:00:19
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 21.653 ns/op
+# Warmup Iteration   2: 23.438 ns/op
+# Warmup Iteration   3: 22.595 ns/op
+Iteration   1: 21.411 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 21.347 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 22.355 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 21.557 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 21.335 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻³ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.SharedFunctions.lambda":
+  21.601 ±(99.9%) 1.658 ns/op [Average]
+  (min, avg, max) = (21.335, 21.601, 22.355), stdev = 0.431
+  CI (99.9%): [19.943, 23.259] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.alloc.rate.norm":
+  ≈ 10⁻³ B/op
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.lambda
+# Parameters: (othersToo = true)
+
+# Run progress: 12.50% complete, ETA 00:00:18
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 44.473 ns/op
+# Warmup Iteration   2: 43.056 ns/op
+# Warmup Iteration   3: 38.705 ns/op
+Iteration   1: 39.220 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 37.986 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 38.226 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 40.196 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 40.659 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.SharedFunctions.lambda":
+  39.257 ±(99.9%) 4.527 ns/op [Average]
+  (min, avg, max) = (37.986, 39.257, 40.659), stdev = 1.176
+  CI (99.9%): [34.730, 43.784] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.alloc.rate.norm":
+  0.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.001, 0.001, 0.001), stdev = 0.001
+  CI (99.9%): [0.001, 0.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambda:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.lambdaInlined
+# Parameters: (othersToo = false)
+
+# Run progress: 25.00% complete, ETA 00:00:16
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 23.135 ns/op
+# Warmup Iteration   2: 23.077 ns/op
+# Warmup Iteration   3: 22.129 ns/op
+Iteration   1: 22.292 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 22.943 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 22.518 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 22.350 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 22.893 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.SharedFunctions.lambdaInlined":
+  22.599 ±(99.9%) 1.168 ns/op [Average]
+  (min, avg, max) = (22.292, 22.599, 22.943), stdev = 0.303
+  CI (99.9%): [21.431, 23.768] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.alloc.rate.norm":
+  0.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.001, 0.001, 0.001), stdev = 0.001
+  CI (99.9%): [≈ 10⁻³, 0.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.lambdaInlined
+# Parameters: (othersToo = true)
+
+# Run progress: 37.50% complete, ETA 00:00:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 22.065 ns/op
+# Warmup Iteration   2: 20.288 ns/op
+# Warmup Iteration   3: 23.346 ns/op
+Iteration   1: 22.544 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 22.401 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 22.990 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 22.656 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 22.121 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.001 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.SharedFunctions.lambdaInlined":
+  22.542 ±(99.9%) 1.234 ns/op [Average]
+  (min, avg, max) = (22.121, 22.542, 22.990), stdev = 0.321
+  CI (99.9%): [21.308, 23.777] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.alloc.rate.norm":
+  0.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.001, 0.001, 0.001), stdev = 0.001
+  CI (99.9%): [≈ 10⁻³, 0.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.lambdaInlined:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.list
+# Parameters: (othersToo = false)
+
+# Run progress: 50.00% complete, ETA 00:00:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 997.970 ns/op
+# Warmup Iteration   2: 786.860 ns/op
+# Warmup Iteration   3: 695.029 ns/op
+Iteration   1: 806.719 ns/op
+                 gc.alloc.rate:      4008.069 MB/sec
+                 gc.alloc.rate.norm: 3392.019 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 715.753 ns/op
+                 gc.alloc.rate:      4517.516 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 689.108 ns/op
+                 gc.alloc.rate:      4691.030 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 709.458 ns/op
+                 gc.alloc.rate:      4548.465 MB/sec
+                 gc.alloc.rate.norm: 3392.017 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 717.774 ns/op
+                 gc.alloc.rate:      4491.718 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.SharedFunctions.list":
+  727.762 ±(99.9%) 175.482 ns/op [Average]
+  (min, avg, max) = (689.108, 727.762, 806.719), stdev = 45.572
+  CI (99.9%): [552.280, 903.245] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.alloc.rate":
+  4451.360 ±(99.9%) 999.283 MB/sec [Average]
+  (min, avg, max) = (4008.069, 4451.360, 4691.030), stdev = 259.511
+  CI (99.9%): [3452.077, 5450.642] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.alloc.rate.norm":
+  3392.017 ±(99.9%) 0.004 B/op [Average]
+  (min, avg, max) = (3392.016, 3392.017, 3392.019), stdev = 0.001
+  CI (99.9%): [3392.013, 3392.021] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.count":
+  15.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.000, 3.000), stdev = 0.001
+  CI (99.9%): [15.000, 15.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.time":
+  10.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.000, 3.000), stdev = 0.707
+  CI (99.9%): [10.000, 10.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.list
+# Parameters: (othersToo = true)
+
+# Run progress: 62.50% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 850.860 ns/op
+# Warmup Iteration   2: 817.452 ns/op
+# Warmup Iteration   3: 697.551 ns/op
+Iteration   1: 728.277 ns/op
+                 gc.alloc.rate:      4439.487 MB/sec
+                 gc.alloc.rate.norm: 3392.017 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 708.410 ns/op
+                 gc.alloc.rate:      4563.912 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 697.458 ns/op
+                 gc.alloc.rate:      4635.638 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 677.823 ns/op
+                 gc.alloc.rate:      4770.490 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 685.172 ns/op
+                 gc.alloc.rate:      4719.057 MB/sec
+                 gc.alloc.rate.norm: 3392.016 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.SharedFunctions.list":
+  699.428 ±(99.9%) 76.696 ns/op [Average]
+  (min, avg, max) = (677.823, 699.428, 728.277), stdev = 19.918
+  CI (99.9%): [622.732, 776.123] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.alloc.rate":
+  4625.717 ±(99.9%) 503.064 MB/sec [Average]
+  (min, avg, max) = (4439.487, 4625.717, 4770.490), stdev = 130.644
+  CI (99.9%): [4122.653, 5128.781] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.alloc.rate.norm":
+  3392.016 ±(99.9%) 0.002 B/op [Average]
+  (min, avg, max) = (3392.016, 3392.016, 3392.017), stdev = 0.001
+  CI (99.9%): [3392.014, 3392.018] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.count":
+  15.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.000, 3.000), stdev = 0.001
+  CI (99.9%): [15.000, 15.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.list:gc.time":
+  10.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.000, 3.000), stdev = 0.707
+  CI (99.9%): [10.000, 10.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.sequence
+# Parameters: (othersToo = false)
+
+# Run progress: 75.00% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 77.722 ns/op
+# Warmup Iteration   2: 70.130 ns/op
+# Warmup Iteration   3: 73.216 ns/op
+Iteration   1: 73.189 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 71.115 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 71.348 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 75.527 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 71.346 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.SharedFunctions.sequence":
+  72.505 ±(99.9%) 7.259 ns/op [Average]
+  (min, avg, max) = (71.115, 72.505, 75.527), stdev = 1.885
+  CI (99.9%): [65.246, 79.764] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.alloc.rate.norm":
+  0.002 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.002, 0.002, 0.002), stdev = 0.001
+  CI (99.9%): [0.001, 0.002] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.SharedFunctions.sequence
+# Parameters: (othersToo = true)
+
+# Run progress: 87.50% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 900.884 ns/op
+# Warmup Iteration   2: 877.438 ns/op
+# Warmup Iteration   3: 795.910 ns/op
+Iteration   1: 790.199 ns/op
+                 gc.alloc.rate:      2045.830 MB/sec
+                 gc.alloc.rate.norm: 1696.018 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 846.103 ns/op
+                 gc.alloc.rate:      1910.575 MB/sec
+                 gc.alloc.rate.norm: 1696.020 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 817.947 ns/op
+                 gc.alloc.rate:      1976.315 MB/sec
+                 gc.alloc.rate.norm: 1696.019 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 798.998 ns/op
+                 gc.alloc.rate:      2023.322 MB/sec
+                 gc.alloc.rate.norm: 1696.018 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 847.437 ns/op
+                 gc.alloc.rate:      1907.830 MB/sec
+                 gc.alloc.rate.norm: 1696.020 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.SharedFunctions.sequence":
+  820.137 ±(99.9%) 101.286 ns/op [Average]
+  (min, avg, max) = (790.199, 820.137, 847.437), stdev = 26.304
+  CI (99.9%): [718.851, 921.422] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.alloc.rate":
+  1972.774 ±(99.9%) 243.468 MB/sec [Average]
+  (min, avg, max) = (1907.830, 1972.774, 2045.830), stdev = 63.228
+  CI (99.9%): [1729.306, 2216.243] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.alloc.rate.norm":
+  1696.019 ±(99.9%) 0.002 B/op [Average]
+  (min, avg, max) = (1696.018, 1696.019, 1696.020), stdev = 0.001
+  CI (99.9%): [1696.016, 1696.021] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.count":
+  10.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.000, 2.000), stdev = 0.001
+  CI (99.9%): [10.000, 10.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.SharedFunctions.sequence:gc.time":
+  11.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.200, 3.000), stdev = 0.447
+  CI (99.9%): [11.000, 11.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:21
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                         (othersToo)  Mode  Cnt     Score     Error   Units
+SharedFunctions.lambda                                  false  avgt    5    21.601 ±   1.658   ns/op
+SharedFunctions.lambda:gc.alloc.rate                    false  avgt    5     0.022 ±   0.001  MB/sec
+SharedFunctions.lambda:gc.alloc.rate.norm               false  avgt    5    ≈ 10⁻³              B/op
+SharedFunctions.lambda:gc.count                         false  avgt    5       ≈ 0            counts
+SharedFunctions.lambda                                   true  avgt    5    39.257 ±   4.527   ns/op
+SharedFunctions.lambda:gc.alloc.rate                     true  avgt    5     0.022 ±   0.001  MB/sec
+SharedFunctions.lambda:gc.alloc.rate.norm                true  avgt    5     0.001 ±   0.001    B/op
+SharedFunctions.lambda:gc.count                          true  avgt    5       ≈ 0            counts
+SharedFunctions.lambdaInlined                           false  avgt    5    22.599 ±   1.168   ns/op
+SharedFunctions.lambdaInlined:gc.alloc.rate             false  avgt    5     0.022 ±   0.001  MB/sec
+SharedFunctions.lambdaInlined:gc.alloc.rate.norm        false  avgt    5     0.001 ±   0.001    B/op
+SharedFunctions.lambdaInlined:gc.count                  false  avgt    5       ≈ 0            counts
+SharedFunctions.lambdaInlined                            true  avgt    5    22.542 ±   1.234   ns/op
+SharedFunctions.lambdaInlined:gc.alloc.rate              true  avgt    5     0.022 ±   0.001  MB/sec
+SharedFunctions.lambdaInlined:gc.alloc.rate.norm         true  avgt    5     0.001 ±   0.001    B/op
+SharedFunctions.lambdaInlined:gc.count                   true  avgt    5       ≈ 0            counts
+SharedFunctions.list                                    false  avgt    5   727.762 ± 175.482   ns/op
+SharedFunctions.list:gc.alloc.rate                      false  avgt    5  4451.360 ± 999.283  MB/sec
+SharedFunctions.list:gc.alloc.rate.norm                 false  avgt    5  3392.017 ±   0.004    B/op
+SharedFunctions.list:gc.count                           false  avgt    5    15.000            counts
+SharedFunctions.list:gc.time                            false  avgt    5    10.000                ms
+SharedFunctions.list                                     true  avgt    5   699.428 ±  76.696   ns/op
+SharedFunctions.list:gc.alloc.rate                       true  avgt    5  4625.717 ± 503.064  MB/sec
+SharedFunctions.list:gc.alloc.rate.norm                  true  avgt    5  3392.016 ±   0.002    B/op
+SharedFunctions.list:gc.count                            true  avgt    5    15.000            counts
+SharedFunctions.list:gc.time                             true  avgt    5    10.000                ms
+SharedFunctions.sequence                                false  avgt    5    72.505 ±   7.259   ns/op
+SharedFunctions.sequence:gc.alloc.rate                  false  avgt    5     0.022 ±   0.001  MB/sec
+SharedFunctions.sequence:gc.alloc.rate.norm             false  avgt    5     0.002 ±   0.001    B/op
+SharedFunctions.sequence:gc.count                       false  avgt    5       ≈ 0            counts
+SharedFunctions.sequence                                 true  avgt    5   820.137 ± 101.286   ns/op
+SharedFunctions.sequence:gc.alloc.rate                   true  avgt    5  1972.774 ± 243.468  MB/sec
+SharedFunctions.sequence:gc.alloc.rate.norm              true  avgt    5  1696.019 ±   0.002    B/op
+SharedFunctions.sequence:gc.count                        true  avgt    5    10.000            counts
+SharedFunctions.sequence:gc.time                         true  avgt    5    11.000                ms

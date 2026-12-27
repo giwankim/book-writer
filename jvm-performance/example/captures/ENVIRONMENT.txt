@@ -1,0 +1,33 @@
+Captured on 2026-12-27
+
+M: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+OpenJDK 64-Bit Server VM (build 25.0.5.1+5-LTS, mixed mode, sharing)
+
+openjdk version "27.0.1.1" 2026-11-17
+OpenJDK Runtime Environment (build 27.0.1.1+5)
+OpenJDK 64-Bit Server VM (build 27.0.1.1+5, mixed mode, sharing)
+
+L: Docker 29.10.2, 7.0.14-linuxkit aarch64, 10 CPUs, 12526305280 bytes
+
+eclipse-temurin:25-jdk eclipse-temurin@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+
+eclipse-temurin:27-jdk eclipse-temurin@sha256:aa7488aba88894cbf34bd8f278353741e7382aaa8e53599a21b74dde45bf5351
+openjdk version "27.0.1.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-27.0.1.1+4 (build 27.0.1.1+4)
+OpenJDK 64-Bit Server VM Temurin-27.0.1.1+4 (build 27.0.1.1+4, mixed mode, sharing)
+
+Libraries (gradle/libs.versions.toml):
+kotlin = "2.5.0"
+fastutil = "8.5.19"
+caffeine = "3.3.1"
+hdrhistogram = "2.2.2"
+jol = "0.17"
+jmh = "1.37"
+junit = "6.1.3"
+

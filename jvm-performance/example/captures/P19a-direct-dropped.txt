@@ -1,0 +1,19 @@
+# command: java -Xmx256m -XX:+UseG1GC -XX:MaxDirectMemorySize=64m -XX:+ExitOnOutOfMemoryError -Xlog:gc -cp 'labs/build/stage/*' waybill.ch07.DirectLimit drop
+# date: 2026-12-27 12:18:50 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+[0.003s][info][gc] Using G1
+[0.032s][info][gc] GC(0) Pause Full (System.gc()) 2M->1M(14M) 1.729ms
+[0.038s][info][gc] GC(1) Pause Full (System.gc()) 1M->1M(8M) 1.753ms
+[0.043s][info][gc] GC(2) Pause Full (System.gc()) 1M->1M(8M) 1.457ms
+[0.047s][info][gc] GC(3) Pause Full (System.gc()) 1M->1M(8M) 1.482ms
+[0.051s][info][gc] GC(4) Pause Full (System.gc()) 1M->1M(8M) 1.436ms
+[0.056s][info][gc] GC(5) Pause Full (System.gc()) 1M->1M(8M) 1.513ms
+[0.064s][info][gc] GC(6) Pause Full (System.gc()) 1M->1M(8M) 1.660ms
+[0.068s][info][gc] GC(7) Pause Full (System.gc()) 1M->1M(8M) 1.459ms
+[0.071s][info][gc] GC(8) Pause Full (System.gc()) 1M->1M(8M) 1.416ms
+[0.074s][info][gc] GC(9) Pause Full (System.gc()) 1M->1M(8M) 1.381ms
+[0.078s][info][gc] GC(10) Pause Full (System.gc()) 1M->1M(8M) 1.441ms
+20,000 labels painted, 0 still cached
+still running

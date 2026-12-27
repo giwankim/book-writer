@@ -1,0 +1,37 @@
+# command: java -XX:+UseZGC -Xms512m -Xmx512m '-Xlog:gc*,safepoint:file=out/P12/gc.log:time,uptime,level,tags' -cp 'labs/build/stage/*' waybill.ch05.BusyIndex 50 45
+# date: 2026-12-27 14:58:35 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: excerpt of out/P12/gc.log: one major collection, GC(77), without the date, level and most statistics
+
+[30.363s][gc          ] GC(77) Major Collection (Allocation Rate)
+[30.363s][gc,task     ] GC(77) Using 1 Workers for Young Generation
+[30.364s][gc,task     ] GC(77) Using 1 Workers for Old Generation
+[30.364s][gc,phases   ] GC(77) Y: Young Generation
+[30.364s][gc,phases   ] GC(77) Y: Pause Mark Start (Major) 0.028ms
+[30.404s][gc,phases   ] GC(77) Y: Concurrent Mark 40.311ms
+[30.404s][gc,phases   ] GC(77) Y: Pause Mark End 0.007ms
+[30.404s][gc,phases   ] GC(77) Y: Concurrent Mark Free 0.000ms
+[30.404s][gc,phases   ] GC(77) Y: Concurrent Reset Relocation Set 0.008ms
+[30.406s][gc,phases   ] GC(77) Y: Concurrent Select Relocation Set 1.401ms
+[30.406s][gc,phases   ] GC(77) Y: Pause Relocate Start 0.003ms
+[30.410s][gc,phases   ] GC(77) Y: Concurrent Relocate 4.747ms
+[30.411s][gc,alloc    ] GC(77) Y: Allocation Stalls:          0                0                0                0         
+[30.411s][gc,heap     ] GC(77) Y:      Live:         -                16M (3%)           13M (3%)           13M (3%)     
+[30.411s][gc,phases   ] GC(77) Y: Young Generation 448M(88%)->302M(59%) 0.047s
+[30.411s][gc,phases   ] GC(77) O: Old Generation
+[30.601s][gc,phases   ] GC(77) O: Concurrent Mark 189.808ms
+[30.601s][gc,phases   ] GC(77) O: Pause Mark End 0.009ms
+[30.601s][gc,phases   ] GC(77) O: Concurrent Mark Free 0.001ms
+[30.602s][gc,phases   ] GC(77) O: Concurrent Process Non-Strong 1.115ms
+[30.602s][gc,phases   ] GC(77) O: Concurrent Reset Relocation Set 0.008ms
+[30.608s][gc,phases   ] GC(77) O: Concurrent Select Relocation Set 6.474ms
+[30.608s][gc,task     ] GC(77) O: Using 2 Workers for Old Generation
+[30.609s][gc,task     ] GC(77) O: Using 1 Workers for Old Generation
+[30.609s][gc,phases   ] GC(77) O: Concurrent Remap Roots 1.086ms
+[30.610s][gc,phases   ] GC(77) O: Pause Relocate Start 0.005ms
+[30.772s][gc,phases   ] GC(77) O: Concurrent Relocate 162.253ms
+[30.772s][gc,alloc    ] GC(77) O: Allocation Stalls:          0                0                0                0         
+[30.772s][gc,heap     ] GC(77) O:      Live:         -               175M (34%)         175M (34%)         175M (34%)    
+[30.772s][gc,phases   ] GC(77) O: Old Generation 304M(59%)->332M(65%) 0.361s
+[30.772s][gc          ] GC(77) Major Collection (Allocation Rate) 448M(88%)->332M(65%) 0.409s

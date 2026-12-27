@@ -1,0 +1,16 @@
+# command: bash -c 'for m in 864 576 432 288 216 192; do
+    printf "%-10s" -Xmx${m}m
+    java -XX:+UseParallelGC -Xms${m}m -Xmx${m}m \
+      -Xlog:gc,gc+cpu:file=out/P08-run2/gc-${m}m.log \
+      -cp "labs/build/stage/*" waybill.ch04.HeapSizeSweep
+  done'
+# date: 2026-12-27 15:00:49 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+-Xmx864m  collections   24   GC CPU   1.66 s   elapsed   2.3 s
+-Xmx576m  collections   34   GC CPU   1.94 s   elapsed   2.2 s
+-Xmx432m  collections   43   GC CPU   2.17 s   elapsed   2.2 s
+-Xmx288m  collections  134   GC CPU   4.20 s   elapsed   2.6 s
+-Xmx216m  collections   99   GC CPU  23.75 s   elapsed   7.4 s
+-Xmx192m  collections  148   GC CPU  38.19 s   elapsed  11.8 s

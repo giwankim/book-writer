@@ -1,0 +1,10 @@
+# command: /Users/gwk/.sdkman/candidates/java/27.0.1.1+5-librca/bin/java -XX:+UseG1GC -Xms512m -Xmx512m -Xlog:gc+heap=info:stdout:uptime,tags -cp 'labs/build/stage/*' waybill.ch05.HumongousEdge 524277
+# date: 2026-12-27 15:05:57 +0900
+# java: OpenJDK Runtime Environment (build 27.0.1.1+5)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+20 x byte[524277]
+[0.036s][gc,heap] GC(0) Eden regions: 1->0(47)
+[0.036s][gc,heap] GC(0) Survivor regions: 0->0(0)
+[0.036s][gc,heap] GC(0) Old regions: 2->3
+[0.036s][gc,heap] GC(0) Humongous regions: 20->20

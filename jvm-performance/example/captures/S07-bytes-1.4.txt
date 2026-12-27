@@ -1,0 +1,38 @@
+# command: ./run-spring.sh -n S07-bytes-1.4 -r 1.4 -d 0 -t 32 -m 'java -cp 'labs/build/stage/*' waybill.ch11.RequestBytes $PID'
+# date: 2026-12-27 14:12:30 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+2026-12-27T14:12:30.592+09:00  INFO 90074 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 90074 (/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/spring-app/build/extracted/spring-app.jar started by gwk in /Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example)
+2026-12-27T14:12:30.594+09:00  INFO 90074 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T14:12:31.217+09:00  INFO 90074 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-27T14:12:31.223+09:00  INFO 90074 --- [waybill] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T14:12:31.224+09:00  INFO 90074 --- [waybill] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-27T14:12:31.241+09:00  INFO 90074 --- [waybill] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 603 ms
+2026-12-27T14:12:32.961+09:00  INFO 90074 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-27T14:12:32.989+09:00  INFO 90074 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-27T14:12:32.989+09:00  INFO 90074 --- [waybill] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T14:12:32.989+09:00  INFO 90074 --- [waybill] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-27T14:12:32.990+09:00  INFO 90074 --- [waybill] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 28 ms
+2026-12-27T14:12:32.998+09:00  INFO 90074 --- [waybill] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-27T14:12:33.023+09:00  INFO 90074 --- [waybill] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-27T14:12:33.029+09:00  INFO 90074 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Started WaybillApplicationKt in 2.671 seconds (process running for 2.838)
+Waybill 1.4 ready on port 8080 after 2,880 ms
+settings S
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/S07-bytes-1.4/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/S07-bytes-1.4/dumps -XX:+ExitOnOutOfMemoryError -Dwaybill.release=1.4 -Dwaybill.runFor=32s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/S07-bytes-1.4/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -jar spring-app/build/extracted/spring-app.jar
+PAGE            24,144 B/request
+SCAN            13,630 B/request
+MANIFEST     4,975,631 B/request
+
+allocation rate   200 MB/s
+heap after GC     77 MB
+pauses            26, 99.0 ms in total, longest 7.8 ms
+CPU in pauses     0.70 s
+     2  Pause Cleanup
+     2  Pause Remark
+     6  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+     2  Pause Young (Concurrent Start) (Metadata GC Threshold)
+     1  Pause Young (Mixed) (Metadata GC Threshold)
+    12  Pause Young (Normal) (G1 Evacuation Pause)
+     1  Pause Young (Prepare Mixed) (Metadata GC Threshold)
+RSS               729 MB, peak 729 MB

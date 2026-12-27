@@ -1,0 +1,89 @@
+# command: bash -c 'for v in gc-pauses allocation-by-class hot-methods; do jfr view --width 78 $v out/P26/app.jfr; done'
+# date: 2026-12-27 14:34:51 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: views of out/P26/app.jfr, the recording made by P26-service-with-jfr
+
+
+GC Pauses
+---------
+
+Total Pause Time: 174 ms
+
+Number of Pauses: 58
+
+Minimum Pause Time: 0.0300 ms
+
+Median Pause Time: 1.69 ms
+
+Average Pause Time: 3.00 ms
+
+P90 Pause Time: 8.28 ms
+
+P95 Pause Time: 8.61 ms
+
+P99 Pause Time: 9.54 ms
+
+P99.9% Pause Time: 9.54 ms
+
+Maximum Pause Time: 9.54 ms
+
+                             Allocation by Class
+
+Object Type                                               Allocation Pressure
+--------------------------------------------------------- -------------------
+java.lang.Object[]                                                     25.61%
+byte[]                                                                 25.16%
+java.lang.Integer                                                      15.58%
+java.util.HashMap$Node[]                                               10.20%
+java.util.HashMap$Node                                                  8.22%
+java.lang.Long                                                          6.45%
+java.lang.String                                                        2.30%
+java.lang.Comparable[]                                                  1.67%
+sun.net.httpserver.Request                                              0.61%
+char[]                                                                  0.44%
+java.util.HashMap                                                       0.37%
+java.util.concurrent.ConcurrentHashMap$Node[]                           0.26%
+sun.net.httpserver.ExchangeImpl                                         0.23%
+java.util.ArrayList                                                     0.23%
+java.lang.StringBuilder                                                 0.23%
+int[]                                                                   0.17%
+java.util.LinkedList$Node                                               0.12%
+java.time.format.Parsed                                                 0.11%
+java.util.stream.ReferencePipeline$3                                    0.10%
+java.util.LinkedList$ListItr                                            0.10%
+waybill.domain.ScanMessage                                              0.10%
+waybill.service.Routes$$Lambda.0x00007ffc01085f78                       0.09%
+waybill.domain.Scan                                                     0.08%
+java.time.LocalTime                                                     0.07%
+DateTimeFormatterBuilder$NumberPrinterParser                            0.07%
+
+                      Java Methods that Execute the Most
+
+Method                                                        Samples Percent
+------------------------------------------------------------- ------- -------
+java.util.ComparableTimSort.binarySort(...)                        53  15.77%
+java.lang.Integer.compare(int, int)                                28   8.33%
+java.util.ComparableTimSort.mergeLo(int, int, int, int)            25   7.44%
+java.util.ComparableTimSort.mergeHi(int, int, int, int)            24   7.14%
+kotlin.collections.ArraysKt___ArraysKt.toList(int[])               24   7.14%
+kotlin.collections.CollectionsKt___CollectionsKt.sorted(...)       21   6.25%
+java.lang.AbstractStringBuilder.append(long)                       17   5.06%
+kotlin.collections.ArraysKt___ArraysKt.toMutableList(int[])        15   4.46%
+waybill.eta.ListEtaEstimator.estimate(LegHistory)                  10   2.98%
+waybill.domain.TrackingIds.format(long)                             7   2.08%
+java.time.format.DateTimeParseContext.setParsedField(...)           5   1.49%
+java.util.HashMap$HashIterator.nextNode()                           4   1.19%
+waybill.manifest.LedgerPage.forEach(...)                            4   1.19%
+sun.security.provider.ByteArrayAccess.i2bBig(...)                   4   1.19%
+java.util.ArrayList$Itr.next()                                      4   1.19%
+java.util.ArrayList.grow(int)                                       4   1.19%
+java.time.format.DateTimePrintContext.getValue(TemporalField)       3   0.89%
+java.util.ComparableTimSort.gallopRight(...)                        2   0.60%
+java.util.concurrent.ConcurrentHashMap.putVal(...)                  2   0.60%
+sun.net.httpserver.Utils.checkHeader(String, boolean)               2   0.60%
+waybill.service.Routes.trackingPage(HttpExchange)                   2   0.60%
+jdk.internal.util.DecimalDigits.uncheckedGetCharsLatin1(...)        2   0.60%
+java.lang.System$1.blockedOn(Interruptible)                         2   0.60%
+java.lang.AbstractStringBuilder.append(String)                      2   0.60%
+java.lang.String.split(String)                                      2   0.60%

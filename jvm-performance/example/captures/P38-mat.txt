@@ -1,0 +1,64 @@
+# command: ./mat-leak.sh
+# date: 2026-12-27 12:24:08 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+org.eclipse.mat.api:suspects
+Class Name                                  | Shallow Heap | Retained Heap | Percentage
+----------------------------------------------------------------------------------------
+java.lang.Thread @ 0x127692f80  main        |          104 |   131,990,744 |     97.59%
+|- waybill.ch12.DayReplay @ 0x127686d08     |           24 |   131,990,168 |     97.59%
+|  |- waybill.metrics.Counters @ 0x12768e460|           16 |    68,994,400 |     51.01%
+|  |- waybill.service.Release @ 0x12768df58 |           56 |    62,994,792 |     46.57%
+|  |- waybill.service.Release @ 0x12768e0a8 |           56 |           952 |      0.00%
+|  '- Total: 3 entries                      |          128 |   131,990,144 |     97.59%
+'- Total: 1 entry                           |           24 |   131,990,168 |     97.59%
+Total: 1 entry                              |          104 |   131,990,744 |     97.59%
+----------------------------------------------------------------------------------------
+
+oql "SELECT s AS object, s.@retainedHeapSize AS retained
+  FROM \"waybill[.].*(Index|Counters)\" s"
+object                                     |   retained
+--------------------------------------------------------
+waybill.metrics.Counters [id=0x12768e460]  | 68,994,400
+waybill.index.CompactIndex [id=0x127686c60]| 62,994,456
+waybill.index.CompactIndex [id=0x12768e138]|        616
+Total: 3 entries                           |           
+--------------------------------------------------------
+
+oql "SELECT s.id FROM waybill.index.CompactParcel s"
+day  parcels
+  1    50000
+  2    50000
+  3    50000
+  4    50000
+  5    50000
+  6    50000
+  7    50000
+  8    50000
+  9    50000
+
+path2gc SELECT * FROM waybill.index.CompactParcel s
+  WHERE s.id = 1000001L;
+Class Name                                                                  | Shallow Heap | Retained Heap
+-----------------------------------------------------------------------------------------------------------
+waybill.index.CompactParcel @ 0x1274b28c0                                   |           32 |           112
+|- [35687],... java.lang.Object[1048577] @ 0x12f600000                      |    4,194,328 |    54,594,328
+|  |- value it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap @ 0x1276ee718|           64 |    62,983,024
+|  |  |- parcels waybill.index.CompactIndex @ 0x127686c60                   |           24 |    62,994,456
+|  |  |  |- index waybill.service.Release @ 0x12768df58                     |           56 |    62,994,792
+|  |  |  |  |- parcels waybill.ch12.DayReplay @ 0x127686d08                 |           24 |   131,990,168
+|  |  |  |  |  |- <Java Local> java.lang.Thread @ 0x127692f80  main Thread  |          104 |   131,990,744
+-----------------------------------------------------------------------------------------------------------
+
+path2gc SELECT * FROM java.util.concurrent.ConcurrentHashMap$Node n
+  WHERE toString(n.key) = \"page.views{parcel=WB000001000001}\";
+Class Name                                                                    | Shallow Heap | Retained Heap
+------------------------------------------------------------------------------------------------------------
+java.util.concurrent.ConcurrentHashMap$Node @ 0x1272b0538                     |           32 |           144
+|- [640065] java.util.concurrent.ConcurrentHashMap$Node[1048576] @ 0x12de00000|    4,194,320 |    68,994,320
+|  |- table java.util.concurrent.ConcurrentHashMap @ 0x12768e470              |           64 |    68,994,384
+|  |  |- counters waybill.metrics.Counters @ 0x12768e460                      |           16 |    68,994,400
+|  |  |  |- counters waybill.ch12.DayReplay @ 0x127686d08                     |           24 |   131,990,168
+|  |  |  |  |- <Java Local> java.lang.Thread @ 0x127692f80  main Thread       |          104 |   131,990,744
+------------------------------------------------------------------------------------------------------------

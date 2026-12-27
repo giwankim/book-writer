@@ -1,0 +1,35 @@
+# command: ./run-container.sh -n P49-pod-1.0 -r 1.0 -e MALLOC_ARENA_MAX=2 -m './container-cpu.sh 12'
+# date: 2026-12-27 14:59:23 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C
+MALLOC_ARENA_MAX=2
+CPU               0.63 cores (over 12 s)
+Waybill 1.0 ready on port 8080 after 1,350 ms
+
+measured from 2026-12-27T05:59:35.527374094Z to 2026-12-27T06:00:05.527374094Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.33      2.13      5.06     11.90
+page          24,000      0.34      1.14      4.29      8.21
+scan           5,700      0.24      0.70      3.63      4.17
+manifest         300      2.34      9.27     11.90     11.90
+5xx: 0   no answer: 0
+
+allocation rate   124 MB/s
+heap after GC     173 MB
+pauses            217, 274.4 ms in total, longest 6.0 ms
+CPU in pauses     0.40 s
+    60  Pause Cleanup
+    60  Pause Remark
+    61  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+     7  Pause Young (Mixed) (G1 Evacuation Pause)
+    10  Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     1  Pause Young (Mixed) (G1 Humongous Allocation) (Evacuation Failure: Allocation)
+     9  Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+     7  Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure: Allocation)
+     2  Pause Young (Prepare Mixed) (G1 Humongous Allocation) (Evacuation Failure: Allocation)
+memory.current    341 MB, peak 342 MB
+throttled         0 periods, 0.0 s (before that: 69, 42.8 s)
+server alive at the end of the load

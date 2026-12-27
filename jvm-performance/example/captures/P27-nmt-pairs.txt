@@ -1,0 +1,16 @@
+# command: ./observer-cost.sh none|nmt-summary|nmt-detail [reversed]
+# date: 2026-12-27, 13:01 to 14:33, one locked run a line
+# java: Temurin-25.0.5.1+2 in eclipse-temurin:25-jdk (Linux container)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: pages/s of two fresh JVMs one after the other, 20 s each
+
+time      observation  without    with  change
+13:23:15  nmt-detail     37884   36066   -4.8%  reversed
+14:11:11  nmt-detail     37642   37939   +0.8%  reversed
+14:32:29  nmt-detail     37183   37540   +1.0%  
+13:01:16  nmt-summary    34767   36148   +4.0%  
+14:15:16  nmt-summary    37954   38606   +1.7%  reversed
+14:24:43  nmt-summary    36436   38308   +5.1%  
+13:38:19  none           33788   36291   +7.4%  
+14:17:06  none           37185   37408   +0.6%  reversed
+14:17:57  none           37100   36230   -2.3%  

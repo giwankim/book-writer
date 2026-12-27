@@ -1,0 +1,28 @@
+# command: ./run-container.sh -n P48a-30rps-1.6-run3 -r 1.6 -l 30 -d 60 -- -XX:StartFlightRecording:filename=out/P48a-30rps-1.6-run3/recording.jfr
+# date: 2026-12-27 13:26:51 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C, extra: -XX:StartFlightRecording:filename=out/P48a-30rps-1.6-run3/recording.jfr
+[0.261s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+
+measured from 2026-12-27T04:27:03.852007011Z to 2026-12-27T04:28:03.852007011Z
+open loop, 1,000 requests/s, 60 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           61,800      0.24     36.42    581.63    683.01
+page          48,000      0.24     19.63     50.56     84.16
+scan          11,400      0.22     20.46     49.41     64.48
+manifest         600      2.61     36.48     97.41     97.41
+label          1,800      0.40    614.91    681.47    683.01
+5xx: 423   no answer: 0
+
+allocation rate   54 MB/s
+heap after GC     50 MB
+pauses            437, 6802.8 ms in total, longest 55.3 ms
+CPU in pauses     11.99 s
+   423  Pause Full (System.gc())
+    14  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    510 MB, peak 511 MB
+throttled         0 periods, 0.0 s (before that: 6, 0.3 s)
+423 errors logged
+server alive at the end of the load

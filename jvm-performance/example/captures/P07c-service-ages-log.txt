@@ -1,0 +1,40 @@
+# command: ./run-service.sh -n P07c -r 1.0 -- -XX:+UseSerialGC -Xlog:gc+age=trace:file=out/P07c/age.log:uptime,tags
+# date: 2026-12-27 13:17:19 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: excerpt of out/P07c/age.log: two collections in a row under load
+
+[39.700s][gc,age] GC(48) Desired survivor size 8945664 bytes, new threshold 15 (max threshold 15)
+[39.700s][gc,age] GC(48) Age table:
+[39.700s][gc,age] GC(48) - age   1:     267160 bytes,     267160 total
+[39.700s][gc,age] GC(48) - age   2:     155544 bytes,     422704 total
+[39.700s][gc,age] GC(48) - age   3:     149512 bytes,     572216 total
+[39.700s][gc,age] GC(48) - age   4:     155952 bytes,     728168 total
+[39.700s][gc,age] GC(48) - age   5:     551960 bytes,    1280128 total
+[39.700s][gc,age] GC(48) - age   6:     161192 bytes,    1441320 total
+[39.700s][gc,age] GC(48) - age   7:     153104 bytes,    1594424 total
+[39.700s][gc,age] GC(48) - age   8:     157264 bytes,    1751688 total
+[39.700s][gc,age] GC(48) - age   9:     159968 bytes,    1911656 total
+[39.700s][gc,age] GC(48) - age  10:     161416 bytes,    2073072 total
+[39.700s][gc,age] GC(48) - age  11:     162872 bytes,    2235944 total
+[39.700s][gc,age] GC(48) - age  12:     150480 bytes,    2386424 total
+[39.700s][gc,age] GC(48) - age  13:     166688 bytes,    2553112 total
+[39.700s][gc,age] GC(48) - age  14:     161992 bytes,    2715104 total
+[39.700s][gc,age] GC(48) - age  15:     162120 bytes,    2877224 total
+[40.903s][gc,age] GC(49) Desired survivor size 8945664 bytes, new threshold 15 (max threshold 15)
+[40.903s][gc,age] GC(49) Age table:
+[40.903s][gc,age] GC(49) - age   1:     546152 bytes,     546152 total
+[40.903s][gc,age] GC(49) - age   2:     155928 bytes,     702080 total
+[40.903s][gc,age] GC(49) - age   3:     155544 bytes,     857624 total
+[40.903s][gc,age] GC(49) - age   4:     149512 bytes,    1007136 total
+[40.903s][gc,age] GC(49) - age   5:     155952 bytes,    1163088 total
+[40.903s][gc,age] GC(49) - age   6:     551960 bytes,    1715048 total
+[40.903s][gc,age] GC(49) - age   7:     161192 bytes,    1876240 total
+[40.903s][gc,age] GC(49) - age   8:     153104 bytes,    2029344 total
+[40.903s][gc,age] GC(49) - age   9:     157264 bytes,    2186608 total
+[40.903s][gc,age] GC(49) - age  10:     159968 bytes,    2346576 total
+[40.903s][gc,age] GC(49) - age  11:     161416 bytes,    2507992 total
+[40.903s][gc,age] GC(49) - age  12:     162872 bytes,    2670864 total
+[40.903s][gc,age] GC(49) - age  13:     150480 bytes,    2821344 total
+[40.903s][gc,age] GC(49) - age  14:     166688 bytes,    2988032 total
+[40.903s][gc,age] GC(49) - age  15:     161992 bytes,    3150024 total

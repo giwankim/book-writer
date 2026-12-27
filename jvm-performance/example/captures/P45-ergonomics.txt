@@ -1,0 +1,17 @@
+# command: ./ergonomics.sh
+# date: 2026-12-27 11:41:46 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+1 CPU, 2g     JDK 25  UseSerialGC  max  512 MB, initial 32 MB, 0 parallel GC threads
+1 CPU, 2g     JDK 27  UseG1GC      max  512 MB, initial  8 MB, 1 parallel GC threads
+2 CPU, 1700m  JDK 25  UseSerialGC  max  426 MB, initial 28 MB, 0 parallel GC threads
+2 CPU, 1700m  JDK 27  UseG1GC      max  426 MB, initial  8 MB, 2 parallel GC threads
+2 CPU, 1792m  JDK 25  UseG1GC      max  448 MB, initial 28 MB, 2 parallel GC threads
+2 CPU, 1792m  JDK 27  UseG1GC      max  448 MB, initial  8 MB, 2 parallel GC threads
+2 CPU, 2g     JDK 25  UseG1GC      max  512 MB, initial 32 MB, 2 parallel GC threads
+2 CPU, 2g     JDK 27  UseG1GC      max  512 MB, initial  8 MB, 2 parallel GC threads
+4 CPU, 4g     JDK 25  UseG1GC      max 1024 MB, initial 64 MB, 4 parallel GC threads
+4 CPU, 4g     JDK 27  UseG1GC      max 1024 MB, initial  8 MB, 4 parallel GC threads
+2 CPU, 512m   JDK 25  UseSerialGC  max  128 MB, initial  8 MB, 0 parallel GC threads
+2 CPU, 512m   JDK 27  UseG1GC      max  128 MB, initial  8 MB, 2 parallel GC threads

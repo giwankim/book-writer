@@ -1,0 +1,16 @@
+# command: java -XX:+UseG1GC -Xms512m -Xmx512m -XX:SoftRefLRUPolicyMSPerMB=0 -Xlog:gc:file=out/P09/gc-0.log -cp 'labs/build/stage/*' waybill.ch04.SoftCache
+# date: 2026-12-27 14:40:39 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+ added   cached   used heap
+  4000     4000      155 MB
+  8000     7857      304 MB
+ 12000     4527      318 MB
+ 16000     8527      363 MB
+ 20000     4071      327 MB
+ 24000     8071      371 MB
+ 28000     3861      361 MB
+ 32000     7861      352 MB
+ 36000     3402      352 MB
+ 40000     7402      343 MB

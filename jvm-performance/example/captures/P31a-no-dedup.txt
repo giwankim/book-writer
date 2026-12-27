@@ -1,0 +1,27 @@
+# command: java @jol.flags -Xms2g -Xmx2g -XX:+UseG1GC -cp 'labs/build/stage/*' waybill.ch10.StringDedup
+# date: 2026-12-27 13:26:38 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+# WARNING: Unable to attach Serviceability Agent. You can try again with escalated privileges. Two options: a) use -Djol.tryWithSudo=true to try with sudo; b) echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+754 B/parcel
+
+waybill.index.NaiveIndex@3e3abc88d footprint:
+     COUNT       AVG       SUM   DESCRIPTION
+   1200003        25  30400072   [B
+    200000        56  11200000   [Ljava.lang.Object;
+         1   2097168   2097168   [Ljava.util.concurrent.ConcurrentHashMap$Node;
+    200000        16   3200000   java.lang.Integer
+   1200003        24  28800072   java.lang.String
+   1000000        24  24000000   java.time.Instant
+    200000        24   4800000   java.util.ArrayList
+    200000        48   9600000   java.util.HashMap
+         1        64        64   java.util.concurrent.ConcurrentHashMap
+    200000        32   6400000   java.util.concurrent.ConcurrentHashMap$Node
+   1000000        24  24000000   waybill.domain.Scan
+         3        24        72   waybill.domain.ScanType
+         1        16        16   waybill.index.NaiveIndex
+    200000        32   6400000   waybill.index.NaiveParcel
+   5600012           150897464   (total)
+
+

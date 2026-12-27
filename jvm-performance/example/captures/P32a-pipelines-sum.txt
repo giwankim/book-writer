@@ -1,0 +1,716 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main KotlinPipelines.sum -f 1 -wi 3 -i 5 -w 300ms -r 300ms -prof gc
+# date: 2026-12-27 13:37:05 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumList
+# Parameters: (n = 5)
+
+# Run progress: 0.00% complete, ETA 00:00:21
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 59.082 ns/op
+# Warmup Iteration   2: 41.475 ns/op
+# Warmup Iteration   3: 39.965 ns/op
+Iteration   1: 34.657 ns/op
+                 gc.alloc.rate:      4840.303 MB/sec
+                 gc.alloc.rate.norm: 176.001 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   2: 32.449 ns/op
+                 gc.alloc.rate:      5169.924 MB/sec
+                 gc.alloc.rate.norm: 176.001 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 34.114 ns/op
+                 gc.alloc.rate:      4917.874 MB/sec
+                 gc.alloc.rate.norm: 176.001 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 34.270 ns/op
+                 gc.alloc.rate:      4893.489 MB/sec
+                 gc.alloc.rate.norm: 176.001 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 44.214 ns/op
+                 gc.alloc.rate:      3793.678 MB/sec
+                 gc.alloc.rate.norm: 176.001 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            1.000 ms
+
+
+
+Result "waybill.bench.KotlinPipelines.sumList":
+  35.941 ±(99.9%) 18.104 ns/op [Average]
+  (min, avg, max) = (32.449, 35.941, 44.214), stdev = 4.702
+  CI (99.9%): [17.836, 54.045] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate":
+  4723.054 ±(99.9%) 2059.449 MB/sec [Average]
+  (min, avg, max) = (3793.678, 4723.054, 5169.924), stdev = 534.832
+  CI (99.9%): [2663.604, 6782.503] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate.norm":
+  176.001 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (176.001, 176.001, 176.001), stdev = 0.001
+  CI (99.9%): [176.000, 176.001] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.count":
+  17.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.400, 4.000), stdev = 0.548
+  CI (99.9%): [17.000, 17.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.time":
+  12.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.400, 4.000), stdev = 1.140
+  CI (99.9%): [12.000, 12.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumList
+# Parameters: (n = 1000)
+
+# Run progress: 11.11% complete, ETA 00:00:21
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 9267.478 ns/op
+# Warmup Iteration   2: 7019.142 ns/op
+# Warmup Iteration   3: 6880.724 ns/op
+Iteration   1: 6967.957 ns/op
+                 gc.alloc.rate:      4792.486 MB/sec
+                 gc.alloc.rate.norm: 35064.160 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   2: 6493.303 ns/op
+                 gc.alloc.rate:      5145.723 MB/sec
+                 gc.alloc.rate.norm: 35064.149 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 6248.416 ns/op
+                 gc.alloc.rate:      5349.258 MB/sec
+                 gc.alloc.rate.norm: 35064.144 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 6432.576 ns/op
+                 gc.alloc.rate:      5195.591 MB/sec
+                 gc.alloc.rate.norm: 35064.148 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 8314.121 ns/op
+                 gc.alloc.rate:      4019.587 MB/sec
+                 gc.alloc.rate.norm: 35064.191 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            4.000 ms
+
+
+
+Result "waybill.bench.KotlinPipelines.sumList":
+  6891.274 ±(99.9%) 3228.820 ns/op [Average]
+  (min, avg, max) = (6248.416, 6891.274, 8314.121), stdev = 838.514
+  CI (99.9%): [3662.455, 10120.094] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate":
+  4900.529 ±(99.9%) 2052.316 MB/sec [Average]
+  (min, avg, max) = (4019.587, 4900.529, 5349.258), stdev = 532.980
+  CI (99.9%): [2848.213, 6952.845] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate.norm":
+  35064.159 ±(99.9%) 0.074 B/op [Average]
+  (min, avg, max) = (35064.144, 35064.159, 35064.191), stdev = 0.019
+  CI (99.9%): [35064.085, 35064.233] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.count":
+  17.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.400, 4.000), stdev = 0.548
+  CI (99.9%): [17.000, 17.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.time":
+  15.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.000, 5.000), stdev = 1.414
+  CI (99.9%): [15.000, 15.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumList
+# Parameters: (n = 100000)
+
+# Run progress: 22.22% complete, ETA 00:00:18
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 926037.274 ns/op
+# Warmup Iteration   2: 697033.390 ns/op
+# Warmup Iteration   3: 738554.185 ns/op
+Iteration   1: 620556.657 ns/op
+                 gc.alloc.rate:      5039.576 MB/sec
+                 gc.alloc.rate.norm: 3281006.341 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 641074.912 ns/op
+                 gc.alloc.rate:      4876.900 MB/sec
+                 gc.alloc.rate.norm: 3281006.855 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   3: 621030.659 ns/op
+                 gc.alloc.rate:      5035.411 MB/sec
+                 gc.alloc.rate.norm: 3281006.341 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 617611.421 ns/op
+                 gc.alloc.rate:      5063.724 MB/sec
+                 gc.alloc.rate.norm: 3281006.283 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 629217.583 ns/op
+                 gc.alloc.rate:      4969.803 MB/sec
+                 gc.alloc.rate.norm: 3281006.639 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "waybill.bench.KotlinPipelines.sumList":
+  625898.246 ±(99.9%) 36644.225 ns/op [Average]
+  (min, avg, max) = (617611.421, 625898.246, 641074.912), stdev = 9516.389
+  CI (99.9%): [589254.021, 662542.471] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate":
+  4997.083 ±(99.9%) 291.378 MB/sec [Average]
+  (min, avg, max) = (4876.900, 4997.083, 5063.724), stdev = 75.670
+  CI (99.9%): [4705.705, 5288.461] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.alloc.rate.norm":
+  3281006.492 ±(99.9%) 0.947 B/op [Average]
+  (min, avg, max) = (3281006.283, 3281006.492, 3281006.855), stdev = 0.246
+  CI (99.9%): [3281005.545, 3281007.439] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.count":
+  14.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.800, 3.000), stdev = 0.447
+  CI (99.9%): [14.000, 14.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumList:gc.time":
+  17.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 3.400, 6.000), stdev = 1.517
+  CI (99.9%): [17.000, 17.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumLoop
+# Parameters: (n = 5)
+
+# Run progress: 33.33% complete, ETA 00:00:16
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3.834 ns/op
+# Warmup Iteration   2: 3.744 ns/op
+# Warmup Iteration   3: 3.906 ns/op
+Iteration   1: 3.733 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 3.824 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 3.841 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 3.882 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 4.283 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumLoop":
+  3.913 ±(99.9%) 0.824 ns/op [Average]
+  (min, avg, max) = (3.733, 3.913, 4.283), stdev = 0.214
+  CI (99.9%): [3.089, 4.737] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.022, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumLoop
+# Parameters: (n = 1000)
+
+# Run progress: 44.44% complete, ETA 00:00:13
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 620.885 ns/op
+# Warmup Iteration   2: 575.056 ns/op
+# Warmup Iteration   3: 580.171 ns/op
+Iteration   1: 585.928 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.014 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 579.319 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.013 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 582.487 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.013 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 580.284 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.013 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 588.799 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 0.014 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumLoop":
+  583.363 ±(99.9%) 15.248 ns/op [Average]
+  (min, avg, max) = (579.319, 583.363, 588.799), stdev = 3.960
+  CI (99.9%): [568.115, 598.612] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate.norm":
+  0.013 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.013, 0.013, 0.014), stdev = 0.001
+  CI (99.9%): [0.013, 0.014] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumLoop
+# Parameters: (n = 100000)
+
+# Run progress: 55.56% complete, ETA 00:00:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 60284.397 ns/op
+# Warmup Iteration   2: 60266.683 ns/op
+# Warmup Iteration   3: 62539.192 ns/op
+Iteration   1: 61590.087 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.413 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 60890.029 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.405 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 60767.490 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.408 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 59207.608 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.368 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 58867.430 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.367 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumLoop":
+  60264.529 ±(99.9%) 4503.069 ns/op [Average]
+  (min, avg, max) = (58867.430, 60264.529, 61590.087), stdev = 1169.433
+  CI (99.9%): [55761.460, 64767.597] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.022, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.alloc.rate.norm":
+  1.392 ±(99.9%) 0.087 B/op [Average]
+  (min, avg, max) = (1.367, 1.392, 1.413), stdev = 0.023
+  CI (99.9%): [1.306, 1.479] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumLoop:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumSequence
+# Parameters: (n = 5)
+
+# Run progress: 66.67% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 4.214 ns/op
+# Warmup Iteration   2: 3.899 ns/op
+# Warmup Iteration   3: 3.912 ns/op
+Iteration   1: 4.022 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 3.928 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 3.913 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 4.023 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 3.926 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumSequence":
+  3.962 ±(99.9%) 0.211 ns/op [Average]
+  (min, avg, max) = (3.913, 3.962, 4.023), stdev = 0.055
+  CI (99.9%): [3.751, 4.174] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.021, 0.023] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumSequence
+# Parameters: (n = 1000)
+
+# Run progress: 77.78% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 824.235 ns/op
+# Warmup Iteration   2: 773.493 ns/op
+# Warmup Iteration   3: 2119.605 ns/op
+Iteration   1: 2124.282 ns/op
+                 gc.alloc.rate:      46.689 MB/sec
+                 gc.alloc.rate.norm: 104.049 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   2: 2153.431 ns/op
+                 gc.alloc.rate:      46.056 MB/sec
+                 gc.alloc.rate.norm: 104.049 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 2121.596 ns/op
+                 gc.alloc.rate:      46.743 MB/sec
+                 gc.alloc.rate.norm: 104.048 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 2122.221 ns/op
+                 gc.alloc.rate:      46.735 MB/sec
+                 gc.alloc.rate.norm: 104.048 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 2147.384 ns/op
+                 gc.alloc.rate:      46.184 MB/sec
+                 gc.alloc.rate.norm: 104.049 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumSequence":
+  2133.783 ±(99.9%) 59.138 ns/op [Average]
+  (min, avg, max) = (2121.596, 2133.783, 2153.431), stdev = 15.358
+  CI (99.9%): [2074.644, 2192.921] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate":
+  46.481 ±(99.9%) 1.286 MB/sec [Average]
+  (min, avg, max) = (46.056, 46.481, 46.743), stdev = 0.334
+  CI (99.9%): [45.196, 47.767] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate.norm":
+  104.049 ±(99.9%) 0.003 B/op [Average]
+  (min, avg, max) = (104.048, 104.049, 104.049), stdev = 0.001
+  CI (99.9%): [104.046, 104.051] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.count":
+  1.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.200, 1.000), stdev = 0.447
+  CI (99.9%): [1.000, 1.000] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.time":
+  1.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0.200, 1.000), stdev = 0.447
+  CI (99.9%): [1.000, 1.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.KotlinPipelines.sumSequence
+# Parameters: (n = 100000)
+
+# Run progress: 88.89% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 165073.198 ns/op
+# Warmup Iteration   2: 155883.827 ns/op
+# Warmup Iteration   3: 137130.636 ns/op
+Iteration   1: 76119.491 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.746 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 75158.989 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.738 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 75343.706 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.729 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 76720.278 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.779 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 75310.222 ns/op
+                 gc.alloc.rate:      0.022 MB/sec
+                 gc.alloc.rate.norm: 1.740 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "waybill.bench.KotlinPipelines.sumSequence":
+  75730.537 ±(99.9%) 2571.470 ns/op [Average]
+  (min, avg, max) = (75158.989, 75730.537, 76720.278), stdev = 667.803
+  CI (99.9%): [73159.067, 78302.007] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate":
+  0.022 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.022, 0.022, 0.022), stdev = 0.001
+  CI (99.9%): [0.022, 0.022] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.alloc.rate.norm":
+  1.746 ±(99.9%) 0.074 B/op [Average]
+  (min, avg, max) = (1.729, 1.746, 1.779), stdev = 0.019
+  CI (99.9%): [1.672, 1.820] (assumes normal distribution)
+
+Secondary result "waybill.bench.KotlinPipelines.sumSequence:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:00:23
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                          (n)  Mode  Cnt        Score       Error   Units
+KotlinPipelines.sumList                              5  avgt    5       35.941 ±    18.104   ns/op
+KotlinPipelines.sumList:gc.alloc.rate                5  avgt    5     4723.054 ±  2059.449  MB/sec
+KotlinPipelines.sumList:gc.alloc.rate.norm           5  avgt    5      176.001 ±     0.001    B/op
+KotlinPipelines.sumList:gc.count                     5  avgt    5       17.000              counts
+KotlinPipelines.sumList:gc.time                      5  avgt    5       12.000                  ms
+KotlinPipelines.sumList                           1000  avgt    5     6891.274 ±  3228.820   ns/op
+KotlinPipelines.sumList:gc.alloc.rate             1000  avgt    5     4900.529 ±  2052.316  MB/sec
+KotlinPipelines.sumList:gc.alloc.rate.norm        1000  avgt    5    35064.159 ±     0.074    B/op
+KotlinPipelines.sumList:gc.count                  1000  avgt    5       17.000              counts
+KotlinPipelines.sumList:gc.time                   1000  avgt    5       15.000                  ms
+KotlinPipelines.sumList                         100000  avgt    5   625898.246 ± 36644.225   ns/op
+KotlinPipelines.sumList:gc.alloc.rate           100000  avgt    5     4997.083 ±   291.378  MB/sec
+KotlinPipelines.sumList:gc.alloc.rate.norm      100000  avgt    5  3281006.492 ±     0.947    B/op
+KotlinPipelines.sumList:gc.count                100000  avgt    5       14.000              counts
+KotlinPipelines.sumList:gc.time                 100000  avgt    5       17.000                  ms
+KotlinPipelines.sumLoop                              5  avgt    5        3.913 ±     0.824   ns/op
+KotlinPipelines.sumLoop:gc.alloc.rate                5  avgt    5        0.022 ±     0.001  MB/sec
+KotlinPipelines.sumLoop:gc.alloc.rate.norm           5  avgt    5       ≈ 10⁻⁴                B/op
+KotlinPipelines.sumLoop:gc.count                     5  avgt    5          ≈ 0              counts
+KotlinPipelines.sumLoop                           1000  avgt    5      583.363 ±    15.248   ns/op
+KotlinPipelines.sumLoop:gc.alloc.rate             1000  avgt    5        0.022 ±     0.001  MB/sec
+KotlinPipelines.sumLoop:gc.alloc.rate.norm        1000  avgt    5        0.013 ±     0.001    B/op
+KotlinPipelines.sumLoop:gc.count                  1000  avgt    5          ≈ 0              counts
+KotlinPipelines.sumLoop                         100000  avgt    5    60264.529 ±  4503.069   ns/op
+KotlinPipelines.sumLoop:gc.alloc.rate           100000  avgt    5        0.022 ±     0.001  MB/sec
+KotlinPipelines.sumLoop:gc.alloc.rate.norm      100000  avgt    5        1.392 ±     0.087    B/op
+KotlinPipelines.sumLoop:gc.count                100000  avgt    5          ≈ 0              counts
+KotlinPipelines.sumSequence                          5  avgt    5        3.962 ±     0.211   ns/op
+KotlinPipelines.sumSequence:gc.alloc.rate            5  avgt    5        0.022 ±     0.001  MB/sec
+KotlinPipelines.sumSequence:gc.alloc.rate.norm       5  avgt    5       ≈ 10⁻⁴                B/op
+KotlinPipelines.sumSequence:gc.count                 5  avgt    5          ≈ 0              counts
+KotlinPipelines.sumSequence                       1000  avgt    5     2133.783 ±    59.138   ns/op
+KotlinPipelines.sumSequence:gc.alloc.rate         1000  avgt    5       46.481 ±     1.286  MB/sec
+KotlinPipelines.sumSequence:gc.alloc.rate.norm    1000  avgt    5      104.049 ±     0.003    B/op
+KotlinPipelines.sumSequence:gc.count              1000  avgt    5        1.000              counts
+KotlinPipelines.sumSequence:gc.time               1000  avgt    5        1.000                  ms
+KotlinPipelines.sumSequence                     100000  avgt    5    75730.537 ±  2571.470   ns/op
+KotlinPipelines.sumSequence:gc.alloc.rate       100000  avgt    5        0.022 ±     0.001  MB/sec
+KotlinPipelines.sumSequence:gc.alloc.rate.norm  100000  avgt    5        1.746 ±     0.074    B/op
+KotlinPipelines.sumSequence:gc.count            100000  avgt    5          ≈ 0              counts

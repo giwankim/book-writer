@@ -1,0 +1,11 @@
+# command: java -cp 'labs/build/stage/*' waybill.ch01.CacheWalk
+# date: 2026-12-27 14:59:21 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+round   in order   shuffled   (ns per element)
+    1       0.44       3.97
+    2       0.36       3.90
+    3       0.37       3.91
+    4       0.36       4.09
+    5       0.36       3.88

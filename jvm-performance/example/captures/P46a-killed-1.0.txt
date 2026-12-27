@@ -1,0 +1,20 @@
+# command: ./killed-pod.sh P46a-killed-1.0 1.0
+# date: 2026-12-27 12:56:50 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.0 ready on port 8080 after 1,372 ms
+all           30,000      0.16      3.02     33.82     73.86
+5xx: 0   no answer: 30,000
+allocation rate   0 MB/s
+memory.current    0 MB, peak 0 MB
+server died: exit 137, OOMKilled true
+
+$ tail -1 gc.log
+[1.302s][info][gc,cpu      ] GC(10) User=0.04s Sys=0.00s Real=0.02s
+
+$ grep -c OutOfMemoryError server.log
+0
+
+$ ls dumps | wc -l
+0

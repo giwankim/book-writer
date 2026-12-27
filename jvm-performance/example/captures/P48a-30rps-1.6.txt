@@ -1,0 +1,29 @@
+# command: ./run-container.sh -n P48a-30rps-1.6 -r 1.6 -l 30 -d 60 -- -XX:StartFlightRecording:filename=out/P48a-30rps-1.6/recording.jfr
+# date: 2026-12-27 13:51:53 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C, extra: -XX:StartFlightRecording:filename=out/P48a-30rps-1.6/recording.jfr
+[0.199s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+
+measured from 2026-12-27T04:52:06.628718178Z to 2026-12-27T04:53:06.628718178Z
+open loop, 1,000 requests/s, 60 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           61,800      0.26    867.84   1127.42   1424.38
+page          48,000      0.26    835.58   1114.11   1176.58
+scan          11,400      0.23    835.07   1115.14   1156.10
+manifest         600      2.86    815.10   1167.36   1167.36
+label          1,800      0.43   1132.54   1394.69   1424.38
+5xx: 423   no answer: 0
+
+allocation rate   55 MB/s
+heap after GC     51 MB
+pauses            436, 6724.8 ms in total, longest 66.6 ms
+CPU in pauses     12.05 s
+   422  Pause Full (System.gc())
+    14  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    509 MB, peak 512 MB
+throttled         1 periods, 0.0 s (before that: 12, 1.1 s)
+423 errors logged
+server alive at the end of the load
+but it died while shutting down: exit 137, OOMKilled true

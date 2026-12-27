@@ -1,0 +1,9 @@
+# command: java -cp 'labs/build/stage/*' waybill.ch06.RareEscape 0 1048576 0 0
+# date: 2026-12-27 12:55:19 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+1 in 0         too heavy:  0.00 B/call
+1 in 1048576   too heavy: 23.39 B/call
+1 in 0         too heavy: 24.00 B/call
+1 in 0         too heavy: 24.00 B/call

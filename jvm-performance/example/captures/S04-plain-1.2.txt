@@ -1,0 +1,27 @@
+# command: ./run-service.sh -n S04-plain-1.2 -r 1.2 -- -Dwaybill.archiveEvery=0s
+# date: 2026-12-27 13:43:33 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: archive job off, as the Spring edition has none
+
+Waybill 1.2 ready on port 8080 after 1,431 ms
+settings S, extra: -Dwaybill.archiveEvery=0s
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/S04-plain-1.2/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/S04-plain-1.2/dumps -XX:+ExitOnOutOfMemoryError -Dwaybill.archiveEvery=0s -Dwaybill.release=1.2 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/S04-plain-1.2/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+
+measured from 2026-12-27T04:43:45.239325Z to 2026-12-27T04:44:15.239325Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.23      4.94     30.72     47.42
+page          24,000      0.24      4.67     30.72     47.42
+scan           5,700      0.20      4.38     31.62     41.44
+manifest         300      3.81     14.14     26.46     26.46
+5xx: 0   no answer: 0
+
+CPU               0.15 cores (4.5 s)
+allocation rate   74 MB/s
+heap after GC     58 MB
+pauses            5, 11.8 ms in total, longest 3.0 ms
+CPU in pauses     0.08 s
+     5  Pause Young (Concurrent Start) (G1 Humongous Allocation)
+RSS               590 MB, peak 590 MB
+NMT total         616 MB committed, 2061 MB reserved

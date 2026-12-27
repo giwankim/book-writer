@@ -1,0 +1,234 @@
+# command: java -cp 'bench/build/stage/*' org.openjdk.jmh.Main 'BenchmarkTraps.(empty|distance.*|digit.*)' -f 1 -wi 3 -i 5 -w 300ms -r 300ms
+# date: 2026-12-27 15:04:24 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.digitConstant
+
+# Run progress: 0.00% complete, ETA 00:00:14
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 13.298 ns/op
+# Warmup Iteration   2: 13.634 ns/op
+# Warmup Iteration   3: 14.161 ns/op
+Iteration   1: 13.564 ns/op
+Iteration   2: 13.826 ns/op
+Iteration   3: 13.978 ns/op
+Iteration   4: 13.405 ns/op
+Iteration   5: 13.173 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.digitConstant":
+  13.589 ±(99.9%) 1.240 ns/op [Average]
+  (min, avg, max) = (13.173, 13.589, 13.978), stdev = 0.322
+  CI (99.9%): [12.349, 14.829] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.digitDropped
+
+# Run progress: 16.67% complete, ETA 00:00:12
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 2.917 ns/op
+# Warmup Iteration   2: 2.936 ns/op
+# Warmup Iteration   3: 2.990 ns/op
+Iteration   1: 2.966 ns/op
+Iteration   2: 2.906 ns/op
+Iteration   3: 2.897 ns/op
+Iteration   4: 2.898 ns/op
+Iteration   5: 2.894 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.digitDropped":
+  2.912 ±(99.9%) 0.118 ns/op [Average]
+  (min, avg, max) = (2.894, 2.912, 2.966), stdev = 0.031
+  CI (99.9%): [2.794, 3.030] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.digitReturned
+
+# Run progress: 33.33% complete, ETA 00:00:10
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 14.921 ns/op
+# Warmup Iteration   2: 14.851 ns/op
+# Warmup Iteration   3: 15.453 ns/op
+Iteration   1: 15.037 ns/op
+Iteration   2: 14.877 ns/op
+Iteration   3: 14.891 ns/op
+Iteration   4: 15.148 ns/op
+Iteration   5: 15.139 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.digitReturned":
+  15.019 ±(99.9%) 0.501 ns/op [Average]
+  (min, avg, max) = (14.877, 15.019, 15.148), stdev = 0.130
+  CI (99.9%): [14.518, 15.520] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.distanceDropped
+
+# Run progress: 50.00% complete, ETA 00:00:07
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 0.322 ns/op
+# Warmup Iteration   2: 0.325 ns/op
+# Warmup Iteration   3: 0.319 ns/op
+Iteration   1: 0.314 ns/op
+Iteration   2: 0.318 ns/op
+Iteration   3: 0.316 ns/op
+Iteration   4: 0.317 ns/op
+Iteration   5: 0.318 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.distanceDropped":
+  0.316 ±(99.9%) 0.006 ns/op [Average]
+  (min, avg, max) = (0.314, 0.316, 0.318), stdev = 0.002
+  CI (99.9%): [0.310, 0.323] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.distanceReturned
+
+# Run progress: 66.67% complete, ETA 00:00:05
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 3.945 ns/op
+# Warmup Iteration   2: 3.920 ns/op
+# Warmup Iteration   3: 3.903 ns/op
+Iteration   1: 3.918 ns/op
+Iteration   2: 3.914 ns/op
+Iteration   3: 3.938 ns/op
+Iteration   4: 3.949 ns/op
+Iteration   5: 4.161 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.distanceReturned":
+  3.976 ±(99.9%) 0.402 ns/op [Average]
+  (min, avg, max) = (3.914, 3.976, 4.161), stdev = 0.104
+  CI (99.9%): [3.574, 4.377] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# VM invoker: /Users/gwk/.sdkman/candidates/java/25.0.5.1+5-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 300 ms each
+# Measurement: 5 iterations, 300 ms each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: waybill.bench.BenchmarkTraps.empty
+
+# Run progress: 83.33% complete, ETA 00:00:02
+# Fork: 1 of 1
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.openjdk.jmh.util.Utils (file:/Users/gwk/.t3/worktrees/book-writer/t3-cc94c660-745fc2ea61c5da19/jvm-performance/example/bench/build/stage/jmh-core-1.37.jar)
+WARNING: Please consider reporting this to the maintainers of class org.openjdk.jmh.util.Utils
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+# Warmup Iteration   1: 0.330 ns/op
+# Warmup Iteration   2: 0.332 ns/op
+# Warmup Iteration   3: 0.354 ns/op
+Iteration   1: 0.330 ns/op
+Iteration   2: 0.320 ns/op
+Iteration   3: 0.321 ns/op
+Iteration   4: 0.316 ns/op
+Iteration   5: 0.313 ns/op
+
+
+Result "waybill.bench.BenchmarkTraps.empty":
+  0.320 ±(99.9%) 0.024 ns/op [Average]
+  (min, avg, max) = (0.313, 0.320, 0.330), stdev = 0.006
+  CI (99.9%): [0.296, 0.344] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:15
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                        Mode  Cnt   Score   Error  Units
+BenchmarkTraps.digitConstant     avgt    5  13.589 ± 1.240  ns/op
+BenchmarkTraps.digitDropped      avgt    5   2.912 ± 0.118  ns/op
+BenchmarkTraps.digitReturned     avgt    5  15.019 ± 0.501  ns/op
+BenchmarkTraps.distanceDropped   avgt    5   0.316 ± 0.006  ns/op
+BenchmarkTraps.distanceReturned  avgt    5   3.976 ± 0.402  ns/op
+BenchmarkTraps.empty             avgt    5   0.320 ± 0.024  ns/op

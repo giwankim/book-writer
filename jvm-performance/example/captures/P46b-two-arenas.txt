@@ -1,0 +1,48 @@
+# command: ./run-container.sh -n P46b-two-arenas -i waybill-arena2 -r 1.5 -m './container-memory.sh 10'
+# date: 2026-12-27 13:20:27 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+# note: waybill-arena2 is eclipse-temurin:25-jdk with MALLOC_ARENA_MAX=2
+
+waybill-arena2, --memory=512m --cpus=2, settings C
+
+NMT, MB                  reserved committed
+Total                       640.5     338.5
+Java Heap                   256.0     256.0
+Thread                      107.8       5.1
+Code                         70.2      11.8
+GC                           41.5      41.5
+Internal                      1.4       1.4
+Symbol                        1.7       1.7
+Shared class space           16.0      13.7
+Metaspace                    64.0       4.8
+
+classes           2108
+loaders           4
+metaspace         5.31 MB committed
+code cache used   6.4 MB
+RSS               347 MB
+threads           54
+cgroup anon       333 MB
+cgroup file       0 MB
+cgroup kernel     3 MB
+malloc arenas     2, 5 MB
+Waybill 1.5 ready on port 8080 after 1,289 ms
+
+measured from 2026-12-27T04:20:39.892109597Z to 2026-12-27T04:21:09.892109597Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.23      6.28     19.84     32.03
+page          24,000      0.23      6.05     19.84     32.03
+scan           5,700      0.21      6.23     20.08     27.55
+manifest         300      2.53     13.39     18.80     18.80
+5xx: 0   no answer: 0
+
+allocation rate   44 MB/s
+heap after GC     52 MB
+pauses            9, 55.5 ms in total, longest 9.1 ms
+CPU in pauses     0.09 s
+     9  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    334 MB, peak 337 MB
+throttled         0 periods, 0.0 s (before that: 10, 0.7 s)
+server alive at the end of the load

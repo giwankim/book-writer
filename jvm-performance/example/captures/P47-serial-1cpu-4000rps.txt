@@ -1,0 +1,26 @@
+# command: ./run-container.sh -n P47-serial-1cpu-4000rps -r 1.5 -c 1 -q 4000 -m './container-cpu.sh 12' -- -XX:+UseSerialGC
+# date: 2026-12-27 12:04:25 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=1, settings C, extra: -XX:+UseSerialGC
+CPU               0.44 cores (over 12 s)
+Waybill 1.5 ready on port 8080 after 1,945 ms
+
+measured from 2026-12-27T03:04:38.017128763Z to 2026-12-27T03:05:08.017128763Z
+open loop, 4,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all          120,000      0.26   6381.57   6475.78   6500.35
+page          96,000      0.26   6381.57   6475.78   6500.35
+scan          22,800      0.23   6381.57   6475.78   6500.35
+manifest       1,200      2.62   6389.76   6471.68   6492.16
+5xx: 0   no answer: 0
+
+allocation rate   219 MB/s
+heap after GC     62 MB
+pauses            96, 193.7 ms in total, longest 6.1 ms
+CPU in pauses     0.22 s
+    96  Pause Young (Allocation Failure)
+memory.current    417 MB, peak 419 MB
+throttled         97 periods, 25.0 s (before that: 138, 80.4 s)
+server alive at the end of the load

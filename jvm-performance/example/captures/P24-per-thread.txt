@@ -1,0 +1,17 @@
+# derived, not captured: counted from out/P24/wall.collapsed, the raw stacks of the run in P24-wall.txt
+#   (WallVersusCpu, asprof -e wall -t -d 12, JDK 25.0.5.1, macOS 27.3 arm64, Apple M2 Pro)
+# how: lines whose first frame is a handler thread ([pool-1-thread-N ...]), summed by thread and by
+#   the waybill frame nearest the top of the stack (the rule of own-frames.sh)
+# note: the profile holds 36 threads with 242 samples each; the other 28 are main and idle JVM threads
+
+thread              samples  estimate  askCourier  other
+pool-1-thread-1         242        33         209      0
+pool-1-thread-2         242        34         208      0
+pool-1-thread-3         242        30         212      0
+pool-1-thread-4         242        51         191      0
+pool-1-thread-5         242        21         221      0
+pool-1-thread-6         242        27         215      0
+pool-1-thread-7         242        35         207      0
+pool-1-thread-8         242        72         170      0
+all eight              1936       303        1633      0
+share                           15.7%       84.3%   0.0%

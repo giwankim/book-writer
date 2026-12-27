@@ -1,0 +1,19 @@
+# command: ./profile-lab.sh waybill.ch09.AllocRanking -e alloc -d 12 -o flat=5
+# date: 2026-12-27 14:38:45 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Profiling for 12 seconds
+Done
+--- Execution profile ---
+Total samples       : 636594
+
+       bytes  percent  samples  top
+  ----------  -------  -------  ---
+205281953415   61.51%   391545  byte[]
+ 98953928380   29.65%   188740  int[]
+ 29522076683    8.85%    56309  waybill.ch09.AllocRanking$Tick
+allocated          objects             bytes
+Tick    2,081,720,000  97.9%    47,646 MB   7.9%
+int[]      41,634,400   2.0%   159,457 MB  26.4%
+byte[]      2,081,720   0.1%   397,088 MB  65.7%

@@ -1,0 +1,27 @@
+# command: ./run-container.sh -n P48c-incident-1.7-run2 -r 1.7 -e MALLOC_ARENA_MAX=2 -l 30 -d 60 -- -XX:StartFlightRecording:filename=out/P48c-incident-1.7-run2/recording.jfr
+# date: 2026-12-27 13:39:44 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C, extra: -XX:StartFlightRecording:filename=out/P48c-incident-1.7-run2/recording.jfr
+MALLOC_ARENA_MAX=2
+[0.208s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+
+measured from 2026-12-27T04:39:56.420684340Z to 2026-12-27T04:40:56.420684340Z
+open loop, 1,000 requests/s, 60 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           61,800      0.27      8.62     43.97     72.90
+page          48,000      0.27      8.58     44.29     67.65
+scan          11,400      0.25      7.96     38.56     66.30
+manifest         600      2.76     20.69     72.90     72.90
+label          1,800      0.43      7.97     36.77     59.46
+5xx: 0   no answer: 0
+
+allocation rate   46 MB/s
+heap after GC     93 MB
+pauses            19, 62.6 ms in total, longest 7.9 ms
+CPU in pauses     0.06 s
+    19  Pause Young (Normal) (G1 Evacuation Pause)
+memory.current    362 MB, peak 366 MB
+throttled         0 periods, 0.0 s (before that: 8, 0.5 s)
+server alive at the end of the load

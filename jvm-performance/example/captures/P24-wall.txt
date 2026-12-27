@@ -1,0 +1,12 @@
+# command: bash -c './profile-lab.sh waybill.ch09.WallVersusCpu -e wall -t -d 12 -o collapsed -f $PWD/out/P24/wall.collapsed && ./own-frames.sh out/P24/wall.collapsed'
+# date: 2026-12-27 14:11:53 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Profiling for 12 seconds
+Done
+1,528 requests, 104.9 ms each
+  75.0%   6534  (no waybill frame)
+  18.7%   1633  waybill/ch09/WallVersusCpu.askCourier
+   3.5%    303  waybill/eta/ListEtaEstimator.estimate
+   2.8%    242  waybill/ch09/WallVersusCpu.main

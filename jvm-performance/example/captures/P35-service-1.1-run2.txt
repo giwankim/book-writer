@@ -1,0 +1,26 @@
+# command: ./run-service.sh -n P35-1.1-run2 -r 1.1 -q 1000 -w 10 -d 30
+# date: 2026-12-27 11:56:16 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Waybill 1.1 ready on port 8080 after 1,108 ms
+settings S
+java -Xms512m -Xmx512m -XX:+UseG1GC -Xlog:gc*,safepoint:file=out/P35-1.1-run2/gc.log:time,uptime,level,tags:filecount=5,filesize=20m -XX:NativeMemoryTracking=summary -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=out/P35-1.1-run2/dumps -XX:+ExitOnOutOfMemoryError -Dwaybill.release=1.1 -Dwaybill.runFor=100s -Dwaybill.port=8080 -Dwaybill.parcels=200000 -Dwaybill.archiveDir=out/P35-1.1-run2/archive -Dwaybill.courierJar=courier-plugin/build/libs/courier-plugin.jar -cp service/build/stage/* waybill.service.WaybillServer
+
+measured from 2026-12-27T02:56:28.354926Z to 2026-12-27T02:56:58.354926Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.32      2.88      4.93      7.26
+page          24,000      0.33      0.56      2.11      5.82
+scan           5,700      0.19      0.31      0.95      4.43
+manifest         300      4.07      5.48      7.26      7.26
+5xx: 0   no answer: 0
+
+CPU               0.23 cores (6.8 s)
+allocation rate   122 MB/s
+heap after GC     57 MB
+pauses            9, 34.9 ms in total, longest 5.0 ms
+CPU in pauses     0.25 s
+     9  Pause Young (Normal) (G1 Evacuation Pause)
+RSS               564 MB, peak 564 MB
+NMT total         618 MB committed, 2065 MB reserved

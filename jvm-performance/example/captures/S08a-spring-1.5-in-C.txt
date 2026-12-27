@@ -1,0 +1,24 @@
+# command: ./run-spring.sh container -n S08a -r 1.5
+# date: 2026-12-27 12:25:53 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+eclipse-temurin:25-jdk, --memory=512m --cpus=2, settings C
+2026-12-27T03:25:53.654Z  INFO 1 --- [waybill] [           main] waybill.spring.WaybillApplicationKt      : Starting WaybillApplicationKt using Java 25.0.5.1 with PID 1 (/work/spring-app/build/extracted/spring-app.jar started by root in /work)
+
+measured from 2026-12-27T03:26:06.368525929Z to 2026-12-27T03:26:36.368525929Z
+open loop, 1,000 requests/s, 30 s after 10 s of warm-up
+ms             count       p50       p99     p99.9       max
+all           30,000      0.25      4.19      9.97     16.56
+page          24,000      0.25      4.21     10.30     16.56
+scan           5,700      0.25      4.08      8.94     13.39
+manifest         300      0.25      3.12      9.36      9.36
+5xx: 0   no answer: 30,000
+
+allocation rate   0 MB/s
+heap after GC     66 MB
+pauses            0, 0.0 ms in total, longest 0.0 ms
+CPU in pauses     0.00 s
+memory.current    0 MB, peak 0 MB
+throttled         0 periods, 0.0 s (before that: 0, 0.0 s)
+server died: exit 137, OOMKilled true

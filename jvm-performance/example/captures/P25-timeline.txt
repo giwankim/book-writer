@@ -1,0 +1,16 @@
+# command: bash -c 'WAIT=1 ./profile-lab.sh waybill.ch09.TimelineFlame -n -e cpu -d 10 -o collapsed -f $PWD/out/P25/timeline.collapsed && ./own-frames.sh out/P25/timeline.collapsed'
+# date: 2026-12-27 14:31:25 +0900
+# java: OpenJDK Runtime Environment (build 25.0.5.1+5-LTS)
+# platform: macOS 27.3 arm64, Apple M2 Pro, 10 cores, 32 GB
+
+Profiling for 10 seconds
+Done
+11939312996
+  56.0%    600  waybill/ch09/TimelineFlame.sortTrips
+  35.2%    377  waybill/domain/ScanMessage.parse
+   6.7%     72  (no waybill frame)
+   1.2%     13  waybill/ch09/TimelineFlame.repeat
+   0.5%      5  waybill/domain/ScanType.valueOf
+   0.2%      2  waybill/domain/ScanMessage.weightGrams
+   0.1%      1  waybill/domain/ScanMessage.<init>
+   0.1%      1  waybill/ch09/TimelineFlame.main
