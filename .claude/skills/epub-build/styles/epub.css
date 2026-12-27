@@ -38,6 +38,10 @@ th { background: #eee; }
    코드에만 `anywhere`를 준다(표 너비 min-content 계산에서도 끊을 자리로 친다). */
 th, td { overflow-wrap: break-word; }
 td code, th code { overflow-wrap: anywhere; }
+/* 한 행이 6칸 이상이면 낱말을 통째로 둘 때 폰 폭을 넘친다 — 그런 표만 셀 전체에서 끊는다.
+   nth-last-child(n+6)은 뒤에서 6번째 이상인 칸, 곧 6칸 이상인 행에서만 걸린다. */
+th:nth-last-child(n+6), th:nth-last-child(n+6) ~ th,
+td:nth-last-child(n+6), td:nth-last-child(n+6) ~ td { overflow-wrap: anywhere; }
 /* 폰 폭에서는 글자와 여백을 줄이고 pandoc의 고정 열 너비를 풀어 열이 내용에 맞게 준다 */
 @media (max-width: 480px) {
   table { font-size: 0.8em; }
