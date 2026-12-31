@@ -1,0 +1,12 @@
+server.port: ${PORT:8081}
+spring:
+  main.banner-mode: "off"
+  jackson.mapper.sort-properties-alphabetically: false  # type, title, status, …
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${FAIRGROUND_DB:fairground}
+    username: fairground
+    password: fairground
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: none
+bank.url: ${BANK_URL:http://localhost:9090}

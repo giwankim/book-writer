@@ -1,0 +1,30 @@
+=== PayoutRow: all of these compile and run
+paid, but the bank has no record
+  PAID, closedAt=2026-12-15T10:00:00Z, bankReference=null, reason=null
+still in review, and already closed
+  IN_REVIEW, closedAt=2026-12-15T10:00:00Z, bankReference=null, reason=null
+rejected without a reason, and sent
+  REJECTED, closedAt=2026-12-15T10:00:00Z, bankReference=BNK-000001, reason=null
+
+=== the sealed Payout: paid, without a reference
+PaidWithoutReference.java:7: error: constructor Paid in record Paid cannot be applied to given types;
+    return new Payout.Paid(details, now, now);
+           ^
+  required: PayoutDetails,Instant,String,Instant
+  found:    PayoutDetails,Instant,Instant
+  reason: actual and formal argument lists differ in length
+1 error
+[did not compile]
+
+=== the sealed Payout: in review, with a closing time
+ReviewAlreadyClosed.java:7: error: constructor InReview in record InReview cannot be applied to given types;
+    return new Payout.InReview(details, now);
+           ^
+  required: PayoutDetails
+  found:    PayoutDetails,Instant
+  reason: actual and formal argument lists differ in length
+1 error
+[did not compile]
+
+=== the sealed Payout: paid, with a null reference
+[compiled]

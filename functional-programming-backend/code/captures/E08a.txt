@@ -1,0 +1,24 @@
+=== Kotlin (core-kotlin)
+Money.parse
+  "480.00"     48000 cents
+  "480"        48000 cents
+  "480.5"      48050 cents
+  "0480.00"    48000 cents
+  "0"          0 cents
+  "480.005"    not-a-decimal
+  "4.8.0"      not-a-decimal
+  "-1.00"      not-a-decimal
+  "1e3"        not-a-decimal
+  "1,000.00"   not-a-decimal
+  "$480"       not-a-decimal
+  " 480.00"    not-a-decimal
+  ""           not-a-decimal
+Memo.parse
+  18 characters  ok
+  35 characters  ok
+  36 characters  too-long
+  one space      blank
+  empty          blank
+
+=== Java (core-java)
+line for line the same

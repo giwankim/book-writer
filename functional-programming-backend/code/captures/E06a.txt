@@ -1,0 +1,6 @@
+S-1001   480.00  Err MonthlyLimitExceeded(5000.00, 4700.00, 480.00)
+S-1002   480.00  Ok  Approved fee=4.80 net=475.20
+S-1003   480.00  Err SellerSuspended(S-1003)
+S-1004   480.00  Err InsufficientBalance(60.00, 480.00)
+S-1002  2500.00  Ok  InReview fee=20.00 net=2480.00
+S-1002     5.00  Err BelowMinimum(10.00, 5.00)

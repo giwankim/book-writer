@@ -1,0 +1,34 @@
+== The bank is down four times
+202 application/json
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"APPROVED","amount":"480.00","fee":"4.80","net":"475.20"}
+
+What the bank saw
++0 ms  down  key …0480
++165 ms  down  key …0480
++422 ms  down  key …0480
++885 ms  down  key …0480
+
+What the app logged
+00000000-0000-4000-8000-000000000480 stays approved: HTTP 503
+
+What the app stored
+  status  |      approved_at       | closed_at | bank_reference 
+----------+------------------------+-----------+----------------
+ APPROVED | 2026-12-15 10:00:00+00 |           | 
+(1 row)
+
+== Another instance starts. Its clock says 10:02:00
+What the bank saw
+(later)  down  key …0480
+(later)  down  key …0480
+(later)  down  key …0480
+(later)  down  key …0480
+(later)  ok  key …0480
+
+What the app stored
+ status |      approved_at       |       closed_at        | bank_reference 
+--------+------------------------+------------------------+----------------
+ PAID   | 2026-12-15 10:00:00+00 | 2026-12-15 10:02:00+00 | BNK-000001
+(1 row)
+
+Bank totals: {"attempts":5,"transfers":1,"openSessions":0,"maxOpenSessions":1}

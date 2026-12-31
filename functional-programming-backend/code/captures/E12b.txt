@@ -1,0 +1,21 @@
+S-1001 before: used 4700.00 of 5000.00, balance 1240.00
+
+== Two payouts of 300.00 at once, no lock
+created   Paid
+created   Paid
+used 5300.00 of 5000.00, balance 940.00
+
+== Two payouts of 300.00 at once, select ... for update
+created   Paid
+refused   MonthlyLimitExceeded(limit=5000.00, used=5000.00, requested=300.00)
+used 5000.00 of 5000.00, balance 940.00
+
+== The same payoutId twice at once, no lock
+created   Paid
+exception DuplicateKeyException
+used 5000.00 of 5000.00, balance 940.00
+
+== The same payoutId twice at once, select ... for update
+created   Paid
+found     Approved
+used 5000.00 of 5000.00, balance 940.00

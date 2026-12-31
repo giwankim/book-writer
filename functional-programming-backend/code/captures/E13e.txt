@@ -1,0 +1,13 @@
+
+== Six payouts approved 2 minutes ago, one approved 30 seconds ago
+APPROVED 7
+
+== resendStuck()
+settled  6
+PAID     6
+APPROVED 1
+bank     {"attempts":6,"transfers":6,"openSessions":0,"maxOpenSessions":3}
+
+== resendStuck() again
+settled  0
+bank     {"attempts":6,"transfers":6,"openSessions":0,"maxOpenSessions":3}

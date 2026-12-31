@@ -1,0 +1,7 @@
+--- chained with bind
+FieldError(field=payoutId, code=not-a-uuid)
+
+--- combined with zipOrAccumulate (parseRequest)
+FieldError(field=payoutId, code=not-a-uuid)
+FieldError(field=amount, code=not-a-decimal)
+FieldError(field=memo, code=blank)

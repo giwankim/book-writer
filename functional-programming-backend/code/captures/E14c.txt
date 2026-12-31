@@ -1,0 +1,21 @@
+=== version 1: a function inside a function
+100 steps
+  added to the end:    Either.Right(100)
+  each names the next: Either.Right(100)
+1,000 steps
+  added to the end:    Either.Right(1000)
+  each names the next: Either.Right(1000)
+100,000 steps
+  added to the end:    StackOverflowError
+  each names the next: StackOverflowError
+
+=== version 2: steps as data, and a loop
+100 steps
+  added to the end:    Either.Right(100)
+  each names the next: Either.Right(100)
+1,000 steps
+  added to the end:    Either.Right(1000)
+  each names the next: Either.Right(1000)
+100,000 steps
+  added to the end:    Either.Right(100000)
+  each names the next: Either.Right(100000)

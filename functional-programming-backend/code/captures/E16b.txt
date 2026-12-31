@@ -1,0 +1,16 @@
+== interrupt requestPayout while the bank is thinking
+in flight   {"attempts":1,"transfers":1,"openSessions":1,"maxOpenSessions":1}
+interrupted: true, in 6 ms
+afterwards  {"attempts":1,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+payout      APPROVED -
+== five more sends, each interrupted; the bank allows four sessions
+interrupted: true, in 1 ms
+interrupted: true, in 1 ms
+interrupted: true, in 1 ms
+interrupted: true, in 1 ms
+interrupted: true, in 1 ms
+afterwards  {"attempts":6,"transfers":6,"openSessions":0,"maxOpenSessions":1}
+== two minutes later
+resendStuck closed 1
+payout      PAID BNK-000001
+bank        {"attempts":7,"transfers":6,"openSessions":0,"maxOpenSessions":1}

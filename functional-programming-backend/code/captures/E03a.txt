@@ -1,0 +1,11 @@
+=== Java
+at first                 leaky [480.00]                batch [480.00]
+source.add(…)            leaky [480.00, 50.00]         batch [480.00]
+leaky.amounts().add(…)   leaky [480.00, 50.00, 50.00]  batch [480.00]
+batch.amounts().add(…)   UnsupportedOperationException
+batch.withAmount(…)      new batch [480.00, 50.00], old batch [480.00]
+
+=== Kotlin
+source.add            [480.00, 50.00]
+as MutableList, add   [480.00, 50.00, 50.00]
+List.copyOf, add      UnsupportedOperationException

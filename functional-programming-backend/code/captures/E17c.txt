@@ -1,0 +1,27 @@
+== errors: "first" (the default)
+[{"path":["payoutId"],"message":"not-a-uuid"}]
+
+== errors: "all"
+[{"path":["payoutId"],"message":"not-a-uuid"},{"path":["amount"],"message":"not-a-decimal"},{"path":["memo"],"message":"blank"}]
+
+== parseRequest, with our field codes
+good                {"payoutId":"00000000-0000-4000-8000-000000000480","amount":48000,"memo":"December kiln fund","sellerId":"S-1002"}
+three bad fields    payoutId: not-a-uuid, amount: not-a-decimal, memo: blank
+nothing at all      payoutId: not-a-uuid, amount: not-a-decimal, memo: blank
+amount is a number  amount: not-a-decimal
+no cents            {"payoutId":"00000000-0000-4000-8000-000000000480","amount":48000,"memo":"December kiln fund","sellerId":"S-1002"}
+negative            amount: not-a-decimal
+exponent            amount: not-a-decimal
+36 characters       memo: too-long
+
+== the same schema, backwards
+{
+  payoutId: '00000000-0000-4000-8000-000000000480',
+  amount: 48000,
+  memo: 'December kiln fund'
+}
+{
+  payoutId: '00000000-0000-4000-8000-000000000480',
+  amount: '480.00',
+  memo: 'December kiln fund'
+}

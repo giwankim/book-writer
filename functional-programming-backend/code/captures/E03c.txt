@@ -1,0 +1,16 @@
+# VM version: JDK 25.0.5.1, OpenJDK 64-Bit Server VM, 25.0.5.1+5-LTS
+# 2 forks, 4 warmups and 5 measurements of 0.5 s each; average time
+
+benchmark                  size          us/op   error (+-)         bytes/op
+addToArrayList              100          0.603        0.004             3800
+addToArrayList            10000         29.745        0.284           408968
+addToPersistentBuilder      100          0.318        0.007             3264
+addToPersistentBuilder    10000         43.318        0.284           289353
+addToPersistentList         100          0.895        0.007            18000
+addToPersistentList       10000        102.449        0.568          2082961
+copyEveryTime               100          2.543        0.015            48384
+copyEveryTime             10000      16582.436      173.689        400840212
+sumArrayList                100          0.045        0.001                0
+sumArrayList              10000          5.022        0.099                0
+sumPersistentList           100          0.347        0.004               56
+sumPersistentList         10000         24.209        1.174               64

@@ -1,0 +1,7 @@
+a good one         Transfer[cents=48000, memo=December kiln fund]
+new                IllegalArgumentException: negative amount: -1
+withCents          IllegalArgumentException: negative amount: -1
+reflection         IllegalArgumentException: negative amount: -1
+field reflection   IllegalAccessException: Can not set final long field fairground.labs.ch08.RecordConstructor$Transfer.cents to (long)-1
+deserialization    InvalidObjectException: negative amount: -1
+still              Transfer[cents=48000, memo=December kiln fund]

@@ -1,0 +1,16 @@
+{
+  "title": "Functional Programming for Backend Engineers",
+  "subtitle": "Domain Models, Typed Errors, and Effect Systems for Java and Kotlin Developers",
+  "author": "Toby-AI",
+  "language": "en",
+  "pub_date": "2026-12-31",
+  "identifier": "urn:uuid:448e1f36-5254-44b6-95bc-e9666abc19e7",
+  "description": "A payout service refuses a request and takes the seller's money anyway. The code that did it had just been improved with a functional idea. This book starts from that bug and works through functional programming for people who build backends in Java and Kotlin: pure functions, immutable data, sealed types, errors as values, and a domain model that can be tested without mocks. It then puts those ideas back into a real service, with Spring, a Postgres transaction, and a bank that doesn't always answer, and compares four implementations of it: Spring and JPA, Kotlin with Arrow, Scala with ZIO, and TypeScript with Effect. It closes with an account of what each approach costs and which parts are worth adopting.",
+  "cover_image": "cover.png",
+  "cover_alt": "Dark teal book cover titled \"Functional Programming for Backend Engineers\", with a solid amber circle inside a ring that is a dashed outline on the left and solid pale green on the right.",
+  "version": "1.0.0",
+  "license": "",
+  "genre": "tech-book",
+  "delegation_mode": "production",
+  "harness_version": "2.3.0"
+}

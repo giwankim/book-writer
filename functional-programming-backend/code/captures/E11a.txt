@@ -1,0 +1,14 @@
+== The rules, tested through decide
+SUCCESS  a payout over the monthly limit is refused
+SUCCESS  an ordinary payout is approved, with its fee
+SUCCESS  a large payout waits for review
+
+== The same three rules, tested through RequestPayout with hand-written fakes
+SUCCESS  a payout over the monthly limit is refused
+SUCCESS  an ordinary payout is approved, with its fee
+SUCCESS  a large payout waits for review
+
+== What each needed (lines without imports and blank lines)
+DecideTest.kt             17 lines, fakes: none
+RequestPayoutTest.kt      38 lines, fakes: store, bank, transaction manager
+Fakes.kt                  39 lines

@@ -1,0 +1,21 @@
+--- commands in, events out
+Request      on nothing   -> [Requested]
+Approve      on InReview  -> [Approved]
+NoteSilence  on Approved  -> [BankSilent]
+Settle       on Approved  -> [Paid]
+
+--- fold the 4 events
+Requested   2026-12-15T10:00:00Z  InReview
+Approved    2026-12-15T10:10:00Z  Approved
+BankSilent  2026-12-15T10:10:10Z  Approved
+Paid        2026-12-15T10:11:10Z  Paid
+Paid(details=PayoutDetails(id=00000000-0000-4000-8000-000000002500, sellerId=S-1002, amount=2500.00, fee=20.00, memo=December kiln fund, requestedAt=2026-12-15T10:00:00Z), approvedAt=2026-12-15T10:10:00Z, bankReference=BNK-000001, closedAt=2026-12-15T10:11:10Z)
+
+--- the same payout through approve and settle
+same value
+
+--- a command that comes too late
+refused: NotNow
+
+--- below the review threshold, one command makes two events
+Either.Right([Requested, Approved])

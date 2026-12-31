@@ -1,0 +1,40 @@
+=== Java
+no terminal operation
+  (nothing yet)
+toList()
+  large? 100.00
+  large? 480.00
+  fee of 480.00
+  large? 2500.00
+  fee of 2500.00
+  [4.80, 20.00]
+toList() again
+  stream has already been operated upon or closed
+findFirst() on a new stream
+  large? 100.00
+  large? 480.00
+  fee of 480.00
+  4.80
+
+=== Kotlin
+List: filter, map, first()
+  large? 100.00
+  large? 480.00
+  large? 2500.00
+  fee of 480.00
+  fee of 2500.00
+  4.80
+Sequence: filter, map
+  (nothing yet)
+first()
+  large? 100.00
+  large? 480.00
+  fee of 480.00
+  4.80
+toList() on the same sequence
+  large? 100.00
+  large? 480.00
+  fee of 480.00
+  large? 2500.00
+  fee of 2500.00
+  [4.80, 20.00]

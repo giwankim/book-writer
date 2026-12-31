@@ -1,0 +1,45 @@
+[versions]
+kotlin = "2.5.0"
+coroutines = "1.11.0"
+collections-immutable = "0.5.2"
+arrow = "2.4.0"
+vavr = "1.1.0"
+kotest = "6.3.0"
+junit = "6.1.3"
+spring-boot = "4.2.1"
+postgresql = "42.7.15"
+scala = "3.9.0"
+zio = "2.1.28"
+zio-http = "3.12.1"
+zio-json = "1.1.3"
+jmh = "1.37"
+jmh-plugin = "0.7.4"
+
+[libraries]
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "coroutines" }
+collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "collections-immutable" }
+arrow-core = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
+arrow-fx-coroutines = { module = "io.arrow-kt:arrow-fx-coroutines", version.ref = "arrow" }
+arrow-resilience = { module = "io.arrow-kt:arrow-resilience", version.ref = "arrow" }
+vavr = { module = "io.vavr:vavr", version.ref = "vavr" }
+kotest-runner = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
+kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
+kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+scala3-library = { module = "org.scala-lang:scala3-library_3", version.ref = "scala" }
+zio = { module = "dev.zio:zio_3", version.ref = "zio" }
+zio-test = { module = "dev.zio:zio-test_3", version.ref = "zio" }
+zio-test-junit = { module = "dev.zio:zio-test-junit-engine_3", version.ref = "zio" }
+zio-http = { module = "dev.zio:zio-http_3", version.ref = "zio-http" }
+zio-json = { module = "dev.zio:zio-json_3", version.ref = "zio-json" }
+scala3-compiler = { module = "org.scala-lang:scala3-compiler_3", version.ref = "scala" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+jmh = { id = "me.champeau.jmh", version.ref = "jmh-plugin" }

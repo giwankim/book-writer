@@ -1,0 +1,41 @@
+== slow, ok: the first attempt runs out of time
+Paid
++0 ms  slow  key …0480
++2106 ms  ok  key …0480  (already answered)
+{"attempts":2,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+
+== down four times: no answer, so it stays Approved
+Approved
++0 ms  down  key …0200
++158 ms  down  key …0200
++416 ms  down  key …0200
++875 ms  down  key …0200
+two minutes later, resendStuck closes 1
+Paid
+{"attempts":5,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+
+== five sends, each interrupted after 300 ms
+1: stopped, session closed, in 2 ms
+2: stopped, session closed, in 2 ms
+3: stopped, session closed, in 2 ms
+4: stopped, session closed, in 1 ms
+5: stopped, session closed, in 2 ms
+{"attempts":5,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+
+== six stuck payouts, three at a time
+closed 6
+{"attempts":6,"transfers":6,"openSessions":0,"maxOpenSessions":3}
+
+== a transaction that writes and does not finish
+before        balance 7820.00, connections 1 idle of 1
+failure       balance 7820.00, connections 1 idle of 1
+defect        balance 7820.00, connections 1 idle of 1
+interruption  balance 7820.00, connections 1 idle of 1
+
+= does an interruption reach the network?
+== fetch(url)
+  the fiber has stopped
+  200 ms later the request is still open
+== fetch(url, { signal })
+  the fiber has stopped
+  the server saw the caller hang up

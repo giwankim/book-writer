@@ -1,0 +1,13 @@
+
+== Catch the duplicate key, then use the same transaction
+caught    AlreadyThere(id=00000000-0000-4000-8000-000000000480)
+exception UncategorizedSQLException
+cause     ERROR: current transaction is aborted, commands ignored until end of transaction block
+cause     ERROR: duplicate key value violates unique constraint "payouts_pkey"
+  Detail: Key (id)=(00000000-0000-4000-8000-000000000480) already exists.
+balance   8500.00 (started at 8500.00)
+
+== Write, catch the duplicate key, then just return
+caught    AlreadyThere(id=00000000-0000-4000-8000-000000000480)
+result    finished
+balance   8500.00 (started at 8500.00)

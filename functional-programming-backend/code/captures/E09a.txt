@@ -1,0 +1,34 @@
+=== the moves that exist
+from      function                  to
+-         decide(480.00)            Approved
+-         decide(2500.00)           InReview
+InReview  approve                   Approved
+InReview  reject                    Rejected
+Approved  settle(Accepted)          Paid
+Approved  settle(Declined)          Failed
+
+=== three moves that do not: Kotlin
+WrongMoves.kt:5:12: error: argument type mismatch: actual type is 'Payout.InReview', but 'Payout.Approved' was expected.
+    settle(payout, outcome, now)
+           ^^^^^^
+WrongMoves.kt:8:13: error: argument type mismatch: actual type is 'Payout.Approved', but 'Payout.InReview' was expected.
+    approve(payout, now)
+            ^^^^^^
+WrongMoves.kt:11:12: error: argument type mismatch: actual type is 'Payout.Paid', but 'Payout.Approved' was expected.
+    settle(payout, outcome, now)
+           ^^^^^^
+[did not compile]
+
+=== the same three: Java
+WrongMoves.java:8: error: incompatible types: InReview cannot be converted to Approved
+    return settle(payout, outcome, now);
+                  ^
+WrongMoves.java:11: error: incompatible types: Approved cannot be converted to InReview
+    return approve(payout, now);
+                   ^
+WrongMoves.java:14: error: incompatible types: Paid cannot be converted to Approved
+    return settle(payout, outcome, now);
+                  ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+3 errors
+[did not compile]

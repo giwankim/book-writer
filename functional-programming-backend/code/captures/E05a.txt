@@ -1,0 +1,13 @@
+=== the change to Payout
+>   record Returned(PayoutDetails details, Instant returnedAt) implements Payout {}
+
+=== no default
+MonthlyLimit.java:7: error: the switch expression does not cover all possible input values
+    return switch (payout) {
+           ^
+1 error
+[did not compile]
+
+=== with a default
+[compiled]
+a returned payout counts toward the limit: true

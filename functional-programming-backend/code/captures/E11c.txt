@@ -1,0 +1,98 @@
+
+== An ordinary payout
+POST /sellers/S-1002/payouts  …0480  480.00
+201 application/json
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"PAID","amount":"480.00","fee":"4.80","net":"475.20","bankReference":"BNK-000001"}
+
+== The same request again
+POST /sellers/S-1002/payouts  …0480  480.00
+200 application/json
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"PAID","amount":"480.00","fee":"4.80","net":"475.20","bankReference":"BNK-000001"}
+
+== The same id, another amount
+POST /sellers/S-1002/payouts  …0480  481.00
+409 application/problem+json
+{"type":"/problems/payout-id-reused","title":"Payout id reused","status":409,"payoutId":"00000000-0000-4000-8000-000000000480"}
+
+== A large payout
+POST /sellers/S-1002/payouts  …2500  2500.00
+202 application/json
+{"payoutId":"00000000-0000-4000-8000-000000002500","sellerId":"S-1002","status":"IN_REVIEW","amount":"2500.00","fee":"20.00","net":"2480.00"}
+
+== No such seller
+POST /sellers/S-9999/payouts  …0490  480.00
+404 application/problem+json
+{"type":"/problems/seller-not-found","title":"Seller not found","status":404,"sellerId":"S-9999"}
+
+== Suspended
+POST /sellers/S-1003/payouts  …0490  480.00
+409 application/problem+json
+{"type":"/problems/seller-suspended","title":"Seller suspended","status":409,"sellerId":"S-1003"}
+
+== Below the minimum
+POST /sellers/S-1002/payouts  …0490  5.00
+422 application/problem+json
+{"type":"/problems/below-minimum","title":"Below minimum","status":422,"minimum":"10.00","requested":"5.00"}
+
+== Not enough balance
+POST /sellers/S-1004/payouts  …0490  480.00
+409 application/problem+json
+{"type":"/problems/insufficient-balance","title":"Insufficient balance","status":409,"available":"60.00","requested":"480.00"}
+
+== Over the monthly limit
+POST /sellers/S-1001/payouts  …0490  480.00
+409 application/problem+json
+{"type":"/problems/monthly-limit-exceeded","title":"Monthly limit exceeded","status":409,"limit":"5000.00","used":"4700.00","requested":"480.00"}
+
+== Two bad fields at once
+POST /sellers/S-1002/payouts  …0490  4.8.0
+400 application/problem+json
+{"type":"/problems/invalid-request","title":"Invalid request","status":400,"errors":[{"field":"amount","code":"not-a-decimal"},{"field":"memo","code":"blank"}]}
+
+== The bank declines
+POST /sellers/S-1002/payouts  …0500  500.00
+201 application/json
+{"payoutId":"00000000-0000-4000-8000-000000000500","sellerId":"S-1002","status":"FAILED","amount":"500.00","fee":"5.00","net":"495.00"}
+
+== Approve the large payout
+POST /payouts/…2500/review  {"approve": true}
+200 application/json
+{"payoutId":"00000000-0000-4000-8000-000000002500","sellerId":"S-1002","status":"PAID","amount":"2500.00","fee":"20.00","net":"2480.00","bankReference":"BNK-000002"}
+
+== Approve it again
+POST /payouts/…2500/review  {"approve": true}
+409 application/problem+json
+{"type":"/problems/not-in-review","title":"Not in review","status":409,"payoutId":"00000000-0000-4000-8000-000000002500","payoutStatus":"PAID"}
+
+== Another large payout
+POST /sellers/S-1002/payouts  …2600  2600.00
+202 application/json
+{"payoutId":"00000000-0000-4000-8000-000000002600","sellerId":"S-1002","status":"IN_REVIEW","amount":"2600.00","fee":"20.00","net":"2580.00"}
+
+== Reject it without a reason
+POST /payouts/…2600/review  {"approve": false}
+400 application/problem+json
+{"type":"/problems/invalid-request","title":"Invalid request","status":400,"errors":[{"field":"reason","code":"blank"}]}
+
+== Reject it
+POST /payouts/…2600/review  {"approve": false, "reason": "no invoice"}
+200 application/json
+{"payoutId":"00000000-0000-4000-8000-000000002600","sellerId":"S-1002","status":"REJECTED","amount":"2600.00","fee":"20.00","net":"2580.00"}
+
+== What is in the tables (S-1002 started at 8500.00)
+  id  |  status  | amount_cents | bank_reference |     reason     
+------+----------+--------------+----------------+----------------
+ 0480 | PAID     |        48000 | BNK-000001     | 
+ 0500 | FAILED   |        50000 |                | ACCOUNT_CLOSED
+ 2500 | PAID     |       250000 | BNK-000002     | 
+ 2600 | REJECTED |       260000 |                | no invoice
+(4 rows)
+
+   id   | available_cents 
+--------+-----------------
+ S-1001 |          124000
+ S-1002 |          552000
+ S-1003 |           30000
+ S-1004 |            6000
+(4 rows)
+

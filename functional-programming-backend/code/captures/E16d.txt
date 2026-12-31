@@ -1,0 +1,8 @@
++ patience
+  + a silent bank gets two seconds per attempt
+  + a bank that is down gets four attempts, 100, 200 and 400 ms apart
+  + a refusal by the bank is an answer, so there is one attempt
+3 tests passed. 0 tests failed. 0 tests ignored.
+
+Executed in 165 ms
+

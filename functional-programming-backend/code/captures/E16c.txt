@@ -1,0 +1,8 @@
+a three-second call, a two-second limit
+  no limit                    back after 3.01 s with Some(finished)
+  attemptBlocking             back after 3.02 s with None
+  attemptBlocking.disconnect  back after 2.01 s with None
+  attemptBlockingInterrupt    back after 2.01 s with None
+the same limit around a three-second JDBC query
+  attemptBlocking             back after 3.18 s with None
+  attemptBlockingInterrupt    back after 3.02 s with None

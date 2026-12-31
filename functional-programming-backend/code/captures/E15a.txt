@@ -1,0 +1,10 @@
+Future
+  hello from the Future
+  built it, and it has already run
+  waited for it again
+ZIO
+  built it, and nothing has happened
+  hello from ZIO
+  ran it
+  hello from ZIO
+  ran the same value again

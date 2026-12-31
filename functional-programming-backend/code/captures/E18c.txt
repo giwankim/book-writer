@@ -1,0 +1,8 @@
+1,000 blocking calls, 200 ms each, JDK 25.0.5.1
+warm-up                    1,000 answers in 383 ms
+200 platform threads       1,000 answers in 1,127 ms
+a virtual thread per call  1,000 answers in 294 ms
+200 platform threads       1,000 answers in 1,077 ms
+a virtual thread per call  1,000 answers in 278 ms
+200 platform threads       1,000 answers in 1,092 ms
+a virtual thread per call  1,000 answers in 296 ms

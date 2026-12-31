@@ -1,0 +1,16 @@
+
+== Cancel four transfers in flight; close() is the last line
+in flight        {"attempts":4,"transfers":4,"openSessions":4,"maxOpenSessions":4}
+cancelled        {"attempts":4,"transfers":4,"openSessions":4,"maxOpenSessions":4}
+took under 1 s:  true
+fifth payout     Either.Left(BankUnavailable(reason=HTTP 429))
+
+== Cancel four transfers in flight; resourceScope
+in flight        {"attempts":4,"transfers":4,"openSessions":4,"maxOpenSessions":4}
+cancelled        {"attempts":4,"transfers":4,"openSessions":0,"maxOpenSessions":4}
+took under 1 s:  true
+fifth payout     Either.Right(Accepted(reference=BNK-000005))
+
+== Does cancelling hang up? Seen from the server, over 1 s
+BankApi          connection closed
+sendAsync.await  connection still open

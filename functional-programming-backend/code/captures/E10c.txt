@@ -1,0 +1,8 @@
+=== text on the wire and back (core-kotlin)
+SUCCESS  money survives being printed and parsed
+SUCCESS  a request survives being sent and parsed
+
+=== state to row to state (the mapper of app-kotlin)
+[compiled]
+1,000 payouts came back from their rows unchanged
+{APPROVED=203, FAILED=199, IN_REVIEW=193, PAID=201, REJECTED=204}

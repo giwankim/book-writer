@@ -1,0 +1,11 @@
+feeFor(x) + feeFor(x)
+  = 9.60
+fee + fee, where fee = feeFor(x)
+  = 9.60
+loggedFeeFor(x) + loggedFeeFor(x)
+  log: the fee for 480.00 is 4.80
+  log: the fee for 480.00 is 4.80
+  = 9.60
+fee + fee, where fee = loggedFeeFor(x)
+  log: the fee for 480.00 is 4.80
+  = 9.60

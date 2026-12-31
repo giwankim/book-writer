@@ -1,0 +1,11 @@
+=== S-1001 starts at 1240.00; each @Transactional method reserves 480.00, then
+the method                              balance
+returns a value                          760.00  COMMITTED
+throws an unchecked exception           1240.00  rolled back
+throws a checked exception               760.00  COMMITTED
+returns Vavr Either.left                 760.00  COMMITTED
+returns Vavr Try.failure, unchecked     1240.00  rolled back
+returns Vavr Try.failure, checked        760.00  COMMITTED
+returns Arrow Either.Left                760.00  COMMITTED
+returns kotlin.Result.failure            760.00  COMMITTED
+returns a failed CompletableFuture      1240.00  rolled back

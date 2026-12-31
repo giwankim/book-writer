@@ -1,0 +1,10 @@
+import { Context, Effect } from "effect"
+
+export class Bank extends Context.Tag("Bank")<Bank, {
+  send: (cents: number) => Effect.Effect<string, Error>
+}>() {}
+
+export const program = Effect.gen(function*() {
+  const fiber = yield* Effect.fork((yield* Bank).send(47_520))
+  return yield* fiber
+}).pipe(Effect.catchAll(() => Effect.succeed("no answer")))

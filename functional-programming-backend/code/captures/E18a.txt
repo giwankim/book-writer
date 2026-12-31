@@ -1,0 +1,8 @@
+Lines of code, without blank lines, comments, imports and package lines
+                 rules  workflow  database      bank      http    wiring     total
+app-oop            172       117        21        77       110        17       514
+app-kotlin         156       105       204       105       110        19       699
+app-zio            181       118       169        68        82        22       640
+app-effect         188        96       207        88       176        27       782
+app-kotlin is counted without ReviewPayout.kt, which only that app has.
+app-effect's server.ts also holds the wiring that starts the timer.

@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+       "name" : "test_case_-1784829090/patience/a silent bank gets two seconds per attempt",
+       "status" : "Success",
+       "durationMillis" : "111",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_-1784829090",
+       "labels" : ["patience", "a silent bank gets two seconds per attempt"]
+    },
+    {
+       "name" : "test_case_-1784829090/patience/a refusal by the bank is an answer, so there is one attempt",
+       "status" : "Success",
+       "durationMillis" : "111",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_-1784829090",
+       "labels" : ["patience", "a refusal by the bank is an answer, so there is one attempt"]
+    },
+    {
+       "name" : "test_case_-1784829090/patience/a bank that is down gets four attempts, 100, 200 and 400 ms apart",
+       "status" : "Success",
+       "durationMillis" : "111",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_-1784829090",
+       "labels" : ["patience", "a bank that is down gets four attempts, 100, 200 and 400 ms apart"]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+== decide, lifted with ZIO.fromEither
+Tomas,   $480.00      Success 475.20
+Candles, $480.00      Fail    InsufficientBalance(60.00,480.00)
+== catchSome handles one refusal
+Candles, $480.00      Success only 60.00 available
+Tomas,   $5.00        Fail    BelowMinimum(10.00,5.00)
+== catchAll handles all of them
+Tomas,   $5.00        Success refused: BelowMinimum(10.00,5.00)
+== a defect goes past catchAll
+$60 - $480            Die     java.lang.IllegalArgumentException: negative money: -42000
+same, catchAllDefect  Success negative money: -42000
+
+== compiling ClaimsTooMuch.scala
+
+// The type claims that nothing is needed. requestPayout says otherwise.
+def start(request: PayoutRequest): IO[PayoutRefused, Payout] =
+  requestPayout(request)
+
+-- [E007] Type Mismatch Error: app-zio/src/broken/ClaimsTooMuch.scala:9:15 -----
+9 |  requestPayout(request)
+  |  ^^^^^^^^^^^^^^^^^^^^^^
+  |Found:    zio.ZIO[fairground.zio².PayoutStore & fairground.zio².BankClient,
+  |  fairground.zio².domain.PayoutRefused, fairground.zio².domain.Payout]
+  |Required: zio.IO[fairground.zio².domain.PayoutRefused, fairground.zio².domain.Payout]
+  |
+  |where:    zio  is a package in the empty package
+  |          zio² is a package in package fairground
+  |
+  |
+  |The following import might fix the problem:
+  |
+  |  import fairground.zio.Main.validateEnv
+  |
+  |
+  | longer explanation available when compiling with `-explain`
+1 error found
+
+== compiling ForgotTheBank.scala
+
+// requestPayout needs a store and a bank. Only the store is provided.
+def start(request: PayoutRequest): IO[PayoutRefused, Payout] =
+  requestPayout(request).provide(
+    JdbcPayoutStore.layer,
+    JdbcPayoutStore.dataSource("fairground")
+  )
+
+-- Error: app-zio/src/broken/ForgotTheBank.scala:9:32 --------------------------
+ 9 |  requestPayout(request).provide(
+   |  ^
+   |
+   |
+   |  ──── ZLAYER ERROR ────────────────────────────────────────────────────
+   |
+   |   Please provide a layer for the following type:
+   |
+   |     1. fairground.zio.BankClient
+   |
+   |  ──────────────────────────────────────────────────────────────────────
+   |
+   |
+10 |    JdbcPayoutStore.layer,
+11 |    JdbcPayoutStore.dataSource("fairground")
+12 |  )
+1 error found
+
+== compiling CannotFail.scala
+
+// UIO cannot fail, so there is nothing for catchAll to catch.
+val greeting: UIO[String] = ZIO.succeed("hello")
+val careful = greeting.catchAll(_ => ZIO.succeed("oops"))
+
+-- [E172] Type Error: app-zio/src/broken/CannotFail.scala:7:57 -----------------
+7 |val careful = greeting.catchAll(_ => ZIO.succeed("oops"))
+  |                                                         ^
+  |This error handling operation assumes your effect can fail. However, your effect has Nothing for the error type, which means it cannot fail, so there is no need to handle the failure. To find out which method you can use instead of this operation, please see the reference chart at: https://zio.dev/can_fail.
+  |I found:
+  |
+  |    zio.CanFail.canFail[E](/* missing */summon[scala.util.NotGiven[E =:= Nothing]])
+  |
+  |But no implicit values were found that match type scala.util.NotGiven[E =:= Nothing].
+1 error found

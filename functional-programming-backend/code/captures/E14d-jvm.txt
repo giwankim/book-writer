@@ -1,0 +1,52 @@
+=== pure functions, Java
+Exception in thread "main" java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.core.Money.<init>(Money.java:11)
+	at fairground.core.Money.minus(Money.java:23)
+	at fairground.core.Seller.reserve(Seller.java:5)
+	at fairground.labs.ch14.PureTrace.reserveBalance(PureTrace.java:14)
+	at fairground.labs.ch14.PureTrace.openPayout(PureTrace.java:11)
+	at fairground.labs.ch14.PureTrace.requestPayout(PureTrace.java:8)
+	at fairground.labs.ch14.PureTrace.main(PureTrace.java:20)
+lines: 8
+lines in fairground.*: 7
+of those, Plan's own machinery: 0
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+
+=== pure functions, Kotlin
+Exception in thread "main" java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.domain.Money$Companion.ofCents-ywGtlCM(Values.kt:38)
+	at fairground.domain.Money.minus-e78SDjs(Values.kt:30)
+	at fairground.domain.Seller.reserve-g_434Ag(Seller.kt:17)
+	at fairground.labs.ch14.PureTraceKt.reserveBalance-Z-DpOtw(PureTrace.kt:11)
+	at fairground.labs.ch14.PureTraceKt.openPayout-Z-DpOtw(PureTrace.kt:8)
+	at fairground.labs.ch14.PureTraceKt.requestPayout-Z-DpOtw(PureTrace.kt:6)
+	at fairground.labs.ch14.PureTraceKt.main(PureTrace.kt:14)
+	at fairground.labs.ch14.PureTraceKt.main(PureTrace.kt)
+lines: 9
+lines in fairground.*: 8
+of those, Plan's own machinery: 0
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+
+=== Plan, version 2
+Exception in thread "main" java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.domain.Money$Companion.ofCents-ywGtlCM(Values.kt:38)
+	at fairground.domain.Money.minus-e78SDjs(Values.kt:30)
+	at fairground.domain.Seller.reserve-g_434Ag(Seller.kt:17)
+	at fairground.plan.trace.PlanTraceKt.reserveBalance_Z_DpOtw$lambda$0(PlanTrace.kt:19)
+	at fairground.plan.v2.Plan$Companion.sync$lambda$0(Plan.kt:20)
+	at fairground.plan.v2.InterpreterKt.interpret(Interpreter.kt:22)
+	at fairground.plan.v2.Plan.run(Plan.kt:9)
+	at fairground.plan.v2.FlatMap.run(Plan.kt:33)
+	at fairground.plan.trace.PlanTraceKt.main(PlanTrace.kt:23)
+	at fairground.plan.trace.PlanTraceKt.main(PlanTrace.kt)
+lines: 11
+lines in fairground.*: 10
+of those, Plan's own machinery: 4
+  requestPayout   missing
+  openPayout      missing
+  reserveBalance  named
+

@@ -1,0 +1,10 @@
+One decision, wrapped three ways (average time; Apple M2 Pro, JDK 25)
+                                                ns/op      error       B/op
+accepted_exceptions                               9.0       ±0.2         88
+accepted_result                                  10.2       ±0.2        104
+accepted_zio                                     89.6       ±1.6        816
+one_row_from_postgres                       159,688.9   ±2,994.3        538
+refused_exceptions                              626.7      ±12.4        728
+refused_exceptions_100_frames_deeper          6,883.2     ±139.8      2,792
+refused_result                                    2.4       ±0.0         40
+refused_zio                                     112.6       ±1.5        860

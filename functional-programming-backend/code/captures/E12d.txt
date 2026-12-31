@@ -1,0 +1,30 @@
+
+== @Transactional fun, an exception after the write
+in the body: transaction active = true
+threw java.lang.IllegalStateException: after the write
+balance 8500.00 (started at 8500.00)
+
+== @Transactional suspend fun, the same exception, with kotlinx-coroutines-reactor
+in the body: transaction active = false
+after delay: transaction active = false
+threw java.lang.IllegalStateException: after the write
+balance 0.00 (started at 8500.00)
+
+== @Transactional suspend fun, the same exception, without it
+in the body: transaction active = true
+after delay: transaction active = false
+threw java.lang.IllegalStateException: after the write
+balance 0.00 (started at 8500.00)
+
+== Calling the bank inside tx.either
+import fairground.app.BankClient
+import fairground.app.Tx
+import fairground.domain.Payout
+
+suspend fun send(tx: Tx, bank: BankClient, payout: Payout.Approved) =
+    tx.either { bank.send(payout) }
+
+BankInTransaction.kt:6:22: error: suspension functions can only be called within coroutine body.
+    tx.either { bank.send(payout) }
+                     ^^^^
+[did not compile]

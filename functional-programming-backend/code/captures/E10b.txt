@@ -1,0 +1,45 @@
+=== settleV0, which never asks whether the payout is already closed
+Property test failed for inputs
+
+0) [Reject(n=5), Request(amount=4165.16), BankAccepts(n=1), Approve(n=0), BankDeclines(n=4), Reject(n=0), Approve(n=0), Approve(n=0), BankDeclines(n=4), BankDeclines(n=5), Approve(n=1), BankAccepts(n=5), Reject(n=1), Approve(n=5), BankDeclines(n=2), BankDeclines(n=0), BankDeclines(n=1), Reject(n=5), BankAccepts(n=0), BankDeclines(n=1), ...and 4 more (set 'kotest.assertions.collection.print.size' to see more / less items)]
+
+Caused by org.opentest4j.AssertionFailedError: expected:<8500.00> but was:<12665.16> at
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invokeSuspend(BalanceV0Test.kt:19)
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invoke(BalanceV0Test.kt)
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invoke(BalanceV0Test.kt)
+	io.kotest.property.internal.ProptestKt$proptest$3$1.invokeSuspend(proptest.kt:47)
+
+
+Property failed after 5 attempts
+
+	Arg 0: [Request(amount=4165.16), BankAccepts(n=1), Approve(n=0), BankDeclines(n=4), Reject(n=0), Approve(n=0), Approve(n=0), BankDeclines(n=4), BankDeclines(n=5), Approve(n=1), BankAccepts(n=5), Reject(n=1), Approve(n=5), BankDeclines(n=2), BankDeclines(n=0), BankDeclines(n=1), Reject(n=5), BankAccepts(n=0)] (shrunk from [Reject(n=5), Request(amount=4165.16), BankAccepts(n=1), Approve(n=0), BankDeclines(n=4), Reject(n=0), Approve(n=0), Approve(n=0), BankDeclines(n=4), BankDeclines(n=5), Approve(n=1), BankAccepts(n=5), Reject(n=1), Approve(n=5), BankDeclines(n=2), BankDeclines(n=0), BankDeclines(n=1), Reject(n=5), BankAccepts(n=0), BankDeclines(n=1), ...and 4 more (set 'kotest.assertions.collection.print.size' to see more / less items)])
+
+Repeat this test by using seed 480
+Shrink paths: [[1, 1, 1, 1, 1, 3]]
+
+Caused by AssertionFailedError: expected:<8500.00> but was:<12665.16>
+SUCCESS  settleV0, shrunk by Kotest's list shrinker
+Property test failed for inputs
+
+0) [Reject(n=5), Request(amount=4165.16), BankAccepts(n=1), Approve(n=0), BankDeclines(n=4), Reject(n=0), Approve(n=0), Approve(n=0), BankDeclines(n=4), BankDeclines(n=5), Approve(n=1), BankAccepts(n=5), Reject(n=1), Approve(n=5), BankDeclines(n=2), BankDeclines(n=0), BankDeclines(n=1), Reject(n=5), BankAccepts(n=0), BankDeclines(n=1), ...and 4 more (set 'kotest.assertions.collection.print.size' to see more / less items)]
+
+Caused by org.opentest4j.AssertionFailedError: expected:<8500.00> but was:<12665.16> at
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invokeSuspend(BalanceV0Test.kt:19)
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invoke(BalanceV0Test.kt)
+	fairground.domain.BalanceV0Test$1$check$failure$1$1.invoke(BalanceV0Test.kt)
+	io.kotest.property.internal.ProptestKt$proptest$3$1.invokeSuspend(proptest.kt:47)
+
+
+Property failed after 5 attempts
+
+	Arg 0: [Request(amount=10.00), BankDeclines(n=0), BankAccepts(n=0)] (shrunk from [Reject(n=5), Request(amount=4165.16), BankAccepts(n=1), Approve(n=0), BankDeclines(n=4), Reject(n=0), Approve(n=0), Approve(n=0), BankDeclines(n=4), BankDeclines(n=5), Approve(n=1), BankAccepts(n=5), Reject(n=1), Approve(n=5), BankDeclines(n=2), BankDeclines(n=0), BankDeclines(n=1), Reject(n=5), BankAccepts(n=0), BankDeclines(n=1), ...and 4 more (set 'kotest.assertions.collection.print.size' to see more / less items)])
+
+Repeat this test by using seed 480
+Shrink paths: [[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3]]
+
+Caused by AssertionFailedError: expected:<8500.00> but was:<8510.00>
+SUCCESS  settleV0, shrunk by our own simplerMoves
+
+=== settle, called only for an approved payout
+1,000 sequences, 3600 moves that changed something
+SUCCESS  no sequence of moves makes or loses money

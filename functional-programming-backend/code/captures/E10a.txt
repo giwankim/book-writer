@@ -1,0 +1,53 @@
+=== feeForV0, which multiplies a double
+SUCCESS  feeForV0 passes the sample table
+found nothing
+SUCCESS  feeForV0, 1,000 random amounts
+Property test failed for inputs
+
+0) 1355.50
+
+Caused by org.opentest4j.AssertionFailedError: expected:<13.56> but was:<13.55> at
+	fairground.domain.FeeV0Test$1$check$2.invokeSuspend(FeeV0Test.kt:15)
+	fairground.domain.FeeV0Test$1$check$2.invoke-9Z-4Y5U(FeeV0Test.kt)
+	fairground.domain.FeeV0Test$1$check$2.invoke(FeeV0Test.kt)
+	io.kotest.property.internal.ProptestKt$proptest$3$1.invokeSuspend(proptest.kt:47)
+
+
+Property failed after 1571 attempts
+
+	Arg 0: 1355.50
+
+Repeat this test by using seed 480
+
+Caused by AssertionFailedError: expected:<13.56> but was:<13.55>
+SUCCESS  feeForV0, 10,000 random amounts
+Property test failed for inputs
+
+0) 1355.50
+
+Caused by org.opentest4j.AssertionFailedError: expected:<13.56> but was:<13.55> at
+	fairground.domain.FeeV0Test$1$check$2.invokeSuspend(FeeV0Test.kt:15)
+	fairground.domain.FeeV0Test$1$check$2.invoke-9Z-4Y5U(FeeV0Test.kt)
+	fairground.domain.FeeV0Test$1$check$2.invoke(FeeV0Test.kt)
+	io.kotest.property.internal.ProptestKt$proptest$3$1.invokeSuspend(proptest.kt:47)
+
+
+Property failed after 1571 attempts
+
+	Arg 0: 58.50 (shrunk from 1355.50)
+
+Repeat this test by using seed 480
+Shrink paths: [[58]]
+
+Caused by AssertionFailedError: expected:<0.59> but was:<0.58>
+SUCCESS  feeForV0, 10,000 random amounts, shrunk by dollars
+675 of 500,000 are wrong; the smallest: [58.50, 59.50, 60.50, 61.50, 70.50]
+58.50: feeForV0 0.58, contract 0.59
+SUCCESS  feeForV0, every amount up to 5,000.00
+
+=== feeFor
+SUCCESS  the amount that caught feeForV0
+SUCCESS  the fee is never under 0.50 or over 20.00
+SUCCESS  a bigger payout never has a smaller fee
+SUCCESS  fee and net add up to the amount
+SUCCESS  the fee is the one in the contract

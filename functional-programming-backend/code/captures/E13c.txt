@@ -1,0 +1,30 @@
+
+== Cancel a retry loop built on runCatching
+  attempt 1 starts, active = true
+  -- cancel --
+  attempt 2 starts, active = false
+  attempt 3 starts, active = false
+  attempt 4 starts, active = false
+  carries on with answer = null
+  job finished, cancelled = true
+
+== Cancel the same loop built on Either.catch
+  attempt 1 starts, active = true
+  -- cancel --
+  job finished, cancelled = true
+
+== What each one does with three exceptions
+runCatching   IOException               becomes a value
+runCatching   CancellationException     becomes a value
+runCatching   withTimeout(50) runs out  becomes a value
+Either.catch  IOException               becomes a value
+Either.catch  CancellationException     thrown on: CancellationException
+Either.catch  withTimeout(50) runs out  thrown on: TimeoutCancellationException
+
+== Either.catch { withTimeout } inside a launched job
+  no line above; job cancelled = true
+  the parent never hears of it: active = true
+
+== withTimeoutOrNull
+  its own limit runs out: null
+  cancelled from outside: job cancelled = true

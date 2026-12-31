@@ -1,0 +1,23 @@
+
+== The bank says slow, ok. Same key on every attempt
+result   Either.Right(Accepted(reference=BNK-000001))
+elapsed  2.2 s
+  +0 ms  slow  key …0480
+  +2116 ms  ok  key …0480  (already answered)
+bank     {"attempts":2,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+
+== The bank says slow, ok. A new key on every attempt
+result   Either.Right(Accepted(reference=BNK-000002))
+elapsed  2.2 s
+  +0 ms  slow  key …f238
+  +2122 ms  ok  key …d37c
+bank     {"attempts":2,"transfers":2,"openSessions":0,"maxOpenSessions":1}
+
+== The bank says slow four times. Same key
+result   Either.Left(BankUnavailable(reason=no answer within 2s))
+elapsed  8.7 s
+  +0 ms  slow  key …0480
+  +2117 ms  slow  key …0480  (already answered)
+  +4318 ms  slow  key …0480  (already answered)
+  +6733 ms  slow  key …0480  (already answered)
+bank     {"attempts":4,"transfers":1,"openSessions":0,"maxOpenSessions":1}

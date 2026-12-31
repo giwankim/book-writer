@@ -1,0 +1,64 @@
+== S-1002 asks for 480.00
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"PAID","amount":"480.00","fee":"4.80","net":"475.20","bankReference":"BNK-000001"}
+201 application/json
+== the same request again
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"PAID","amount":"480.00","fee":"4.80","net":"475.20","bankReference":"BNK-000001"}
+200 application/json
+== the same id, another amount
+{"type":"/problems/payout-id-reused","title":"Payout id reused","status":409,"payoutId":"00000000-0000-4000-8000-000000000480"}
+409 application/problem+json
+== S-1002 asks for 2500.00
+{"payoutId":"00000000-0000-4000-8000-000000002500","sellerId":"S-1002","status":"IN_REVIEW","amount":"2500.00","fee":"20.00","net":"2480.00"}
+202 application/json
+== S-1002 asks for 5.00
+{"type":"/problems/below-minimum","title":"Below minimum","status":422,"minimum":"10.00","requested":"5.00"}
+422 application/problem+json
+== S-1001 asks for 480.00
+{"type":"/problems/monthly-limit-exceeded","title":"Monthly limit exceeded","status":409,"limit":"5000.00","used":"4700.00","requested":"480.00"}
+409 application/problem+json
+== S-1003 asks for 480.00
+{"type":"/problems/seller-suspended","title":"Seller suspended","status":409,"sellerId":"S-1003"}
+409 application/problem+json
+== S-1004 asks for 480.00
+{"type":"/problems/insufficient-balance","title":"Insufficient balance","status":409,"available":"60.00","requested":"480.00"}
+409 application/problem+json
+== nobody is called S-9999
+{"type":"/problems/seller-not-found","title":"Seller not found","status":404,"sellerId":"S-9999"}
+404 application/problem+json
+== three bad fields
+{"type":"/problems/invalid-request","title":"Invalid request","status":400,"errors":[{"field":"payoutId","code":"not-a-uuid"},{"field":"amount","code":"not-a-decimal"},{"field":"memo","code":"blank"}]}
+400 application/problem+json
+== the bank declines 100.00
+{"payoutId":"00000000-0000-4000-8000-000000000100","sellerId":"S-1002","status":"FAILED","amount":"100.00","fee":"1.00","net":"99.00"}
+201 application/json
+== the bank is slow once, 150.00
+{"payoutId":"00000000-0000-4000-8000-000000000150","sellerId":"S-1002","status":"PAID","amount":"150.00","fee":"1.50","net":"148.50","bankReference":"BNK-000002"}
+201 application/json
+== the bank is down four times
+{"payoutId":"00000000-0000-4000-8000-000000000200","sellerId":"S-1002","status":"APPROVED","amount":"200.00","fee":"2.00","net":"198.00"}
+202 application/json
+== the tables afterwards
+   id   | available_cents 
+--------+-----------------
+ S-1001 |          124000
+ S-1002 |          517000
+ S-1003 |           30000
+ S-1004 |            6000
+(4 rows)
+
+  id  | seller_id |  status   | amount_cents | fee_cents | bank_reference |     reason     |      requested_at      |      approved_at       |       closed_at        
+------+-----------+-----------+--------------+-----------+----------------+----------------+------------------------+------------------------+------------------------
+ 0100 | S-1002    | FAILED    |        10000 |       100 |                | ACCOUNT_CLOSED | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00
+ 0150 | S-1002    | PAID      |        15000 |       150 | BNK-000002     |                | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00
+ 0200 | S-1002    | APPROVED  |        20000 |       200 |                |                | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00 | 
+ 0480 | S-1002    | PAID      |        48000 |       480 | BNK-000001     |                | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00 | 2026-12-15 10:00:00+00
+ 2500 | S-1002    | IN_REVIEW |       250000 |      2000 |                |                | 2026-12-15 10:00:00+00 |                        | 
+(5 rows)
+
+== what the bank saw
+{"attempts":8,"transfers":2,"openSessions":0,"maxOpenSessions":1}
+
+== compared with app-oop, byte for byte
+app-kotlin: identical
+app-zio: identical
+app-effect: identical

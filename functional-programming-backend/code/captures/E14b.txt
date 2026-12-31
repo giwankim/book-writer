@@ -1,0 +1,73 @@
+=== lines in the file that holds only the type
+v0/Plan.kt  23 lines, 18 without the blank ones
+v1/Plan.kt  43 lines, 35 without the blank ones
+
+=== version 1: the payout workflow
+--- every sample seller asks for 480.00
+S-1001  MonthlyLimitExceeded(limit=5000.00, used=4700.00, requested=480.00)
+S-1002  Paid BNK-000001, fee 4.80, net 475.20
+S-1003  SellerSuspended(sellerId=S-1003)
+S-1004  InsufficientBalance(available=60.00, requested=480.00)
+S-9999  SellerNotFound(sellerId=S-9999)
+
+--- 2500.00 waits for review, so no bank
+  = InReview, fee 20.00, net 2480.00
+  balance 6000.00, open sessions 0
+
+--- retry: down twice, then ok
+  bank: open session-1
+  bank: transfer 475.20 -> down
+  bank: close session-1
+  bank: open session-2
+  bank: transfer 475.20 -> down
+  bank: close session-2
+  bank: open session-3
+  bank: transfer 475.20 -> ok
+  bank: close session-3
+  = Paid BNK-000001, fee 4.80, net 475.20
+  balance 8020.00, open sessions 0
+
+--- retry gives up: down four times
+  bank: open session-1
+  bank: transfer 475.20 -> down
+  bank: close session-1
+  bank: open session-2
+  bank: transfer 475.20 -> down
+  bank: close session-2
+  bank: open session-3
+  bank: transfer 475.20 -> down
+  bank: close session-3
+  bank: open session-4
+  bank: transfer 475.20 -> down
+  bank: close session-4
+  = Approved, fee 4.80, net 475.20
+  balance 8020.00, open sessions 0
+
+--- a decline is an answer: no retry
+  bank: open session-1
+  bank: transfer 475.20 -> decline
+  bank: close session-1
+  = Failed ACCOUNT_CLOSED, fee 4.80, net 475.20
+  balance 8500.00, open sessions 0
+
+--- bracket: the transfer throws
+  bank: open session-1
+  bank: transfer 475.20 -> gibberish
+  bank: close session-1
+  threw: the client does not understand 'gibberish'
+  balance 8020.00, open sessions 0
+
+--- the same request twice
+  bank: open session-1
+  bank: transfer 475.20 -> ok
+  bank: close session-1
+  = Paid BNK-000001, fee 4.80, net 475.20
+  = Paid BNK-000001, fee 4.80, net 475.20
+
+=== version 2: the same workflow
+what changed in PayoutWorkflow.kt:
+1c1
+< package fairground.plan.v1
+---
+> package fairground.plan.v2
+same output, line for line

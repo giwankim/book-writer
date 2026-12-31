@@ -1,0 +1,17 @@
+
+== Write, then Left, in a plain transaction
+returned Either.Left(SellerSuspended(sellerId=S-1001))
+balance  760.00
+
+== Write, then Left, in tx.either
+returned Either.Left(SellerSuspended(sellerId=S-1001))
+balance  1240.00
+
+== Decide before writing, in a plain transaction
+returned Either.Left(MonthlyLimitExceeded(limit=5000.00, used=4700.00, requested=480.00))
+balance  1240.00
+
+== The request from Chapter 1, through RequestPayout
+returned Either.Left(MonthlyLimitExceeded(limit=5000.00, used=4700.00, requested=480.00))
+balance  1240.00
+payouts  3 (the three samples)

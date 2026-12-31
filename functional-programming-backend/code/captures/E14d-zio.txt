@@ -1,0 +1,66 @@
+=== pure functions, Scala
+Exception in thread "main" java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.zio.domain.Money$.ofCents(Values.scala:34)
+	at fairground.zio.domain.Money.$minus(Values.scala:27)
+	at fairground.zio.domain.Seller.reserve(Seller.scala:19)
+	at fairground.zio.labs.E14dPlain$.reserveBalance(E14d.scala:11)
+	at fairground.zio.labs.E14dPlain$.openPayout(E14d.scala:10)
+	at fairground.zio.labs.E14dPlain$.requestPayout(E14d.scala:9)
+	at fairground.zio.labs.E14dPlain$.main(E14d.scala:14)
+	at fairground.zio.labs.E14dPlain.main(E14d.scala)
+lines: 9
+lines in fairground.*: 8
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+
+=== ZIO, the exception's own stack
+java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.zio.domain.Money$.ofCents(Values.scala:34)
+	at fairground.zio.domain.Money.$minus(Values.scala:27)
+	at fairground.zio.domain.Seller.reserve(Seller.scala:19)
+	at fairground.zio.labs.E14dComeBack$.reserveBalance$$anonfun$2(E14d.scala:39)
+	at zio.internal.FiberRuntime.runLoop(FiberRuntime.scala:1161)
+	at zio.internal.FiberRuntime.evaluateEffect(FiberRuntime.scala:432)
+	at zio.internal.FiberRuntime.evaluateMessageWhileSuspended(FiberRuntime.scala:505)
+	at zio.internal.FiberRuntime.drainQueueOnCurrentThread(FiberRuntime.scala:272)
+	at zio.internal.FiberRuntime.run(FiberRuntime.scala:160)
+	at zio.internal.ZScheduler$$anon$3.run(ZScheduler.scala:404)
+lines: 11
+lines in fairground.*: 4
+  requestPayout   missing
+  openPayout      missing
+  reserveBalance  named
+
+=== ZIO, printed by Cause.prettyPrint
+java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.zio.domain.Money$.ofCents(Values.scala:34)
+	at fairground.zio.domain.Money.$minus(Values.scala:27)
+	at fairground.zio.domain.Seller.reserve(Seller.scala:19)
+	at fairground.zio.labs.E14dComeBack$.reserveBalance$$anonfun$2(E14d.scala:39)
+	at fairground.zio.labs.E14dComeBack.reserveBalance(E14d.scala:39)
+	at fairground.zio.labs.E14dComeBack.openPayout(E14d.scala:37)
+	at fairground.zio.labs.E14dComeBack.requestPayout(E14d.scala:33)
+	at fairground.zio.labs.E14d.run(E14d.scala:50)
+	at fairground.zio.labs.E14d.run(E14d.scala:54)
+lines: 10
+lines in fairground.*: 9
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+
+=== ZIO, prettyPrint, when each step only hands over to the next
+java.lang.IllegalArgumentException: negative money: -42000
+	at fairground.zio.domain.Money$.ofCents(Values.scala:34)
+	at fairground.zio.domain.Money.$minus(Values.scala:27)
+	at fairground.zio.domain.Seller.reserve(Seller.scala:19)
+	at fairground.zio.labs.E14dHandOver$.reserveBalance$$anonfun$1(E14d.scala:25)
+	at fairground.zio.labs.E14dHandOver.reserveBalance(E14d.scala:25)
+	at fairground.zio.labs.E14d.run(E14d.scala:50)
+	at fairground.zio.labs.E14d.run(E14d.scala:54)
+lines: 8
+lines in fairground.*: 7
+  requestPayout   missing
+  openPayout      missing
+  reserveBalance  named
+

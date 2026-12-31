@@ -1,0 +1,21 @@
+--- Java: Optional, Stream, Result
+Optional  Optional[23]
+Stream    [48, 47, 24, 23]
+Result    Ok[value=23]
+
+--- does the grouping matter?
+50: Ok[value=12] / Ok[value=12] -> same
+48: Err[error=23 is odd] / Err[error=23 is odd] -> same
+7: Err[error=7 is odd] / Err[error=7 is odd] -> same
+0: Err[error=0 is not positive] / Err[error=0 is not positive] -> same
+
+--- Kotlin: null, List, Either
+null    23
+List    [48, 47, 24, 23]
+Either  Either.Right(23)
+
+--- does the grouping matter?
+50: Either.Right(12) / Either.Right(12) -> same
+48: Either.Left(23 is odd) / Either.Left(23 is odd) -> same
+7: Either.Left(7 is odd) / Either.Left(7 is odd) -> same
+0: Either.Left(0 is not positive) / Either.Left(0 is not positive) -> same

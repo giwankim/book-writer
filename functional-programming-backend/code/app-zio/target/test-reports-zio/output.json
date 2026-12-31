@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+       "name" : "test_case_2062724957/sample sellers/suspended",
+       "status" : "Success",
+       "durationMillis" : "8",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "suspended"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/not enough balance",
+       "status" : "Success",
+       "durationMillis" : "9",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "not enough balance"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/below the minimum",
+       "status" : "Success",
+       "durationMillis" : "8",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "below the minimum"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/over the monthly limit",
+       "status" : "Success",
+       "durationMillis" : "9",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "over the monthly limit"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/approved at once",
+       "status" : "Success",
+       "durationMillis" : "4",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "approved at once"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/a malformed request reports every field",
+       "status" : "Success",
+       "durationMillis" : "2",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "a malformed request reports every field"]
+    },
+    {
+       "name" : "test_case_2062724957/sample sellers/large payouts wait for review",
+       "status" : "Success",
+       "durationMillis" : "4",
+       "annotations" : "",
+       "fullyQualifiedClassName" : "test_case_2062724957",
+       "labels" : ["sample sellers", "large payouts wait for review"]
+    }
+  ]
+}

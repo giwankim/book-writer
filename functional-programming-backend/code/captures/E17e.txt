@@ -1,0 +1,9 @@
+== the bank says 503 every time
+  attempts at 0, 100, 300, 700 ms
+  gave up: HTTP 503, at 700 ms
+
+== the bank never answers
+  attempts at 0, 2100, 4300, 6700 ms
+  gave up: no answer in 2 seconds, at 8700 ms
+
+real time for both: 5 ms

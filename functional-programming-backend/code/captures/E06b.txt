@@ -1,0 +1,9 @@
+=== a checked exception inside map
+CheckedInMap.java:14: error: unreported exception NotADecimal; must be caught or declared to be thrown
+    return raws.stream().map(raw -> parse(raw)).toList();
+                                         ^
+1 error
+[did not compile]
+
+=== the usual way around it
+[compiled]

@@ -1,0 +1,40 @@
+=== unit tests of PayoutService, with mock repositories
+SUCCESS  refusesToGoOverTheMonthlyLimit()
+SUCCESS  aRepeatedRequestReturnsTheFirstPayout()
+SUCCESS  approvesASmallPayoutAndReservesTheMoney()
+SUCCESS  aDeclinedPayoutGivesTheMoneyBackOnce()
+
+=== before
+   id   | available 
+--------+-----------
+ S-1001 | 1240.00
+(1 row)
+ payout | status | amount  
+--------+--------+---------
+ 0001   | PAID   | 1900.00
+ 0002   | PAID   | 1900.00
+ 0003   | PAID   | 900.00
+(3 rows)
+
+=== S-1001 asks for 480.00
+HTTP 409  application/problem+json
+{
+  "type": "/problems/monthly-limit-exceeded",
+  "title": "Monthly limit exceeded",
+  "status": 409,
+  "limit": "5000.00",
+  "used": "4700.00",
+  "requested": "480.00"
+}
+
+=== after
+   id   | available 
+--------+-----------
+ S-1001 | 1240.00
+(1 row)
+ payout | status | amount  
+--------+--------+---------
+ 0001   | PAID   | 1900.00
+ 0002   | PAID   | 1900.00
+ 0003   | PAID   | 900.00
+(3 rows)

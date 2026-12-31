@@ -1,0 +1,46 @@
+== a Promise is already running
+  sending
+  made the promise
+  awaited twice: BNK-1 BNK-1
+
+== an Effect is a description
+  made the effect
+  now run it twice
+  sending
+  sending
+
+== the type remembers what is left
+  asked for 500 cents, needs 1000
+
+== a defect is not in the type, and catch does not see it
+  RangeError: not an amount of money: -1
+
+== MissingBank.ts
+const program = resendStuck.pipe(
+  Effect.provide(payoutStoreLayer("fairground"))
+)
+
+await Effect.runPromise(program)
+
+-- tsc
+labs/broken/MissingBank.ts(9,25): error TS2345: Argument of type 'Effect<number, never, BankClient>' is not assignable to parameter of type 'Effect<number, never, never>'.
+  Type 'BankClient' is not assignable to type 'never'.
+
+== ForgottenRefusal.ts
+export const neverFails = (
+  request: PayoutRequest
+): Effect.Effect<Payout | string, never, PayoutStore | BankClient> =>
+  requestPayout(request).pipe(
+    Effect.catchTags({
+      InvalidRequest: () => Effect.succeed("bad request"),
+      SellerNotFound: () => Effect.succeed("who?"),
+      PayoutIdReused: () => Effect.succeed("used id"),
+      SellerSuspended: () => Effect.succeed("suspended"),
+      BelowMinimum: () => Effect.succeed("too small"),
+      InsufficientBalance: () => Effect.succeed("too poor")
+    })
+  )
+
+-- tsc
+labs/broken/ForgottenRefusal.ts(10,3): error TS2322: Type 'Effect<string | Payout, { readonly _tag: "MonthlyLimitExceeded"; readonly limit: Money; readonly used: Money; readonly requested: Money; }, BankClient | PayoutStore>' is not assignable to type 'Effect<string | Payout, never, BankClient | PayoutStore>'.
+  Type '{ readonly _tag: "MonthlyLimitExceeded"; readonly limit: Money; readonly used: Money; readonly requested: Money; }' is not assignable to type 'never'.

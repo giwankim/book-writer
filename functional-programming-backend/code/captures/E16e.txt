@@ -1,0 +1,5 @@
+before                   Success      balance 850000
+the work fails           Fail         balance 850000
+the work dies            Die          balance 850000
+the work is interrupted  Interrupted  balance 850000
+the work succeeds        Success      balance 802000

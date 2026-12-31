@@ -1,0 +1,72 @@
+=== pure functions, TypeScript
+RangeError: not an amount of money: -42000
+    at ofCents (src/domain.ts:119:30)
+    at reserve (src/domain.ts:138:28)
+    at reserveBalance (labs/E14d-pure.ts:17:10)
+    at openPayout (labs/E14d-pure.ts:13:18)
+    at requestPayout (labs/E14d-pure.ts:9:18)
+    at labs/E14d-pure.ts:21:3
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+lines: 14
+lines naming our code: 6
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+
+=== Effect.gen, the error's own stack
+RangeError: not an amount of money: -42000
+    at ofCents (src/domain.ts:119:30)
+    at reserve (src/domain.ts:138:28)
+    at labs/E14d-gen.ts:16:10
+    at Generator.next (<anonymous>)
+    at ~effect/Effect/successCont (node_modules/effect/dist/internal/effect.js:1137:28)
+    at ~effect/Effect/evaluate (node_modules/effect/dist/internal/effect.js:1149:25)
+    at FiberImpl.runLoop (node_modules/effect/dist/internal/effect.js:526:99)
+    at FiberImpl.evaluate (node_modules/effect/dist/internal/effect.js:455:23)
+    at runFiber (node_modules/effect/dist/internal/effect.js:2693:9)
+    at node_modules/effect/dist/internal/effect.js:2712:60
+    at Module.<anonymous> (node_modules/effect/dist/internal/effect.js:2747:19)
+    at labs/E14d-gen.ts:19:27
+    at ModuleJobSync.run (node:internal/modules/esm/module_job:679:46)
+    at node:internal/modules/run_main:199:19
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+lines: 16
+lines naming our code: 4
+  requestPayout   missing
+  openPayout      missing
+  reserveBalance  missing
+
+=== Effect.gen, printed by Cause.pretty
+RangeError: not an amount of money: -42000
+    at ofCents (src/domain.ts:119:30)
+    at reserve (src/domain.ts:138:28)
+    at labs/E14d-gen.ts:16:10
+lines: 4
+lines naming our code: 3
+  requestPayout   missing
+  openPayout      missing
+  reserveBalance  missing
+
+=== Effect.fn with names, printed by Cause.pretty
+RangeError: not an amount of money: -42000
+    at ofCents (src/domain.ts:119:30)
+    at reserve (src/domain.ts:138:28)
+    at labs/E14d-fn.ts:16:10
+    at reserveBalance (labs/E14d-fn.ts:13:17)
+    at reserveBalance (definition) (labs/E14d-fn.ts:15:31)
+    at openPayout (labs/E14d-fn.ts:10:17)
+    at openPayout (definition) (labs/E14d-fn.ts:12:27)
+    at requestPayout (labs/E14d-fn.ts:19:42)
+    at requestPayout (definition) (labs/E14d-fn.ts:9:30)
+lines: 10
+lines naming our code: 9
+  requestPayout   named
+  openPayout      named
+  reserveBalance  named
+

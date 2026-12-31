@@ -1,0 +1,30 @@
+=== Kotlin: either, bind, ensure
+--- open: every sample seller asks for 480.00
+S-1001  MonthlyLimitExceeded(limit=5000.00, used=4700.00, requested=480.00)
+S-1002  Approved, fee 4.80, net 475.20
+S-1003  SellerSuspended(sellerId=S-1003)
+S-1004  InsufficientBalance(available=60.00, requested=480.00)
+S-9999  SellerNotFound(sellerId=S-9999)
+(openNested gave the same five answers)
+
+--- open: S-1002 asks for other amounts
+2500.00  InReview, fee 20.00, net 2480.00
+5.00  BelowMinimum(minimum=10.00, requested=5.00)
+
+--- checkAloud: what runs after a rule says no
+S-1002 asks for 480.00
+  active
+  at least 10.00
+  covered by the balance
+  = Either.Right(480.00)
+S-1004 asks for 480.00
+  active
+  at least 10.00
+  = Either.Left(InsufficientBalance(available=60.00, requested=480.00))
+S-1003 asks for 480.00
+  = Either.Left(SellerSuspended(sellerId=S-1003))
+
+=== Java: the same steps with nested flatMap
+S-1002  Approved, net 475.20
+S-1004  InsufficientBalance[available=60.00, requested=480.00]
+S-9999  SellerNotFound[sellerId=SellerId[value=S-9999]]

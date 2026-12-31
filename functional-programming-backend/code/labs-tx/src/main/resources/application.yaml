@@ -1,0 +1,8 @@
+spring:
+  main.banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${FAIRGROUND_DB:fairground_labs}
+    username: fairground
+    password: fairground
+  jpa.hibernate.ddl-auto: none
+logging.level.root: "off"

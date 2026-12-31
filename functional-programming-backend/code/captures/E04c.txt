@@ -1,0 +1,10 @@
+=== Java
+sum                    1,000 amounts  100000
+sumInTailPosition      1,000 amounts  100000
+reduce                 1,000 amounts  100000
+sum                1,000,000 amounts  StackOverflowError
+sumInTailPosition  1,000,000 amounts  StackOverflowError
+reduce             1,000,000 amounts  100000000
+
+=== Kotlin
+tailrec sum        1,000,000 amounts  100000000

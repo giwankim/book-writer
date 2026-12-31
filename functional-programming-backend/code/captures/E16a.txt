@@ -1,0 +1,29 @@
+== the bank is slow, then ok
+{"payoutId":"00000000-0000-4000-8000-000000000480","sellerId":"S-1002","status":"PAID","amount":"480.00","fee":"4.80","net":"475.20","bankReference":"BNK-000001"}
+HTTP 201 after 2.254123 s
++0 ms  slow  key …0480
++2132 ms  ok  key …0480  (already answered)
+{"attempts":2,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+
+== the bank is down four times
+{"payoutId":"00000000-0000-4000-8000-000000000481","sellerId":"S-1002","status":"APPROVED","amount":"480.00","fee":"4.80","net":"475.20"}
+HTTP 202 after 0.995410 s
++0 ms  down  key …0481
++163 ms  down  key …0481
++428 ms  down  key …0481
++890 ms  down  key …0481
+{"attempts":4,"transfers":0,"openSessions":0,"maxOpenSessions":1}
+
+== the sweep, two minutes later
+resendStuck closed 1
++0 ms  down  key …0481
++163 ms  down  key …0481
++428 ms  down  key …0481
++890 ms  down  key …0481
++1637 ms  ok  key …0481
+{"attempts":5,"transfers":1,"openSessions":0,"maxOpenSessions":1}
+  id  | status | bank_reference 
+------+--------+----------------
+ 0481 | PAID   | BNK-000001
+(1 row)
+
